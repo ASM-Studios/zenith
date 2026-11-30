@@ -1,5 +1,17 @@
 # Mobile setup (Android and iOS)
 
+## One command
+
+```
+npm run dev:all
+npm run dev:all -- --ios
+npm run dev:all -- --phone
+```
+
+The command creates `.env` when it is missing, starts `docker-compose.dev.yml` (web app, API, worker, database, Redis and Mailpit), waits until every service is healthy, prints the addresses, then starts the Android emulator. `--ios` starts the iOS simulator instead (macOS only, checked before any container starts) and `--phone` a phone plugged in over USB. The two flags cannot be combined. Mailpit is on `http://localhost:8025`, and `http://10.0.2.2:8025` inside the Android emulator. The stack keeps running when you stop Expo; stop it with `npm run dev:down`.
+
+The commands below start one target without the stack.
+
 Each command below starts the Expo dev server (Metro, port 8081) and opens the app in Expo Go, on the Android emulator, on a phone, or in the iOS simulator.
 
 | Command                    | Target                                    | Default server of the app                                      |
@@ -12,7 +24,7 @@ The server is the web entry point: it serves the web app and forwards `/api` to 
 
 Change the server on the device in Account, Server. The URL is an origin (`https://zenith.example`, no path), it is kept on the device, and changing it signs you out. `EXPO_PUBLIC_API_URL` replaces the default of the build; it must be a web entry point origin, not the API on port 3000, because the verification link is built from it. The server must list its own web origin in `BETTER_AUTH_TRUSTED_ORIGINS`, or sign-up and sign-in answer "This server does not trust the server URL set in the app.". An existing `.env` is never rewritten, so add `http://10.0.2.2:8080` to it and run `docker compose up -d` again.
 
-To finish a sign-up on the emulator, open the mail catcher in the emulator browser through `http://10.0.2.2` (a link to `10.0.2.2` only resolves inside the emulator), follow the mailed link, then sign in.
+To finish a sign-up on the emulator, open the mail catcher (`http://10.0.2.2:8025`, started by `npm run dev:all`) in the emulator browser (a link to `10.0.2.2` only resolves inside the emulator), follow the mailed link, then sign in.
 
 ## Tooling
 
