@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { onBranchCreated, onIssue, onPullRequest } from './handlers.mjs';
-import { createFake, issue, moves, setTo } from './fake-github.mjs';
+import { createFake, issue, moves, parentWith, setTo } from './fake-github.mjs';
 
 let fake;
 
@@ -58,6 +58,20 @@ describe('onBranchCreated', () => {
     expect(fake.calls.some(([method, path]) => method === 'POST' && path.endsWith('/assignees'))).toBe(false);
   });
 
+  it('moves a Backlog parent to In progress when its sub-issue gets a branch', async () => {
+    fake.statuses[81] = 'Backlog';
+    fake.parents[82] = parentWith(81, 'OPEN', 'OPEN');
+    await onBranchCreated(fake.ctx, push());
+    expect(fake.calls).toContainEqual(setTo('In progress', 81));
+  });
+
+  it('leaves a parent already in review when a sub-issue gets a branch', async () => {
+    fake.statuses[81] = 'In review';
+    fake.parents[82] = parentWith(81, 'OPEN', 'OPEN');
+    await onBranchCreated(fake.ctx, push());
+    expect(moves(fake.calls)).toEqual([setTo('In progress')]);
+  });
+
   it('ignores later pushes to the branch', async () => {
     await onBranchCreated(fake.ctx, push({ created: false }));
     expect(fake.calls).toEqual([]);
@@ -86,6 +100,13 @@ describe('onPullRequest', () => {
     fake.statuses[82] = 'In review';
     await onPullRequest(fake.ctx, { ...pr({ draft: true }), action: 'converted_to_draft' });
     expect(fake.calls).toContainEqual(setTo('In progress'));
+  });
+
+  it('moves a Backlog parent to In progress when a draft PR opens for its sub-issue', async () => {
+    fake.statuses[81] = 'Backlog';
+    fake.parents[82] = parentWith(81, 'OPEN', 'OPEN');
+    await onPullRequest(fake.ctx, pr({ draft: true }));
+    expect(fake.calls).toContainEqual(setTo('In progress', 81));
   });
 
   it('moves the linked sub-issue and leaves its mentioned parent in progress', async () => {

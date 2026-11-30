@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { onIssue } from './handlers.mjs';
 import { hasSubIssues } from './parents.mjs';
-import { createFake, moves, setTo } from './fake-github.mjs';
+import { createFake, moves, parentWith, setTo } from './fake-github.mjs';
 
 let fake;
 
@@ -11,7 +11,6 @@ beforeEach(() => {
 });
 
 const closed = (number) => ({ action: 'closed', issue: { number } });
-const parent = (completed, total = 2) => ({ number: 82, subIssuesSummary: { total, completed } });
 
 describe('hasSubIssues', () => {
   it('is true only when the issue has at least one sub-issue', () => {
@@ -23,20 +22,47 @@ describe('hasSubIssues', () => {
 
 describe('onIssue closed', () => {
   it('moves the parent to Done when its last sub-issue is closed', async () => {
-    fake.parents[83] = parent(2);
+    fake.parents[83] = parentWith(82, 'CLOSED', 'CLOSED');
     await onIssue(fake.ctx, closed(83));
     expect(fake.calls).toContainEqual(setTo('Done'));
   });
 
   it('leaves the parent alone while a sub-issue is still open', async () => {
-    fake.parents[83] = parent(1);
+    fake.parents[83] = parentWith(82, 'CLOSED', 'OPEN');
     await onIssue(fake.ctx, closed(83));
     expect(moves(fake.calls)).toEqual([]);
   });
 
+  it('moves the parent to Done when the last two sub-issues close together', async () => {
+    fake.parents[83] = {
+      ...parentWith(82, 'CLOSED', 'CLOSED', 'CLOSED'),
+      subIssuesSummary: { total: 3, completed: 1 },
+    };
+    await onIssue(fake.ctx, closed(83));
+    await onIssue(fake.ctx, closed(84));
+    expect(fake.calls).toContainEqual(setTo('Done'));
+  });
+
+  it('never moves a parent to Done while a sub-issue is open', async () => {
+    fake.parents[83] = {
+      ...parentWith(82, 'CLOSED', 'CLOSED', 'OPEN'),
+      subIssuesSummary: { total: 3, completed: 3 },
+    };
+    await onIssue(fake.ctx, closed(83));
+    expect(moves(fake.calls)).toEqual([]);
+  });
+
+  it('logs the parent number with the closed and total counts it read', async () => {
+    const write = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
+    fake.parents[83] = parentWith(82, 'CLOSED', 'OPEN');
+    await onIssue(fake.ctx, closed(83));
+    expect(write).toHaveBeenCalledWith('parent #82: 1 of 2 sub-issues closed\n');
+    write.mockRestore();
+  });
+
   it('moves a parent waiting for release to Done', async () => {
     fake.statuses[82] = 'To release';
-    fake.parents[83] = parent(2);
+    fake.parents[83] = parentWith(82, 'CLOSED', 'CLOSED');
     await onIssue(fake.ctx, closed(83));
     expect(fake.calls).toContainEqual(setTo('Done'));
   });
@@ -47,7 +73,7 @@ describe('onIssue closed', () => {
   });
 
   it('ignores closed pull requests', async () => {
-    fake.parents[83] = parent(2);
+    fake.parents[83] = parentWith(82, 'CLOSED', 'CLOSED');
     await onIssue(fake.ctx, { action: 'closed', issue: { number: 83, pull_request: {} } });
     expect(fake.calls).toEqual([]);
   });

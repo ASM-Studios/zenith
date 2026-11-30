@@ -7,6 +7,11 @@ const OPTIONS = ['Backlog', 'Ready', 'In progress', 'In review', 'To release', '
 
 export const issue = (number, extra = {}) => ({ number, state: 'open', assignees: [], labels: [], ...extra });
 
+export const parentWith = (number, ...states) => ({
+  number,
+  subIssues: { nodes: states.map((state) => ({ state })) },
+});
+
 export const setTo = (name, number = 82) => ['STATUS', `item${number}`, `opt:${name}`];
 
 export const moves = (calls) => calls.filter(([kind]) => kind === 'STATUS');

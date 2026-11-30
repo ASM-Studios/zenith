@@ -1,6 +1,6 @@
 import { setStatus } from './project.mjs';
 
-const log = (message) => process.stdout.write(`${message}\n`);
+export const log = (message) => process.stdout.write(`${message}\n`);
 
 export function getIssue(ctx, number) {
   return ctx.repoClient.rest('GET', `/repos/${ctx.owner}/${ctx.repo}/issues/${number}`);
