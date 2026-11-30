@@ -11,6 +11,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@zenith/core": "^1.0.0",
+    "@zenith/weather": "^1.0.0",
     "i18next": "^27.2.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

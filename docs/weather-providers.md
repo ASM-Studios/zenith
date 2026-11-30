@@ -89,9 +89,9 @@ A provider response that does not match the data schema counts as `invalid-respo
 
 ### Clients without the server
 
-`createWeatherClient({ apiBaseUrl, direct })` asks the API first. On a network error, a non-2xx answer or a body it cannot read, it calls `direct`, a `WeatherService` built in the app over the same providers, with the same timeout, retries, quota block and stale rules. The reading has the same shape either way: `data`, `provider`, `updatedAt`, `status`.
+`createWeatherClient({ apiBaseUrl, direct })` asks the API first. On a network error, a non-2xx answer or a body it cannot read, it calls `direct`, a `WeatherService` built in the app over the same providers, with the same timeout, retries, quota block and stale rules. The reading has the same shape either way: `data`, `provider`, `updatedAt`, `status`. A reading the API served is kept through `direct.remember` under the cache key of its provider, with the API `updatedAt`, so `direct` can serve it stale later.
 
-`createStorageStore(storage)` turns a `getItem`/`setItem` storage (`localStorage` on web, AsyncStorage on mobile) into the `CacheStore` that `direct` needs, with expiry. Readings fetched through `direct` stay in that storage, so the last data survives with its `updatedAt` while every source is down.
+`createStorageStore(storage)` turns a `getItem`/`setItem` storage (`localStorage` on web, AsyncStorage on mobile) into the `CacheStore` that `direct` needs, with expiry. Readings fetched through `direct` or served by the API stay in that storage, so the last data survives with its `updatedAt` while every source is down.
 
 ## Example provider
 

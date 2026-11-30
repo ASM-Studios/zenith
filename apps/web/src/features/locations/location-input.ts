@@ -10,7 +10,7 @@ function parseName(name: string): string | undefined {
   return trimmed.length >= 1 && trimmed.length <= maxNameLength ? trimmed : undefined;
 }
 
-function parseCoordinate(text: string, limit: number): number | undefined {
+export function parseCoordinate(text: string, limit: number): number | undefined {
   const trimmed = text.trim();
   if (trimmed === '') {
     return undefined;

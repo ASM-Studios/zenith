@@ -1,5 +1,5 @@
 import { ProviderUnavailableError } from '@zenith/core';
-import { createStubWeatherProvider } from '@zenith/core/testing';
+import { createStubWeatherProvider, stubCurrentConditions } from '@zenith/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { createWeatherClient, type WeatherFetch } from '../src/client.ts';
 import { WeatherSourceError } from '../src/errors.ts';
@@ -104,6 +104,28 @@ describe('weather client', () => {
     const reading = await client([failing]).get('current', paris);
 
     expect(reading.status).toBe('stale');
+  });
+
+  it('keeps an api reading so the providers serve it stale once the server and the provider are down', async () => {
+    const setup = weatherSetup();
+    const stubBody = { ...apiBody, data: stubCurrentConditions, provider: { id: 'stub', attribution } };
+    const failing = createStubWeatherProvider({ error: new ProviderUnavailableError('stub', '503') });
+    const fetch = vi
+      .fn<WeatherFetch>()
+      .mockImplementationOnce(() => jsonResponse(stubBody))
+      .mockImplementation(down);
+    const client = createWeatherClient({
+      apiBaseUrl: 'https://api.example',
+      direct: setup.serviceWith([failing]),
+      fetch,
+    });
+    await client.get('current', paris);
+    setup.clock.advanceSeconds(3600);
+
+    const reading = await client.get('current', paris);
+
+    expect(reading).toMatchObject({ data: stubCurrentConditions, provider: { id: 'stub' }, status: 'stale' });
+    expect(reading.updatedAt).toEqual(new Date(apiBody.updatedAt));
   });
 
   it('fails with a source error when the server and the provider are both down and nothing is cached', async () => {
