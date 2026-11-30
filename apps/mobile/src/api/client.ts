@@ -5,14 +5,14 @@ export type Fetch = (input: string, init: RequestInit) => Promise<Response>;
 export type Parse<T> = (data: unknown) => T;
 
 export type ApiClientOptions = {
-  baseUrl: string;
+  getBaseUrl: () => string;
   fetch?: Fetch;
   getToken?: () => Promise<string | null>;
 };
 
 export const defaultFetch: Fetch = (input, init) => globalThis.fetch(input, init);
 
-export function createApiClient({ baseUrl, fetch = defaultFetch, getToken }: ApiClientOptions) {
+export function createApiClient({ getBaseUrl, fetch = defaultFetch, getToken }: ApiClientOptions) {
   async function requestHeaders(hasBody: boolean) {
     const token = getToken ? await getToken() : null;
     return {
@@ -24,7 +24,7 @@ export function createApiClient({ baseUrl, fetch = defaultFetch, getToken }: Api
 
   async function send(method: string, path: string, body?: unknown): Promise<Response> {
     const hasBody = body !== undefined;
-    const response = await fetch(`${baseUrl}${path}`, {
+    const response = await fetch(`${getBaseUrl()}${path}`, {
       method,
       credentials: 'include',
       headers: await requestHeaders(hasBody),

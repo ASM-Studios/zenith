@@ -1,4 +1,4 @@
-export type AuthErrorKind = 'invalid-credentials' | 'email-not-verified' | 'network' | 'unknown';
+export type AuthErrorKind = 'invalid-credentials' | 'email-not-verified' | 'untrusted-server' | 'network' | 'unknown';
 
 export class AuthError extends Error {
   override name = 'AuthError';
@@ -26,12 +26,16 @@ export function errorKindOf(status: number, body: string): AuthErrorKind {
   if (errorCode(body) === 'EMAIL_NOT_VERIFIED') {
     return 'email-not-verified';
   }
+  if (errorCode(body) === 'INVALID_CALLBACK_URL') {
+    return 'untrusted-server';
+  }
   return status === 401 ? 'invalid-credentials' : 'unknown';
 }
 
 const messages: Record<AuthErrorKind, string> = {
   'invalid-credentials': 'Wrong email or password.',
   'email-not-verified': 'Confirm your email first. We sent you a new link.',
+  'untrusted-server': 'This server does not trust the server URL set in the app.',
   network: 'Cannot reach the server. Check your connection.',
   unknown: 'Something went wrong. Try again.',
 };

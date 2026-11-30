@@ -3,8 +3,9 @@ import { AuthError, errorKindOf } from './auth-error.ts';
 import { parseSessionUser, type SessionUser } from './session-user.ts';
 import type { SignInInput, SignUpInput } from './credentials.ts';
 import type { TokenStore } from './token-store.ts';
+import { verificationCallbackUrl } from '../settings/server-url.ts';
 
-export type AuthApiOptions = { baseUrl: string; fetch?: Fetch; tokenStore: TokenStore };
+export type AuthApiOptions = { getBaseUrl: () => string; fetch?: Fetch; tokenStore: TokenStore };
 
 const tokenHeader = 'set-auth-token';
 
@@ -16,10 +17,10 @@ function parseUser(text: string): SessionUser | null {
   }
 }
 
-export function createAuthApi({ baseUrl, fetch = defaultFetch, tokenStore }: AuthApiOptions) {
+export function createAuthApi({ getBaseUrl, fetch = defaultFetch, tokenStore }: AuthApiOptions) {
   async function call(method: string, path: string, token: string | null, body?: object): Promise<Response> {
     try {
-      return await fetch(`${baseUrl}${path}`, {
+      return await fetch(`${getBaseUrl()}${path}`, {
         method,
         credentials: 'omit',
         headers: {
@@ -55,13 +56,18 @@ export function createAuthApi({ baseUrl, fetch = defaultFetch, tokenStore }: Aut
         name: name.trim(),
         email: email.trim(),
         password,
+        callbackURL: verificationCallbackUrl(getBaseUrl()),
       });
       if (!response.ok) {
         throw new AuthError(errorKindOf(response.status, await response.text()));
       }
     },
     signIn: ({ email, password }: SignInInput) =>
-      authenticate('/api/auth/sign-in/email', { email: email.trim(), password }),
+      authenticate('/api/auth/sign-in/email', {
+        email: email.trim(),
+        password,
+        callbackURL: verificationCallbackUrl(getBaseUrl()),
+      }),
     signOut: async (): Promise<void> => {
       const token = await tokenStore.get();
       try {

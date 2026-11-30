@@ -6,7 +6,7 @@ const stored = { id: 'a1', name: 'Paris', latitude: 48.85, longitude: 2.35 };
 
 function remoteAnswering(response: Response) {
   const fetch = vi.fn<Fetch>(async () => response);
-  return { fetch, remote: createFavoritesRemote(createApiClient({ baseUrl: 'https://zenith.test', fetch })) };
+  return { fetch, remote: createFavoritesRemote(createApiClient({ getBaseUrl: () => 'https://zenith.test', fetch })) };
 }
 
 describe('parseFavorites', () => {

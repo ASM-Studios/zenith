@@ -8,7 +8,7 @@ Sign-up creates the user unverified and mails a verification link. Better Auth i
 | --- | --- | --- | --- |
 | `SMTP_URL` | yes | `smtp://user:pass@smtp.example.com:587` | SMTP server, `smtp://` or `smtps://`, credentials allowed. Mailpit locally: `smtp://localhost:1025` |
 | `MAIL_FROM` | yes | `Zenith <no-reply@zenith.example>` | Sender of the verification and notice mails |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | no | `http://localhost:5173,http://localhost:8080` | Web origins allowed to call the auth routes and to host the page a mailed link opens |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | no | `http://localhost:5173,http://localhost:8080,http://10.0.2.2:8080` | Web origins allowed to call the auth routes and to host the page a mailed link opens |
 
 Mail is sent with nodemailer over SMTP, so any provider's relay works. Tests mock mail sending.
 

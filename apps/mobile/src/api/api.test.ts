@@ -23,8 +23,8 @@ async function firstRequest(os: string, token: string | null = null) {
   return fetch.mock.calls[0];
 }
 
-test('the shared client calls the API at the default URL of the running platform', async () => {
-  expect((await firstRequest('ios'))?.[0]).toBe('http://localhost:3000/api/health');
+test('the shared client calls the API at the default server of the running platform', async () => {
+  expect((await firstRequest('ios'))?.[0]).toBe('http://localhost:8080/api/health');
 });
 
 test('EXPO_PUBLIC_API_URL overrides the platform default', async () => {

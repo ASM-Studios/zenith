@@ -2,13 +2,17 @@
 
 Each command below starts the Expo dev server (Metro, port 8081) and opens the app in Expo Go, on the Android emulator, on a phone, or in the iOS simulator.
 
-| Command                    | Target                                    | API URL used by the app                            |
-| -------------------------- | ----------------------------------------- | -------------------------------------------------- |
-| `npm run android:emulator` | Emulator `zenith` on this machine         | `http://10.0.2.2:3000` (the emulator's host alias) |
-| `npm run android:phone`    | Physical phone plugged in over USB        | `http://localhost:3000` through `adb reverse`      |
-| `npm run ios:simulator`    | iOS simulator on a Mac                    | `http://localhost:3000` (the simulator shares the Mac network) |
+| Command                    | Target                                    | Default server of the app                                      |
+| -------------------------- | ----------------------------------------- | -------------------------------------------------------------- |
+| `npm run android:emulator` | Emulator `zenith` on this machine         | `http://10.0.2.2:8080` (the emulator's host alias)             |
+| `npm run android:phone`    | Physical phone plugged in over USB        | `http://localhost:8080` through `adb reverse`                  |
+| `npm run ios:simulator`    | iOS simulator on a Mac                    | `http://localhost:8080` (the simulator shares the Mac network) |
 
-Start the API first (`npm run dev` or `docker compose up -d`): it listens on port 3000.
+The server is the web entry point: it serves the web app and forwards `/api` to the API, and the verification link mailed at sign-up opens its `/en/verify-email` page. Start the stack first (`docker compose up -d`): the web app listens on port 8080. For hot reload use `docker compose -f docker-compose.dev.yml up`, which serves the web app on the same port 8080. `npm run dev` binds to the host loopback only, so the emulator cannot reach it.
+
+Change the server on the device in Account, Server. The URL is an origin (`https://zenith.example`, no path), it is kept on the device, and changing it signs you out. `EXPO_PUBLIC_API_URL` replaces the default of the build; it must be a web entry point origin, not the API on port 3000, because the verification link is built from it. The server must list its own web origin in `BETTER_AUTH_TRUSTED_ORIGINS`, or sign-up and sign-in answer "This server does not trust the server URL set in the app.". An existing `.env` is never rewritten, so add `http://10.0.2.2:8080` to it and run `docker compose up -d` again.
+
+To finish a sign-up on the emulator, open the mail catcher in the emulator browser through `http://10.0.2.2` (a link to `10.0.2.2` only resolves inside the emulator), follow the mailed link, then sign in.
 
 ## Tooling
 
@@ -45,7 +49,7 @@ The `Dev environment` workflow runs the same two commands on every pull request 
 3. Plug the phone in with a data cable, unlock it and accept the "Allow USB debugging" prompt.
 4. Run `npm run android:phone`.
 
-The command checks that exactly one authorized phone is connected, then runs `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:3000 tcp:3000`. Reverse forwarding makes `localhost` on the phone reach Metro and the API on this machine through the cable. No firewall rule, no shared Wi-Fi and no tunnel service are needed. Expo starts with `--localhost`, so Expo Go opens `exp://localhost:8081` instead of the LAN address, which the phone cannot reach without the same Wi-Fi.
+The command checks that exactly one authorized phone is connected, then runs `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:8080 tcp:8080`. Reverse forwarding makes `localhost` on the phone reach Metro and the web entry point on this machine through the cable. No firewall rule, no shared Wi-Fi and no tunnel service are needed. Expo starts with `--localhost`, so Expo Go opens `exp://localhost:8081` instead of the LAN address, which the phone cannot reach without the same Wi-Fi.
 
 ## macOS
 
@@ -57,7 +61,7 @@ The command checks that exactly one authorized phone is connected, then runs `ad
 4. Download the iOS platform: `xcodebuild -downloadPlatform iOS`.
 5. Install Watchman, which Expo recommends for file watching on macOS: `brew install watchman`.
 
-Then run `npm run ios:simulator`. The command works on macOS only and refuses Linux. It checks that Xcode is selected and that `xcrun simctl` runs, then lists the iPhone simulators. It reuses a booted one, or boots an iPhone of the newest iOS runtime and waits until it is ready. It closes Expo Go if it is already open, so the app loads a fresh bundle, and opens the Simulator app, then runs `expo start --ios --localhost`, which installs Expo Go on the simulator and opens the app. The home screen shows "Core" with the version of `@zenith/core`. The app calls the API at `http://localhost:3000`, because the simulator shares the Mac network. `EXPO_PUBLIC_API_URL` overrides it.
+Then run `npm run ios:simulator`. The command works on macOS only and refuses Linux. It checks that Xcode is selected and that `xcrun simctl` runs, then lists the iPhone simulators. It reuses a booted one, or boots an iPhone of the newest iOS runtime and waits until it is ready. It closes Expo Go if it is already open, so the app loads a fresh bundle, and opens the Simulator app, then runs `expo start --ios --localhost`, which installs Expo Go on the simulator and opens the app. The home screen shows "Core" with the version of `@zenith/core`. The app calls the server at `http://localhost:8080`, because the simulator shares the Mac network. `EXPO_PUBLIC_API_URL` overrides it.
 
 No Apple developer account, no Expo account and no tunnel service are needed. A real iPhone is out of scope.
 
@@ -90,8 +94,8 @@ The devenv `android` profile is the Linux path. It is tested on Ubuntu and Fedor
 | `Xcode was not found` or `Only the Command Line Tools are selected` | Install Xcode from the App Store, then run `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`. |
 | `Xcode is not set up yet`            | Run `sudo xcodebuild -runFirstLaunch` (it needs an admin password).                                  |
 | `No iPhone simulator found`          | Run `xcodebuild -downloadPlatform iOS`, or download the iOS platform in Xcode, Settings, Components. |
-| The app starts but shows API errors  | Start the API on port 3000. On a release build the API must be https.                                |
-| The iOS app shows API errors         | Start the API on port 3000. `localhost` is the Mac, so the API must run on this machine.             |
+| The app starts but shows API errors  | Start the stack (port 8080) or set the server in Account, Server. A release build needs https.      |
+| The iOS app shows API errors         | Start the stack (port 8080). `localhost` is the Mac, so the stack must run on this machine.         |
 | Metro serves a stale bundle          | `npm run dev:mobile -- --clear`.                                                                     |
 
 ### udev rules for the phone

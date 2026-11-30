@@ -6,7 +6,7 @@ import { createTokenStore, sessionTokenKey } from './token-store.ts';
 
 const user = { id: 'u1', email: 'ada@example.com', name: 'Ada' };
 
-function setup(response: Response | Error, stored: Record<string, string> = {}) {
+function setup(response: Response | Error, stored: Record<string, string> = {}, server = 'https://zenith.test') {
   const storage = memoryStorage(stored);
   const fetch = vi.fn<Fetch>(async () => {
     if (response instanceof Error) {
@@ -14,7 +14,7 @@ function setup(response: Response | Error, stored: Record<string, string> = {}) 
     }
     return response;
   });
-  const api = createAuthApi({ baseUrl: 'https://zenith.test', fetch, tokenStore: createTokenStore(storage) });
+  const api = createAuthApi({ getBaseUrl: () => server, fetch, tokenStore: createTokenStore(storage) });
   return { api, fetch, storage };
 }
 
@@ -34,7 +34,11 @@ describe('signIn', () => {
       method: 'POST',
       credentials: 'omit',
       headers: { accept: 'application/json', 'content-type': 'application/json' },
-      body: JSON.stringify({ email: 'ada@example.com', password: 'a-long-password' }),
+      body: JSON.stringify({
+        email: 'ada@example.com',
+        password: 'a-long-password',
+        callbackURL: 'https://zenith.test/en/verify-email',
+      }),
     });
     expect(storage.entries.get(sessionTokenKey)).toBe('header-token');
   });
@@ -82,9 +86,29 @@ describe('signUp', () => {
 
     expect(fetch.mock.calls[0]?.[0]).toBe('https://zenith.test/api/auth/sign-up/email');
     expect(fetch.mock.calls[0]?.[1].body).toBe(
-      JSON.stringify({ name: 'Ada', email: 'ada@example.com', password: 'a-long-password' }),
+      JSON.stringify({
+        name: 'Ada',
+        email: 'ada@example.com',
+        password: 'a-long-password',
+        callbackURL: 'https://zenith.test/en/verify-email',
+      }),
     );
     expect(storage.entries.size).toBe(0);
+  });
+
+  test('the mailed link returns to the server the app is set to', async () => {
+    const { api, fetch } = setup(pending(), {}, 'http://10.0.2.2:8080');
+
+    await api.signUp({ ...credentials, name: 'Ada' });
+
+    expect(fetch.mock.calls[0]?.[0]).toBe('http://10.0.2.2:8080/api/auth/sign-up/email');
+    expect(fetch.mock.calls[0]?.[1].body).toContain('"callbackURL":"http://10.0.2.2:8080/en/verify-email"');
+  });
+
+  test('a server that distrusts the app origin is reported as such', async () => {
+    const { api } = setup(new Response('{"code":"INVALID_CALLBACK_URL"}', { status: 403 }));
+
+    await expect(api.signUp({ ...credentials, name: 'Ada' })).rejects.toMatchObject({ kind: 'untrusted-server' });
   });
 
   test('a rejected sign-up reports the error kind', async () => {

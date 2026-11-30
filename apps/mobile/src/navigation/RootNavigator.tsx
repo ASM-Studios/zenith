@@ -2,6 +2,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SignInScreen } from '../auth/SignInScreen.tsx';
 import { SignUpScreen } from '../auth/SignUpScreen.tsx';
 import { LocationSearchScreen } from '../features/location/LocationSearchScreen.tsx';
+import { ServerSettingsScreen } from '../settings/ServerSettingsScreen.tsx';
 import type { RootStackParamList } from './routes.ts';
 import { TabsNavigator } from './TabsNavigator.tsx';
 
@@ -22,6 +23,7 @@ export function RootNavigator() {
         component={SignUpScreen}
         options={{ title: 'Create an account', presentation: 'modal' }}
       />
+      <Stack.Screen name="ServerSettings" component={ServerSettingsScreen} options={{ title: 'Server' }} />
     </Stack.Navigator>
   );
 }

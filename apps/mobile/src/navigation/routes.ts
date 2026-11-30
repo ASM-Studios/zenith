@@ -7,6 +7,7 @@ export type RootStackParamList = {
   LocationSearch: undefined;
   SignIn: undefined;
   SignUp: undefined;
+  ServerSettings: undefined;
 };
 
 export const tabRoutes = ['Home', 'Favorites', 'Account'] as const satisfies readonly (keyof TabParamList)[];
