@@ -15,14 +15,28 @@ export const redisEnv = z.object({
   REDIS_URL: z.url(),
 });
 
+const isOrigin = (value: string) => URL.canParse(value) && new URL(value).origin === value;
+
 export const authEnv = z.object({
   PASSWORD_PEPPER: z.string().min(32),
   BETTER_AUTH_SECRET: z.string().min(32),
   BETTER_AUTH_URL: z.url(),
+  BETTER_AUTH_TRUSTED_ORIGINS: z
+    .string()
+    .refine(
+      (value) => value === '' || value.split(',').every(isOrigin),
+      'expected comma-separated origins such as http://localhost:5173',
+    )
+    .optional(),
 });
 
 export const weatherEnv = z.object({
   MET_NORWAY_CONTACT: z.string().min(1).default('https://github.com/ASM-Studios/zenith'),
+});
+
+export const mailEnv = z.object({
+  SMTP_URL: z.url({ protocol: /^smtps?$/ }),
+  MAIL_FROM: z.string().min(3),
 });
 
 const appEnv = z.object({
@@ -31,6 +45,7 @@ const appEnv = z.object({
   ...redisEnv.shape,
   ...authEnv.shape,
   ...weatherEnv.shape,
+  ...mailEnv.shape,
 });
 
 export type Env = Record<string, string | undefined>;
@@ -64,6 +79,7 @@ export function loadConfig(env: Env) {
       url: parsed.BETTER_AUTH_URL,
     },
     weather: { metNorwayContact: parsed.MET_NORWAY_CONTACT },
+    mail: { smtpUrl: parsed.SMTP_URL, from: parsed.MAIL_FROM },
   };
 }
 
