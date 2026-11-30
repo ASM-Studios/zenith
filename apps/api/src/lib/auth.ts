@@ -1,6 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { username } from 'better-auth/plugins';
+import { bearer, username } from 'better-auth/plugins';
 import { db } from '../db/index.ts';
 import * as schema from '../db/schema/index.ts';
 import { existingAccountMail, verificationMail } from './auth.mail.ts';
@@ -27,5 +27,5 @@ export const auth = betterAuth({
   },
   user: { deleteUser: { enabled: true } },
   advanced: { disableOriginCheck: false },
-  plugins: [username()],
+  plugins: [username(), bearer()],
 });
