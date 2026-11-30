@@ -40,4 +40,9 @@ describe('daily forecast list', () => {
 
     expect(screen.queryByText(/UV/)).toBeNull();
   });
+  test('draws each day condition as a labelled icon', () => {
+    renderList([{ ...firstDay(), condition: 'thunderstorm' }]);
+
+    expect(screen.getByRole('img', { name: 'Thunderstorm' })).toBeTruthy();
+  });
 });

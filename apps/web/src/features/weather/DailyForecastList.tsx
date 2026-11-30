@@ -1,6 +1,7 @@
 import type { DailyForecast } from '@zenith/core';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { ConditionIcon } from './ConditionIcon.tsx';
 import {
   formatDay,
   formatMillimeters,
@@ -34,7 +35,7 @@ export function DailyForecastList({ days }: { days: readonly DailyForecast[] }) 
       {days.map((day) => (
         <li className="weather-daily__day" key={day.date}>
           <time dateTime={day.date}>{formatDay(day.date, language)}</time>
-          <span>{t(`weather.conditions.${day.condition}`)}</span>
+          <ConditionIcon condition={day.condition} size={24} />
           <span>
             {t('weather.daily.range', {
               min: formatTemperature(day.temperatureMinCelsius, language),

@@ -35,4 +35,9 @@ describe('hourly forecast list', () => {
 
     expect(screen.queryByText(/chance of rain/)).toBeNull();
   });
+  test('draws each hour condition as a labelled icon', () => {
+    renderList([{ ...firstHour(), condition: 'cloudy' }]);
+
+    expect(screen.getByRole('img', { name: 'Cloudy' })).toBeTruthy();
+  });
 });

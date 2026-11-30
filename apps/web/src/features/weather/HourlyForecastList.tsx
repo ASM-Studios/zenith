@@ -1,6 +1,7 @@
 import type { HourlyForecast } from '@zenith/core';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { ConditionIcon } from './ConditionIcon.tsx';
 import { formatHour, formatPercent, formatSpeed, formatTemperature, optional } from './weather-format.ts';
 
 function details(hour: HourlyForecast, language: string, t: TFunction): [string, string | null][] {
@@ -28,7 +29,7 @@ export function HourlyForecastList({ hours }: { hours: readonly HourlyForecast[]
       {hours.map((hour) => (
         <li className="weather-hourly__hour" key={hour.time}>
           <time dateTime={hour.time}>{formatHour(hour.time, language)}</time>
-          <span>{t(`weather.conditions.${hour.condition}`)}</span>
+          <ConditionIcon condition={hour.condition} size={24} />
           <span>{formatTemperature(hour.temperatureCelsius, language)}</span>
           {details(hour, language, t).map(([key, value]) => (value === null ? null : <span key={key}>{value}</span>))}
         </li>
