@@ -1,6 +1,7 @@
 import type { WeatherProvider } from '@zenith/core';
 import {
   createCache,
+  createMetNorwayProvider,
   createOpenMeteoProvider,
   createStorageStore,
   createWeatherClient,
@@ -28,7 +29,7 @@ export const browserStorage: KeyValueStorage = {
 };
 
 export function browserWeatherProviders(): WeatherProvider[] {
-  return [createOpenMeteoProvider()];
+  return [createOpenMeteoProvider(), createMetNorwayProvider({})];
 }
 
 export function createBrowserWeatherClient(options: BrowserWeatherClientOptions): WeatherClient {

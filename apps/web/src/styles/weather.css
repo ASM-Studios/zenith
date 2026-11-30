@@ -149,3 +149,20 @@
 .weather-daily__day:last-child {
   border-bottom: none;
 }
+
+.weather-source-select {
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.weather-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

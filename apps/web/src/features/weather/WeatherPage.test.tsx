@@ -1,13 +1,9 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import { ProviderUnavailableError, type WeatherProvider } from '@zenith/core';
 import { createStubWeatherProvider, stubAttribution, stubCurrentConditions } from '@zenith/core/testing';
-import type { KeyValueStorage, WeatherClient, WeatherFetch } from '@zenith/weather';
-import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { renderRoute } from '../../test/render-route.tsx';
 import { json, stubApi } from '../../test/stub-api.ts';
-import { WeatherClientContext } from './weather-client-context.ts';
-import { createBrowserWeatherClient } from './weather-client.ts';
+import { apiStopped, clientWith, memoryStorage, renderWeather } from '../../test/weather-client.tsx';
 import { formatTemperature, formatTime } from './weather-format.ts';
 
 const paris = { latitude: 48.85, longitude: 2.35 };
@@ -16,32 +12,6 @@ const savedAt = new Date('2026-01-15T08:00:00Z');
 const hourLater = new Date(savedAt.getTime() + 3_600_000);
 const working = createStubWeatherProvider();
 const down = createStubWeatherProvider({ error: new ProviderUnavailableError('stub', 'down') });
-const apiStopped: WeatherFetch = () => Promise.reject(new TypeError('Failed to fetch'));
-
-function memoryStorage(): KeyValueStorage {
-  const entries = new Map<string, string>();
-  return {
-    getItem: (key) => entries.get(key) ?? null,
-    setItem: (key, value) => void entries.set(key, value),
-  };
-}
-
-function clientWith(storage: KeyValueStorage, provider: WeatherProvider, fetch: WeatherFetch, now: Date) {
-  return createBrowserWeatherClient({
-    apiBaseUrl: '',
-    storage,
-    providers: [provider],
-    fetch,
-    now: () => now,
-    retry: { sleep: async () => undefined },
-  });
-}
-
-function renderWeather(path: string, client: WeatherClient) {
-  renderRoute(path, ({ children }: { children: ReactNode }) => (
-    <WeatherClientContext value={client}>{children}</WeatherClientContext>
-  ));
-}
 
 beforeEach(() => {
   stubApi({ '/api/auth/get-session': json(200, null) });

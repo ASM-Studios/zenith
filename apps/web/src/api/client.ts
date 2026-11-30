@@ -32,6 +32,7 @@ export function createApiClient({ baseUrl, fetch = defaultFetch }: ApiClientOpti
   return {
     get: <T>(path: string, parse: Parse<T>) => request('GET', path, parse),
     post: <T>(path: string, body: unknown, parse: Parse<T>) => request('POST', path, parse, body),
+    put: <T>(path: string, body: unknown, parse: Parse<T>) => request('PUT', path, parse, body),
     delete: <T>(path: string, parse: Parse<T>) => request('DELETE', path, parse),
   };
 }

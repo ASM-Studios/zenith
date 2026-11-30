@@ -125,6 +125,10 @@
     "updated": "Mise à jour {{time}}",
     "stale": "Données enregistrées du {{time}} : la source ne répond pas.",
     "source": "Source :",
+    "sourceChoice": {
+      "automatic": "Automatique",
+      "label": "Source pour {{section}}"
+    },
     "current": {
       "title": "Maintenant",
       "feelsLike": "Ressenti",

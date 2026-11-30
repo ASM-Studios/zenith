@@ -125,6 +125,10 @@
     "updated": "Updated {{time}}",
     "stale": "Saved data from {{time}}: the source is not answering.",
     "source": "Source:",
+    "sourceChoice": {
+      "automatic": "Automatic",
+      "label": "Source for {{section}}"
+    },
     "current": {
       "title": "Now",
       "feelsLike": "Feels like",

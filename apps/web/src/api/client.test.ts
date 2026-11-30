@@ -41,6 +41,19 @@ describe('createApiClient', () => {
     });
   });
 
+  test('put sends the body as JSON', async () => {
+    const fetch = respondWith(Response.json({ ok: true }));
+    const client = createApiClient({ baseUrl: '', fetch });
+
+    await client.put('/api/me/preferences', { sourcePreferences: {} }, asIs);
+    expect(fetch).toHaveBeenCalledWith('/api/me/preferences', {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { accept: 'application/json', 'content-type': 'application/json' },
+      body: '{"sourcePreferences":{}}',
+    });
+  });
+
   test('delete accepts an empty 204 answer', async () => {
     const fetch = respondWith(new Response(null, { status: 204 }));
     const client = createApiClient({ baseUrl: '', fetch });

@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { DailyForecastList } from './DailyForecastList.tsx';
 import { HourlyForecastList } from './HourlyForecastList.tsx';
-import { useWeatherReading } from './useWeatherReading.ts';
-import { WeatherSection } from './WeatherSection.tsx';
+import { ReadingSection } from './ReadingSection.tsx';
 
 const hourlySchema = z.array(HourlyForecastSchema);
 const dailySchema = z.array(DailyForecastSchema);
@@ -13,20 +12,18 @@ const parseDaily = (data: unknown) => dailySchema.parse(data);
 
 export function HourlyWeather({ location }: { location: GeoPoint }) {
   const { t } = useTranslation();
-  const state = useWeatherReading('hourly', location, parseHourly);
   return (
-    <WeatherSection title={t('weather.hourly.title')} state={state}>
+    <ReadingSection dataType="hourly" location={location} title={t('weather.hourly.title')} parse={parseHourly}>
       {(hours) => <HourlyForecastList hours={hours} />}
-    </WeatherSection>
+    </ReadingSection>
   );
 }
 
 export function DailyWeather({ location }: { location: GeoPoint }) {
   const { t } = useTranslation();
-  const state = useWeatherReading('daily', location, parseDaily);
   return (
-    <WeatherSection title={t('weather.daily.title')} state={state}>
+    <ReadingSection dataType="daily" location={location} title={t('weather.daily.title')} parse={parseDaily}>
       {(days) => <DailyForecastList days={days} />}
-    </WeatherSection>
+    </ReadingSection>
   );
 }

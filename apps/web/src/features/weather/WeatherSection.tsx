@@ -4,14 +4,17 @@ import type { ReadingState } from './reading-state.ts';
 import { ReadingStatus } from './ReadingStatus.tsx';
 import { SourceAttribution } from './SourceAttribution.tsx';
 
-type Props<T> = { title: string; state: ReadingState<T>; children: (data: T) => ReactNode };
+type Props<T> = { title: string; state: ReadingState<T>; controls?: ReactNode; children: (data: T) => ReactNode };
 
-export function WeatherSection<T>({ title, state, children }: Props<T>) {
+export function WeatherSection<T>({ title, state, controls, children }: Props<T>) {
   const { t } = useTranslation();
   const id = useId();
   return (
     <section className="weather-section" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
+      <div className="weather-section__header">
+        <h2 id={id}>{title}</h2>
+        {controls}
+      </div>
       {state.kind === 'loading' && <p className="weather-loading">{t('weather.loading')}</p>}
       {state.kind === 'unavailable' && (
         <p className="weather-unavailable" role="alert">

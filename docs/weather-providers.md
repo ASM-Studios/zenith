@@ -147,6 +147,7 @@ export function createExampleProvider(baseUrl: string): WeatherProvider {
 
 - Global coverage, data types `current`, `hourly` (48 hours) and `daily` (7 days). No air quality, pollen or alerts.
 - Every request carries `User-Agent: zenith/1.0 <contact>`, the contact being `MET_NORWAY_CONTACT` (an email or a URL, the repository URL by default). Coordinates are sent with at most 4 decimals.
+- Without `contact` (the web app), the provider sends no `User-Agent` and no `If-Modified-Since`, so the browser makes a simple CORS request that needs no preflight. The MET Norway terms accept the `Origin` header the browser adds as identification for low-volume sites. The web app only calls it when the API does not answer, and still waits for `Expires`.
 - One forecast document per location feeds the three data types. It is kept in memory (500 locations at most) until its `Expires` time, 1 minute when the header is missing. After that the request carries `If-Modified-Since`, and a `304` keeps the stored document.
 - Wind speeds are converted from m/s to km/h. `apparentTemperatureCelsius` and `visibilityMeters` are `null`, and `uvIndex` is the clear-sky index.
 - `symbol_code` maps to `WEATHER_CONDITIONS` without its `_day`, `_night` or `_polartwilight` suffix, which gives `isDay` (`null` for polar twilight). An unknown code is an `invalid-response`.

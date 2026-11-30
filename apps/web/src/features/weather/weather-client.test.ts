@@ -11,7 +11,7 @@ describe('browser weather client parts', () => {
     expect(await browserStorage.getItem('zenith:key')).toBe('value');
   });
 
-  test('falls back to Open-Meteo in the browser', () => {
-    expect(browserWeatherProviders().map((provider) => provider.id)).toEqual(['open-meteo']);
+  test('falls back to every provider of the API, in its order', () => {
+    expect(browserWeatherProviders().map((provider) => provider.id)).toEqual(['open-meteo', 'met-norway']);
   });
 });
