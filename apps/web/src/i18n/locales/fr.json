@@ -108,5 +108,12 @@
       "positionUnavailable": "Votre position n'est pas disponible pour le moment.",
       "generic": "Une erreur est survenue, réessayez."
     }
+  },
+  "footer": {
+    "label": "Informations légales",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "sources": "Sources et licences",
+    "attribution": "Données météo : Open-Meteo.com, MET Norway et Météo-France. Météo spatiale : NOAA SWPC."
   }
 }

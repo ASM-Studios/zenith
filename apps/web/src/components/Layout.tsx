@@ -5,6 +5,7 @@ import { FavoritesProvider } from '../features/locations/FavoritesProvider.tsx';
 import { HeaderAccount } from './HeaderAccount.tsx';
 import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 import { MainNav } from './MainNav.tsx';
+import { SiteFooter } from './SiteFooter.tsx';
 
 export function Layout() {
   const { t, i18n } = useTranslation();
@@ -24,6 +25,7 @@ export function Layout() {
         <main className="site-main">
           <Outlet />
         </main>
+        <SiteFooter />
       </FavoritesProvider>
     </SessionProvider>
   );
