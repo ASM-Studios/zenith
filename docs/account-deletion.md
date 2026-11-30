@@ -39,3 +39,5 @@ Other users' rows are untouched, including locations at the same coordinates. Th
 ## Bruno
 
 `bruno/auth/` signs up a throwaway user, tries the wrong password, deletes the account, then signs user A in again so the later folders keep their session.
+
+Exporting the data first: [account-export.md](account-export.md).

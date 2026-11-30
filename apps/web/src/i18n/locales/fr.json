@@ -71,6 +71,12 @@
       "title": "Session",
       "signOut": "Se déconnecter"
     },
+    "export": {
+      "title": "Vos données",
+      "description": "Téléchargez tout ce que Zenith conserve sur votre compte dans un fichier JSON.",
+      "download": "Télécharger mes données",
+      "unverified": "Vérifiez votre adresse e-mail pour télécharger vos données."
+    },
     "danger": {
       "title": "Zone sensible",
       "deleteAccount": "Supprimer mon compte"

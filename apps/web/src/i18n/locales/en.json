@@ -71,6 +71,12 @@
       "title": "Session",
       "signOut": "Sign out"
     },
+    "export": {
+      "title": "Your data",
+      "description": "Download everything Zenith stores about your account as a JSON file.",
+      "download": "Download my data",
+      "unverified": "Verify your email address to download your data."
+    },
     "danger": {
       "title": "Danger zone",
       "deleteAccount": "Delete account"
