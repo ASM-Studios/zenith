@@ -1,3 +1,5 @@
+import { existsSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createTransport } from './transport.mjs';
 
@@ -36,5 +38,24 @@ describe('createTransport', () => {
   it('fails with the status and body when GitHub refuses', async () => {
     const transport = createTransport('tok', async () => respond('nope', false));
     await expect(transport.download('o/r', 5)).rejects.toThrow('500 nope');
+  });
+
+  it('downloads an archive with gh and returns the png files it holds', async () => {
+    const seen = [];
+    const run = async (command, args, options) => {
+      const dir = args[args.indexOf('-D') + 1];
+      seen.push({ command, args: args.filter((arg) => arg !== dir), token: options.env.GH_TOKEN, dir });
+      writeFileSync(join(dir, 'web-desktop-home.png'), 'png');
+      writeFileSync(join(dir, 'notes.txt'), 'txt');
+    };
+    const transport = createTransport('tok', fetch, run);
+    const files = await transport.downloadArchive('o/r', 12, 'web-screenshots');
+    expect(files.map(({ file, bytes }) => [file, bytes.toString()])).toEqual([['web-desktop-home.png', 'png']]);
+    expect(seen[0]).toMatchObject({
+      command: 'gh',
+      args: ['run', 'download', '12', '-R', 'o/r', '-n', 'web-screenshots', '-D'],
+      token: 'tok',
+    });
+    expect(existsSync(seen[0].dir)).toBe(false);
   });
 });

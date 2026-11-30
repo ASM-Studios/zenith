@@ -1,10 +1,8 @@
+import { PLATFORMS, platformOf } from './names.mjs';
+
 export const reportMarker = '<!-- zenith-ci-report -->';
 
 const ICONS = { passed: '✅', failed: '❌', cancelled: '⚪', skipped: '⏭️', running: '⏳' };
-const PLATFORMS = { web: 'Web', android: 'Android', ios: 'iOS' };
-const SCREENSHOT = /^(web|android|ios)-[a-z0-9-]+\.png$/;
-
-export const isScreenshot = (name) => SCREENSHOT.test(name);
 
 const plain = (value) => value.replace(/[|\r\n[\]()<>`*_]/g, ' ').trim();
 
@@ -32,45 +30,44 @@ function jobsTable(workflow) {
 }
 
 const IMAGE_WIDTH = 220;
+const PER_ROW = 4;
 
-function screenshotCell(artifact, url) {
-  const link = `<a href="${url}">${artifact.name}</a>`;
-  if (artifact.imageUrl === undefined) return link;
-  const image = `<img src="${artifact.imageUrl}" alt="${artifact.name}" width="${IMAGE_WIDTH}">`;
-  return `<a href="${url}">${image}</a><br>${link}`;
+function screenshotCell(shot) {
+  const link = `<a href="${shot.link}">${shot.name}</a>`;
+  if (shot.imageUrl === undefined) return link;
+  const image = `<img src="${shot.imageUrl}" alt="${shot.name}" width="${IMAGE_WIDTH}">`;
+  return `<a href="${shot.link}">${image}</a><br>${link}`;
 }
 
-function screenshotTable(entries) {
-  const cells = entries
+function screenshotTable(shots) {
+  const cells = shots
     .toSorted((a, b) => a.name.localeCompare(b.name))
-    .map(({ cell }) => `<td align="center">${cell}</td>`);
-  return `<table><tr>${cells.join('')}</tr></table>`;
+    .map((shot) => `<td align="center">${screenshotCell(shot)}</td>`);
+  const rows = [];
+  for (let start = 0; start < cells.length; start += PER_ROW) {
+    rows.push(`<tr>${cells.slice(start, start + PER_ROW).join('')}</tr>`);
+  }
+  return `<table>${rows.join('')}</table>`;
 }
 
-function screenshotLinks(repo, workflows) {
-  const byPlatform = new Map();
-  for (const workflow of workflows) {
-    for (const artifact of workflow.artifacts) {
-      const platform = SCREENSHOT.exec(artifact.name)?.[1];
-      if (platform === undefined) continue;
-      const url = `https://github.com/${repo}/actions/runs/${workflow.runId}/artifacts/${artifact.id}`;
-      const cell = screenshotCell(artifact, url);
-      byPlatform.set(platform, [...(byPlatform.get(platform) ?? []), { name: artifact.name, cell }]);
-    }
-  }
+function screenshotLinks(workflows) {
+  const byPlatform = Map.groupBy(
+    workflows.flatMap((workflow) => workflow.screenshots ?? []).filter((shot) => platformOf(shot.name) !== undefined),
+    (shot) => platformOf(shot.name),
+  );
   return Object.entries(PLATFORMS)
     .filter(([platform]) => byPlatform.has(platform))
     .map(([platform, label]) => `**${label}**\n\n${screenshotTable(byPlatform.get(platform))}`);
 }
 
-export function renderReport({ repo, sha, workflows }) {
+export function renderReport({ sha, workflows }) {
   const states = workflows.flatMap((workflow) => workflow.jobs.map(jobState));
   const overall = overallState(states);
   const sections = [
     `${reportMarker}\n## CI report ${ICONS[overall]} ${overall}\n\nCommit \`${sha.slice(0, 7)}\``,
     ...workflows.map(jobsTable),
   ];
-  const screenshots = screenshotLinks(repo, workflows);
+  const screenshots = screenshotLinks(workflows);
   if (screenshots.length > 0) sections.push(['### Screenshots', ...screenshots].join('\n\n'));
   return `${sections.join('\n\n')}\n`;
 }
