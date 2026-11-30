@@ -1,4 +1,4 @@
-import { completeParent, hasSubIssues } from './parents.mjs';
+import { completeParent, hasSubIssues, startParent } from './parents.mjs';
 import { closingRefsFromText, issueRefsFromBranch, refsFromText, uniqueRefs } from './refs.mjs';
 import { assignIfNone, copyLabels, moveIssue, syncMention } from './sync.mjs';
 
@@ -12,7 +12,9 @@ export async function onBranchCreated(ctx, event) {
   if (!event.created) return;
   const sync = async (number) => {
     const synced = await syncMention(ctx, number, event.sender.login);
-    if (synced && !synced.isPullRequest) await moveIssue(ctx, number, 'In progress');
+    if (!synced || synced.isPullRequest) return;
+    await moveIssue(ctx, number, 'In progress');
+    await startParent(ctx, number);
   };
   await Promise.all(issueRefsFromBranch(event.ref).map(sync));
 }
@@ -31,6 +33,7 @@ export async function onPullRequest(ctx, event) {
     await copyLabels(ctx, synced.mentioned, pr.number);
     if (!linked.includes(number) || hasSubIssues(synced.mentioned)) return;
     await moveIssue(ctx, number, draft ? 'In progress' : 'In review', action === 'converted_to_draft');
+    await startParent(ctx, number);
   };
   await Promise.all(refs.map(sync));
 }
