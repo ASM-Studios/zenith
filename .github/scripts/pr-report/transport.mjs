@@ -1,9 +1,3 @@
-import { execFile } from 'node:child_process';
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { promisify } from 'node:util';
-
 const API = 'https://api.github.com';
 const UPLOADS = 'https://uploads.github.com';
 
@@ -12,14 +6,7 @@ async function checked(response, label) {
   return response;
 }
 
-const execFileAsync = promisify(execFile);
-
-async function readPngs(dir) {
-  const files = (await readdir(dir)).filter((file) => file.endsWith('.png'));
-  return Promise.all(files.map(async (file) => ({ file, bytes: await readFile(join(dir, file)) })));
-}
-
-export function createTransport(token, fetchImpl = fetch, runImpl = execFileAsync) {
+export function createTransport(token, fetchImpl = fetch) {
   const headers = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' };
 
   return {
@@ -36,17 +23,6 @@ export function createTransport(token, fetchImpl = fetch, runImpl = execFileAsyn
         body: bytes,
       });
       return (await checked(response, `POST ${url}`)).json();
-    },
-    async downloadArchive(repo, runId, name) {
-      const dir = await mkdtemp(join(tmpdir(), 'pr-report-'));
-      try {
-        await runImpl('gh', ['run', 'download', String(runId), '-R', repo, '-n', name, '-D', dir], {
-          env: { ...process.env, GH_TOKEN: token },
-        });
-        return await readPngs(dir);
-      } finally {
-        await rm(dir, { recursive: true, force: true });
-      }
     },
   };
 }

@@ -6,6 +6,7 @@ on:
       - apps/web/**
       - packages/**
       - .github/scripts/pr-report/**
+      - .github/scripts/upload-screenshots/**
       - .github/workflows/web-screenshots.yml
   workflow_dispatch:
 
@@ -40,25 +41,21 @@ jobs:
       - name: Take the screenshots
         run: npm run screenshots -w @zenith/web -- "$RUNNER_TEMP/web-screenshots"
 
-      - name: Keep the screenshots
-        id: upload
+      - name: Install the artifact client
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: web-screenshots
-          path: ${{ runner.temp }}/web-screenshots/*.png
-          if-no-files-found: ignore
+        run: npm ci --prefix .github/scripts/upload-screenshots
 
-      - name: List the screenshots
-        if: ${{ !cancelled() && steps.upload.outputs.artifact-url != '' }}
+      - name: Keep each screenshot
+        if: ${{ !cancelled() }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
-          ARCHIVE_URL: ${{ steps.upload.outputs.artifact-url }}
-        run: |
-          {
-            echo "[web-screenshots]($ARCHIVE_URL)"
-            echo
-            find "$RUNNER_TEMP/web-screenshots" -name '*.png' -printf '- %f\n' | sort
-          } >> "$GITHUB_STEP_SUMMARY"
+          SCREENSHOTS_DIR: ${{ runner.temp }}/web-screenshots
+        with:
+          script: |
+            const { uploadAll } = await import(`${process.env.GITHUB_WORKSPACE}/.github/scripts/upload-screenshots/main.mjs`);
+            const run = { repo: `${context.repo.owner}/${context.repo.repo}`, runId: context.runId };
+            const lines = await uploadAll(process.env.SCREENSHOTS_DIR, run);
+            await core.summary.addRaw(lines.join('\n')).write();
 
   report:
     name: PR report

@@ -1,4 +1,5 @@
 import { listAll } from './paginate.mjs';
+import { isScreenshot } from './render.mjs';
 
 export const releaseTag = 'ci-screenshots';
 
@@ -19,9 +20,9 @@ async function ensureRelease(client, repo) {
 
 const assetsPath = (repo, release) => `/repos/${repo}/releases/${release.id}/assets`;
 
-async function uploadOrFind({ client, transport, repo, release }, name, shot) {
+async function uploadOrFind({ client, transport, repo, release }, name, artifact) {
   try {
-    return await transport.upload(repo, release.id, name, await shot.load());
+    return await transport.upload(repo, release.id, name, await transport.download(repo, artifact.id));
   } catch (error) {
     const found = (await listAll(client, assetsPath(repo, release))).find((asset) => asset.name === name);
     if (found === undefined) throw error;
@@ -29,29 +30,16 @@ async function uploadOrFind({ client, transport, repo, release }, name, shot) {
   }
 }
 
-async function imageUrlOf(context, shot) {
-  const name = `${context.prefix}${shot.artifactId}-${shot.name}`;
+async function publishOne(context, artifact) {
+  const name = `${context.prefix}${artifact.id}-${artifact.name}`;
   try {
-    const asset = context.known.get(name) ?? (await uploadOrFind(context, name, shot));
-    return asset.browser_download_url;
+    const asset = context.known.get(name) ?? (await uploadOrFind(context, name, artifact));
+    return [artifact.id, asset.browser_download_url];
   } catch (error) {
-    process.stderr.write(`Could not embed ${shot.name}: ${error.message}\n`);
-    return undefined;
+    process.stderr.write(`Could not embed ${artifact.name}: ${error.message}\n`);
+    return [artifact.id, undefined];
   }
 }
-
-async function publishOne(context, shot) {
-  const imageUrl = await imageUrlOf(context, shot);
-  return { name: shot.name, link: imageUrl ?? shot.artifactUrl, imageUrl };
-}
-
-const publishAll = (workflows, publish) =>
-  Promise.all(
-    workflows.map(async ({ shots, ...workflow }) => ({
-      ...workflow,
-      screenshots: await Promise.all(shots.map(publish)),
-    })),
-  );
 
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -60,13 +48,17 @@ const isOutdated = (asset, { pr, prefix, now }) =>
   now - Date.parse(asset.created_at) > RETENTION_MS;
 
 export async function publishScreenshots({ client, transport, repo, pr, sha, workflows, now = Date.now() }) {
-  if (workflows.every(({ shots }) => shots.length === 0)) return publishAll(workflows, () => undefined);
+  const wanted = workflows.flatMap((workflow) => workflow.artifacts).filter((item) => isScreenshot(item.name));
+  if (wanted.length === 0) return workflows;
   const release = await ensureRelease(client, repo);
   const assets = await listAll(client, assetsPath(repo, release));
   const prefix = `pr-${pr}-${sha.slice(0, 7)}-`;
   const context = { client, transport, repo, release, prefix, known: new Map(assets.map((a) => [a.name, a])) };
-  const published = await publishAll(workflows, (shot) => publishOne(context, shot));
+  const urls = new Map(await Promise.all(wanted.map((artifact) => publishOne(context, artifact))));
   const outdated = assets.filter((asset) => isOutdated(asset, { pr, prefix, now }));
   await Promise.all(outdated.map((asset) => client.rest('DELETE', `/repos/${repo}/releases/assets/${asset.id}`)));
-  return published;
+  return workflows.map((workflow) => ({
+    ...workflow,
+    artifacts: workflow.artifacts.map((artifact) => ({ ...artifact, imageUrl: urls.get(artifact.id) })),
+  }));
 }
