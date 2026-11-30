@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { useFavorites } from '../locations/useFavorites.ts';
 import { CurrentWeather } from './CurrentWeather.tsx';
+import { DailyWeather, HourlyWeather } from './ForecastWeather.tsx';
 import { weatherLocation } from './weather-location.ts';
 
 export function WeatherPage() {
@@ -26,6 +27,8 @@ export function WeatherPage() {
     <div className="weather-page">
       <h1>{t('weather.title', { name })}</h1>
       <CurrentWeather location={location} />
+      <HourlyWeather location={location} />
+      <DailyWeather location={location} />
     </div>
   );
 }

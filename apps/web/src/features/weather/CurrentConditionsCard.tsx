@@ -9,14 +9,11 @@ import {
   formatPercent,
   formatSpeed,
   formatTemperature,
+  optional,
 } from './weather-format.ts';
 
 type FactKey =
   'feelsLike' | 'humidity' | 'wind' | 'gusts' | 'pressure' | 'precipitation' | 'cloudCover' | 'visibility' | 'uvIndex';
-
-function optional(value: number | null, format: (value: number) => string): string | null {
-  return value === null ? null : format(value);
-}
 
 function windValue(conditions: CurrentConditions, language: string, t: TFunction): string | null {
   const { windSpeedKmh, windDirectionDegrees } = conditions;

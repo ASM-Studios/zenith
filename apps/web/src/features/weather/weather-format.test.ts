@@ -1,5 +1,12 @@
 import { describe, expect, test } from 'vitest';
-import { compassPoint, formatDistance, formatTemperature, formatTime } from './weather-format.ts';
+import {
+  compassPoint,
+  formatDay,
+  formatDistance,
+  formatHour,
+  formatTemperature,
+  formatTime,
+} from './weather-format.ts';
 
 describe('weather formatting', () => {
   test('formats temperatures in whole degrees Celsius', () => {
@@ -24,5 +31,14 @@ describe('weather formatting', () => {
 
   test('formats a time in the given time zone and language', () => {
     expect(formatTime('2026-01-15T22:00:00Z', 'fr', 'UTC')).toContain('22:00');
+  });
+
+  test('formats an hour in the given time zone', () => {
+    expect(formatHour('2026-01-15T22:00:00Z', 'fr', 'UTC')).toContain('22');
+  });
+
+  test('formats a local date as its own day whatever the time zone', () => {
+    expect(formatDay('2026-01-15', 'en')).toContain('Thursday');
+    expect(formatDay('2026-01-15', 'en')).toContain('15');
   });
 });

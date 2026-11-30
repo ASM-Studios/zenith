@@ -164,6 +164,17 @@
       "rain-showers": "Rain showers",
       "snow-showers": "Snow showers",
       "thunderstorm": "Thunderstorm"
+    },
+    "hourly": {
+      "title": "Next 48 hours",
+      "precipitation": "{{value}} chance of rain",
+      "cloudCover": "{{value}} cloud cover"
+    },
+    "daily": {
+      "title": "Next 7 days",
+      "range": "{{min}} to {{max}}",
+      "precipitation": "{{value}} chance of rain",
+      "uvIndex": "UV {{value}}"
     }
   },
   "footer": {

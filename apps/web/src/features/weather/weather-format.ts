@@ -8,6 +8,10 @@ function unit(value: number, language: string, name: string, maximumFractionDigi
   return new Intl.NumberFormat(language, { style: 'unit', unit: name, maximumFractionDigits }).format(value);
 }
 
+export function optional(value: number | null, format: (value: number) => string): string | null {
+  return value === null ? null : format(value);
+}
+
 export function formatTemperature(celsius: number, language: string): string {
   return unit(celsius, language, 'celsius');
 }
@@ -39,6 +43,19 @@ export function formatTime(instant: Date | string, language: string, timeZone?: 
     minute: '2-digit',
     timeZone,
   }).format(new Date(instant));
+}
+
+export function formatHour(instant: string, language: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat(language, { weekday: 'short', hour: '2-digit', timeZone }).format(new Date(instant));
+}
+
+export function formatDay(date: string, language: string): string {
+  return new Intl.DateTimeFormat(language, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(new Date(`${date}T00:00:00Z`));
 }
 
 export function compassPoint(degrees: number): CompassPoint {

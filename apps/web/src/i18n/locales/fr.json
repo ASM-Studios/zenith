@@ -164,6 +164,17 @@
       "rain-showers": "Averses de pluie",
       "snow-showers": "Averses de neige",
       "thunderstorm": "Orage"
+    },
+    "hourly": {
+      "title": "Prochaines 48 heures",
+      "precipitation": "{{value}} de risque de pluie",
+      "cloudCover": "{{value}} de couverture nuageuse"
+    },
+    "daily": {
+      "title": "7 prochains jours",
+      "range": "{{min}} à {{max}}",
+      "precipitation": "{{value}} de risque de pluie",
+      "uvIndex": "UV {{value}}"
     }
   },
   "footer": {
