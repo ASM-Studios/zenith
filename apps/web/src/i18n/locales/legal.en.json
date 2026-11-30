@@ -1,0 +1,68 @@
+{
+  "legalNotice": {
+    "title": "Legal notices",
+    "intro": "Zenith is free software that anyone can host. This instance is published by the operator named below.",
+    "missing": "Not provided by this instance",
+    "publisher": {
+      "title": "Publisher",
+      "name": "Name",
+      "status": "Legal status",
+      "address": "Address"
+    },
+    "director": {
+      "title": "Publication director",
+      "name": "Name"
+    },
+    "contact": {
+      "title": "Contact",
+      "email": "Email"
+    },
+    "host": {
+      "title": "Host",
+      "name": "Name",
+      "address": "Address"
+    },
+    "license": {
+      "title": "Source code",
+      "body": "The Zenith source code is released under the GPL-3.0. Data and models keep their own licenses, listed on the sources page."
+    }
+  },
+  "privacy": {
+    "title": "Privacy and personal data",
+    "collected": {
+      "title": "Data we collect",
+      "account": "Your account: name, username, email address and password hash.",
+      "sessions": "Your sessions: IP address, browser user agent, creation and expiry dates.",
+      "locations": "Your favorite locations: name and coordinates.",
+      "preferences": "Your preferences: the weather source chosen for each variable.",
+      "none": "Without an account, Zenith stores nothing about you on its servers. The chosen language stays in your browser."
+    },
+    "purpose": {
+      "title": "Why",
+      "body": "This data is used only to sign you in, keep your session secure and show the forecast for your locations. It is never sold, shared for advertising or used for tracking."
+    },
+    "retention": {
+      "title": "How long",
+      "body": "Account data, locations and preferences are kept until you delete your account. Sessions are deleted when they expire or when you sign out."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "Under the GDPR you can access, correct, export and delete your data, and object to its processing.",
+      "export": "Download all your data as a JSON file from your settings.",
+      "delete": "Delete your account and all its data from your settings.",
+      "settingsLink": "Open the settings",
+      "complaint": "You can also file a complaint with the CNIL (cnil.fr)."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "For any question about your data, use the contact given in the legal notices."
+    }
+  },
+  "sources": {
+    "title": "Sources and licenses",
+    "intro": "Zenith combines open data. Each source keeps its license, and each data screen credits the source it shows.",
+    "license": "License",
+    "attribution": "Attribution",
+    "more": "The full list, including the star catalog, constellation lines and light pollution data, is in the ATTRIBUTIONS file of the source code."
+  }
+}

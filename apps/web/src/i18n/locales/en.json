@@ -114,5 +114,12 @@
       "positionUnavailable": "Your position is not available right now.",
       "generic": "Something went wrong, try again."
     }
+  },
+  "footer": {
+    "label": "Legal",
+    "legal": "Legal notices",
+    "privacy": "Privacy",
+    "sources": "Sources and licenses",
+    "attribution": "Weather data by Open-Meteo.com, MET Norway and Météo-France. Space weather by NOAA SWPC."
   }
 }

@@ -3,10 +3,12 @@ import { initReactI18next } from 'react-i18next';
 import { fallbackLanguage, type Language } from './languages.ts';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
+import legalEn from './locales/legal.en.json';
+import legalFr from './locales/legal.fr.json';
 
 export const resources = {
-  en: { translation: en },
-  fr: { translation: fr },
+  en: { translation: { ...en, ...legalEn } },
+  fr: { translation: { ...fr, ...legalFr } },
 } as const;
 
 export function createI18n(language: Language) {

@@ -1,0 +1,68 @@
+{
+  "legalNotice": {
+    "title": "Mentions légales",
+    "intro": "Zenith est un logiciel libre que chacun peut héberger. Cette instance est éditée par l'opérateur indiqué ci-dessous.",
+    "missing": "Non renseigné par cette instance",
+    "publisher": {
+      "title": "Éditeur",
+      "name": "Nom",
+      "status": "Statut juridique",
+      "address": "Adresse"
+    },
+    "director": {
+      "title": "Directeur de la publication",
+      "name": "Nom"
+    },
+    "contact": {
+      "title": "Contact",
+      "email": "E-mail"
+    },
+    "host": {
+      "title": "Hébergeur",
+      "name": "Nom",
+      "address": "Adresse"
+    },
+    "license": {
+      "title": "Code source",
+      "body": "Le code source de Zenith est publié sous licence GPL-3.0. Les données et modèles gardent leur propre licence, listée sur la page des sources."
+    }
+  },
+  "privacy": {
+    "title": "Confidentialité et données personnelles",
+    "collected": {
+      "title": "Données collectées",
+      "account": "Votre compte : nom, nom d'utilisateur, adresse e-mail et empreinte du mot de passe.",
+      "sessions": "Vos sessions : adresse IP, navigateur utilisé, dates de création et d'expiration.",
+      "locations": "Vos lieux favoris : nom et coordonnées.",
+      "preferences": "Vos préférences : la source météo choisie pour chaque variable.",
+      "none": "Sans compte, Zenith ne conserve rien sur vous sur ses serveurs. La langue choisie reste dans votre navigateur."
+    },
+    "purpose": {
+      "title": "Pourquoi",
+      "body": "Ces données servent uniquement à vous connecter, sécuriser votre session et afficher les prévisions de vos lieux. Elles ne sont jamais vendues, partagées à des fins publicitaires ni utilisées pour vous suivre."
+    },
+    "retention": {
+      "title": "Combien de temps",
+      "body": "Les données du compte, les lieux et les préférences sont conservés jusqu'à la suppression du compte. Les sessions sont supprimées à leur expiration ou à la déconnexion."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "body": "Le RGPD vous permet d'accéder à vos données, de les rectifier, de les exporter, de les supprimer et de vous opposer à leur traitement.",
+      "export": "Téléchargez toutes vos données au format JSON depuis vos paramètres.",
+      "delete": "Supprimez votre compte et toutes ses données depuis vos paramètres.",
+      "settingsLink": "Ouvrir les paramètres",
+      "complaint": "Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr)."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "Pour toute question sur vos données, utilisez le contact indiqué dans les mentions légales."
+    }
+  },
+  "sources": {
+    "title": "Sources et licences",
+    "intro": "Zenith combine des données ouvertes. Chaque source garde sa licence, et chaque écran de données crédite la source affichée.",
+    "license": "Licence",
+    "attribution": "Attribution",
+    "more": "La liste complète, avec le catalogue d'étoiles, les tracés des constellations et les données de pollution lumineuse, se trouve dans le fichier ATTRIBUTIONS du code source."
+  }
+}

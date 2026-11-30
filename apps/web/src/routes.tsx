@@ -7,6 +7,9 @@ import { SignInPage } from './features/auth/SignInPage.tsx';
 import { SignUpPage } from './features/auth/SignUpPage.tsx';
 import { VerifyEmailPage } from './features/auth/VerifyEmailPage.tsx';
 import { HomePage } from './features/home/HomePage.tsx';
+import { LegalPage } from './features/legal/LegalPage.tsx';
+import { PrivacyPage } from './features/legal/PrivacyPage.tsx';
+import { SourcesPage } from './features/legal/SourcesPage.tsx';
 import { LocationsPage } from './features/locations/LocationsPage.tsx';
 import { DeleteAccountPage } from './features/settings/DeleteAccountPage.tsx';
 import { RequireSession } from './features/settings/RequireSession.tsx';
@@ -25,6 +28,9 @@ export const routes: RouteObject[] = [
           { path: 'sign-up', element: <SignUpPage /> },
           { path: 'verify-email', element: <VerifyEmailPage /> },
           { path: 'locations', element: <LocationsPage /> },
+          { path: 'legal', element: <LegalPage /> },
+          { path: 'privacy', element: <PrivacyPage /> },
+          { path: 'sources', element: <SourcesPage /> },
           {
             element: <RequireSession />,
             children: [
