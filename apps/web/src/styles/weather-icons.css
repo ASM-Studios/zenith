@@ -1,0 +1,64 @@
+.weather-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.weather-icon--sun {
+  color: #e8a10c;
+}
+
+.weather-icon--cloud {
+  color: #7b8798;
+}
+
+.weather-icon--fog {
+  color: #95a0b0;
+}
+
+.weather-icon--rain {
+  color: #2f7fd8;
+}
+
+.weather-icon--ice {
+  color: #2aa3b8;
+}
+
+.weather-icon--snow {
+  color: #6c9fd6;
+}
+
+.weather-icon--storm {
+  color: #7a4fe0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .weather-icon--sun {
+    color: #ffc24b;
+  }
+
+  .weather-icon--cloud {
+    color: #b3bdcc;
+  }
+
+  .weather-icon--fog {
+    color: #9aa5b8;
+  }
+
+  .weather-icon--rain {
+    color: #6aa6ff;
+  }
+
+  .weather-icon--ice {
+    color: #5fd3e0;
+  }
+
+  .weather-icon--snow {
+    color: #cfe2ff;
+  }
+
+  .weather-icon--storm {
+    color: #b39dff;
+  }
+}

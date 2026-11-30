@@ -39,11 +39,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-.weather-current__condition {
-  margin: 4px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text-secondary);
+.weather-current__now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .weather-facts {

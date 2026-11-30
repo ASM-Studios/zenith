@@ -1,6 +1,7 @@
 import type { CurrentConditions } from '@zenith/core';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { ConditionIcon } from './ConditionIcon.tsx';
 import {
   compassPoint,
   formatDistance,
@@ -45,9 +46,9 @@ export function CurrentConditionsCard({ conditions }: { conditions: CurrentCondi
 
   return (
     <div className="weather-current">
-      <div>
+      <div className="weather-current__now">
+        <ConditionIcon condition={conditions.condition} size={44} />
         <p className="weather-current__temperature">{formatTemperature(conditions.temperatureCelsius, language)}</p>
-        <p className="weather-current__condition">{t(`weather.conditions.${conditions.condition}`)}</p>
       </div>
       <dl className="weather-facts">
         {facts.map(([key, value]) =>

@@ -20,7 +20,7 @@ describe('current conditions card', () => {
     renderCard(stubCurrentConditions);
 
     expect(screen.getByText('-2°C')).toBeTruthy();
-    expect(screen.getByText('Clear')).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'Clear' })).toBeTruthy();
     expect(screen.getByText('8 km/h from NE')).toBeTruthy();
   });
 
