@@ -5,6 +5,7 @@ import { AuthCard } from '../auth/AuthCard.tsx';
 import { AuthError } from '../auth/AuthError.tsx';
 import { useAuthAction } from '../auth/useAuthAction.ts';
 import { useSession } from '../auth/useSession.ts';
+import { ExportDataSection } from './ExportDataSection.tsx';
 
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
@@ -51,6 +52,7 @@ export function SettingsPage() {
           <AuthError state={action.state} />
         </div>
       </section>
+      <ExportDataSection />
       <section className="settings-section">
         <h2 className="settings-section__title">{t('settings.danger.title')}</h2>
         <Link className="button button--danger" to={`/${i18n.language}/settings/delete-account`}>

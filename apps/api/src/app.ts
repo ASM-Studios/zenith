@@ -1,6 +1,7 @@
 import type { WeatherProvider } from '@zenith/core';
 import Fastify from 'fastify';
 import type { Logger } from 'pino';
+import { accountExportRoutes } from './modules/account/account-export.routes.ts';
 import { authRoutes } from './modules/auth/auth.routes.ts';
 import { locationRoutes } from './modules/favorites/locations.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
@@ -27,6 +28,7 @@ export function buildApp({ logger, cache, weatherProviders = [] }: AppDependenci
   app.register(authRoutes);
   app.register(locationRoutes);
   app.register(preferenceRoutes);
+  app.register(accountExportRoutes);
   app.register(weatherRoutes, { service: weatherService, sourcePreferences: sessionSourcePreferences });
 
   return app;
