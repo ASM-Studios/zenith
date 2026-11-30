@@ -1,21 +1,26 @@
 {
   "legalNotice": {
     "title": "Mentions légales",
+    "intro": "Zenith est un logiciel libre que chacun peut héberger. Cette instance est éditée par l'opérateur indiqué ci-dessous.",
+    "missing": "Non renseigné par cette instance",
     "publisher": {
       "title": "Éditeur",
-      "body": "Zenith est édité par TODO nom de l'éditeur, TODO statut juridique, TODO adresse."
+      "name": "Nom",
+      "status": "Statut juridique",
+      "address": "Adresse"
     },
     "director": {
       "title": "Directeur de la publication",
-      "body": "TODO directeur de la publication."
+      "name": "Nom"
     },
     "contact": {
       "title": "Contact",
-      "body": "TODO adresse e-mail de contact."
+      "email": "E-mail"
     },
     "host": {
       "title": "Hébergeur",
-      "body": "TODO nom de l'hébergeur, TODO adresse de l'hébergeur."
+      "name": "Nom",
+      "address": "Adresse"
     },
     "license": {
       "title": "Code source",

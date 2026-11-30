@@ -1,21 +1,26 @@
 {
   "legalNotice": {
     "title": "Legal notices",
+    "intro": "Zenith is free software that anyone can host. This instance is published by the operator named below.",
+    "missing": "Not provided by this instance",
     "publisher": {
       "title": "Publisher",
-      "body": "Zenith is published by TODO publisher name, TODO legal status, TODO address."
+      "name": "Name",
+      "status": "Legal status",
+      "address": "Address"
     },
     "director": {
       "title": "Publication director",
-      "body": "TODO publication director."
+      "name": "Name"
     },
     "contact": {
       "title": "Contact",
-      "body": "TODO contact email."
+      "email": "Email"
     },
     "host": {
       "title": "Host",
-      "body": "TODO host name, TODO host address."
+      "name": "Name",
+      "address": "Address"
     },
     "license": {
       "title": "Source code",

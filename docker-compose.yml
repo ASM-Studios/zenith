@@ -98,6 +98,13 @@ services:
       dockerfile: apps/web/Dockerfile
       args:
         VITE_SITE_URL: ${WEB_SITE_URL:-}
+        VITE_LEGAL_PUBLISHER_NAME: ${LEGAL_PUBLISHER_NAME:-}
+        VITE_LEGAL_PUBLISHER_STATUS: ${LEGAL_PUBLISHER_STATUS:-}
+        VITE_LEGAL_PUBLISHER_ADDRESS: ${LEGAL_PUBLISHER_ADDRESS:-}
+        VITE_LEGAL_DIRECTOR: ${LEGAL_DIRECTOR:-}
+        VITE_LEGAL_CONTACT_EMAIL: ${LEGAL_CONTACT_EMAIL:-}
+        VITE_LEGAL_HOST_NAME: ${LEGAL_HOST_NAME:-}
+        VITE_LEGAL_HOST_ADDRESS: ${LEGAL_HOST_ADDRESS:-}
     image: zenith-web:latest
     restart: unless-stopped
     environment:

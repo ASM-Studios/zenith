@@ -6,6 +6,13 @@ RUN npm ci --workspace=@zenith/web --include-workspace-root
 COPY tsconfig.base.json ./
 COPY apps/web apps/web
 ARG VITE_SITE_URL
+ARG VITE_LEGAL_PUBLISHER_NAME
+ARG VITE_LEGAL_PUBLISHER_STATUS
+ARG VITE_LEGAL_PUBLISHER_ADDRESS
+ARG VITE_LEGAL_DIRECTOR
+ARG VITE_LEGAL_CONTACT_EMAIL
+ARG VITE_LEGAL_HOST_NAME
+ARG VITE_LEGAL_HOST_ADDRESS
 RUN npm run build --workspace=@zenith/web
 
 FROM docker.io/nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime
