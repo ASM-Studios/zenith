@@ -33,7 +33,7 @@ function fakeTransport({ failing = [] } = {}) {
   };
 }
 
-const workflows = [{ name: 'CI', runId: 1, jobs: [], artifacts: [{ id: 5, name: 'web-home.png' }] }];
+const workflows = [{ name: 'CI', runId: 1, jobs: [], artifacts: [{ id: 5, name: 'web-desktop-home.png' }] }];
 const publish = (client, transport, input = workflows) =>
   publishScreenshots({ client, transport, repo: 'o/r', pr: 4, sha: 'abcdef1234567', workflows: input });
 
@@ -41,12 +41,12 @@ describe('publishScreenshots', () => {
   it('uploads each screenshot and hands back its public url', async () => {
     const transport = fakeTransport();
     const [workflow] = await publish(fakeClient(), transport);
-    expect(transport.uploads).toEqual(['pr-4-abcdef1-5-web-home.png']);
-    expect(workflow.artifacts[0].imageUrl).toBe('https://assets.test/pr-4-abcdef1-5-web-home.png');
+    expect(transport.uploads).toEqual(['pr-4-abcdef1-5-web-desktop-home.png']);
+    expect(workflow.artifacts[0].imageUrl).toBe('https://assets.test/pr-4-abcdef1-5-web-desktop-home.png');
   });
 
   it('does not upload a screenshot that is already a release asset', async () => {
-    const name = 'pr-4-abcdef1-5-web-home.png';
+    const name = 'pr-4-abcdef1-5-web-desktop-home.png';
     const asset = { id: 1, name, browser_download_url: 'https://assets.test/old' };
     const transport = fakeTransport();
     const [workflow] = await publish(fakeClient({ assets: [asset] }), transport);
@@ -56,11 +56,30 @@ describe('publishScreenshots', () => {
 
   it('deletes the assets of earlier commits of the same pull request only', async () => {
     const assets = [
-      { id: 1, name: 'pr-4-1111111-3-web-home.png' },
-      { id: 2, name: 'pr-44-1111111-3-web-home.png' },
+      { id: 1, name: 'pr-4-1111111-3-web-desktop-home.png' },
+      { id: 2, name: 'pr-44-1111111-3-web-desktop-home.png' },
     ];
     const client = fakeClient({ assets });
     await publish(client, fakeTransport());
+    const deleted = client.calls.filter(([method]) => method === 'DELETE').map(([, path]) => path);
+    expect(deleted).toEqual(['/repos/o/r/releases/assets/1']);
+  });
+
+  it('deletes the assets of any pull request once they are older than thirty days', async () => {
+    const assets = [
+      { id: 1, name: 'pr-7-1111111-3-web-desktop-home.png', created_at: '2026-01-01T00:00:00Z' },
+      { id: 2, name: 'pr-8-1111111-3-web-desktop-home.png', created_at: '2026-01-20T00:00:00Z' },
+    ];
+    const client = fakeClient({ assets });
+    await publishScreenshots({
+      client,
+      transport: fakeTransport(),
+      repo: 'o/r',
+      pr: 4,
+      sha: 'abcdef1234567',
+      workflows,
+      now: Date.parse('2026-02-05T00:00:00Z'),
+    });
     const deleted = client.calls.filter(([method]) => method === 'DELETE').map(([, path]) => path);
     expect(deleted).toEqual(['/repos/o/r/releases/assets/1']);
   });
@@ -78,17 +97,17 @@ describe('publishScreenshots', () => {
         runId: 1,
         jobs: [],
         artifacts: [
-          { id: 5, name: 'web-home.png' },
-          { id: 6, name: 'web-home-fr.png' },
+          { id: 5, name: 'web-desktop-home.png' },
+          { id: 6, name: 'web-phone-home.png' },
         ],
       },
     ];
-    const [workflow] = await publish(fakeClient(), fakeTransport({ failing: ['home-fr'] }), input);
+    const [workflow] = await publish(fakeClient(), fakeTransport({ failing: ['web-phone'] }), input);
     expect(workflow.artifacts.map((artifact) => artifact.imageUrl === undefined)).toEqual([false, true]);
   });
 
   it('uses the asset a concurrent report uploaded when its own upload is refused', async () => {
-    const name = 'pr-4-abcdef1-5-web-home.png';
+    const name = 'pr-4-abcdef1-5-web-desktop-home.png';
     const client = fakeClient();
     let listings = 0;
     const rest = client.rest;
@@ -98,7 +117,7 @@ describe('publishScreenshots', () => {
         return ++listings === 1 ? [] : [{ id: 1, name, browser_download_url: 'https://assets.test/other' }];
       return rest(method, path);
     };
-    const transport = { ...fakeTransport({ failing: ['web-home'] }) };
+    const transport = { ...fakeTransport({ failing: ['web-desktop-home'] }) };
     const [workflow] = await publish(client, transport);
     expect(workflow.artifacts[0].imageUrl).toBe('https://assets.test/other');
   });

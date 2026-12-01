@@ -41,7 +41,13 @@ async function publishOne(context, artifact) {
   }
 }
 
-export async function publishScreenshots({ client, transport, repo, pr, sha, workflows }) {
+const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+const isOutdated = (asset, { pr, prefix, now }) =>
+  (asset.name.startsWith(`pr-${pr}-`) && !asset.name.startsWith(prefix)) ||
+  now - Date.parse(asset.created_at) > RETENTION_MS;
+
+export async function publishScreenshots({ client, transport, repo, pr, sha, workflows, now = Date.now() }) {
   const wanted = workflows.flatMap((workflow) => workflow.artifacts).filter((item) => isScreenshot(item.name));
   if (wanted.length === 0) return workflows;
   const release = await ensureRelease(client, repo);
@@ -49,7 +55,7 @@ export async function publishScreenshots({ client, transport, repo, pr, sha, wor
   const prefix = `pr-${pr}-${sha.slice(0, 7)}-`;
   const context = { client, transport, repo, release, prefix, known: new Map(assets.map((a) => [a.name, a])) };
   const urls = new Map(await Promise.all(wanted.map((artifact) => publishOne(context, artifact))));
-  const outdated = assets.filter((asset) => asset.name.startsWith(`pr-${pr}-`) && !asset.name.startsWith(prefix));
+  const outdated = assets.filter((asset) => isOutdated(asset, { pr, prefix, now }));
   await Promise.all(outdated.map((asset) => client.rest('DELETE', `/repos/${repo}/releases/assets/${asset.id}`)));
   return workflows.map((workflow) => ({
     ...workflow,
