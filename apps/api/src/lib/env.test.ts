@@ -58,6 +58,16 @@ describe('loadConfig', () => {
     expect(config.server).toEqual({ env: 'production', host: '127.0.0.1', port: 8080, logLevel: 'debug' });
   });
 
+  it('refuses a plain http auth URL in production', () => {
+    const env = { ...validEnv, NODE_ENV: 'production', BETTER_AUTH_URL: 'http://zenith.example' };
+    expect(() => loadConfig(env)).toThrow(ConfigError);
+    expect(() => loadConfig(env)).toThrow(/BETTER_AUTH_URL/);
+  });
+
+  it('accepts a plain http auth URL outside production', () => {
+    expect(() => loadConfig({ ...validEnv, BETTER_AUTH_URL: 'http://zenith.example' })).not.toThrow();
+  });
+
   it.each(['abc', '0', '70000', '3.5'])('rejects API_PORT=%s', (port) => {
     expect(() => loadConfig({ ...validEnv, API_PORT: port })).toThrow(ConfigError);
   });

@@ -7,6 +7,7 @@ import time
 
 from env_file import ensure_env
 from repo import toplevel
+from smoke_headers import check_headers, published_port
 
 POLL_SECONDS = 2
 STOP_LIMIT_MS = 5000
@@ -118,6 +119,13 @@ def check_stops(stack):
     return problems
 
 
+def header_checks(stack, down):
+    if "web" in down:
+        return []
+    base = f"http://localhost:{published_port(stack.run('port', 'web', '8080').stdout)}"
+    return [f"headers-{name}" for name, path in (("web", "/"), ("api", "/ping")) if not check_headers(name, base + path)]
+
+
 def main():
     parser = argparse.ArgumentParser(description="Start the compose stack, check it, tear it down")
     parser.add_argument("--project", default="zenith-smoke")
@@ -147,8 +155,9 @@ def main():
             line = wait_log(stack, service, pattern, time.monotonic() + args.timeout)
             print(f"log {service}: {line}" if line else f"log {service}: no line matches {pattern.pattern!r}")
             missing += [] if line else [service]
+        headers = header_checks(stack, failed + waiting)
         print_logs(stack, sorted(set(failed + waiting + missing)))
-        problems = failed + waiting + missing + ([] if args.keep else check_stops(stack))
+        problems = failed + waiting + missing + headers + ([] if args.keep else check_stops(stack))
     finally:
         if not args.keep:
             stack.run("down", "-v")

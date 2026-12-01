@@ -3,6 +3,7 @@ import Fastify from 'fastify';
 import type { Logger } from 'pino';
 import { accountExportRoutes } from './modules/account/account-export.routes.ts';
 import { handleError } from './lib/error-handler.ts';
+import { setSecurityHeaders } from './lib/security-headers.ts';
 import { authRoutes } from './modules/auth/auth.routes.ts';
 import { locationRoutes } from './modules/favorites/locations.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
@@ -24,6 +25,7 @@ export function buildApp({ logger, cache, weatherProviders = [] }: AppDependenci
     logger: logger.child({ module: 'weather' }),
   });
 
+  app.addHook('onRequest', setSecurityHeaders);
   app.setErrorHandler(handleError);
   app.decorate('cache', cache);
   app.get('/ping', async () => 'pong');

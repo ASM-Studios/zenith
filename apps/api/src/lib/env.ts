@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isSecureAuthUrl } from './https-policy.ts';
 
 export const serverEnv = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
@@ -39,14 +40,24 @@ export const mailEnv = z.object({
   MAIL_FROM: z.string().min(3),
 });
 
-const appEnv = z.object({
-  ...serverEnv.shape,
-  ...databaseEnv.shape,
-  ...redisEnv.shape,
-  ...authEnv.shape,
-  ...weatherEnv.shape,
-  ...mailEnv.shape,
-});
+const appEnv = z
+  .object({
+    ...serverEnv.shape,
+    ...databaseEnv.shape,
+    ...redisEnv.shape,
+    ...authEnv.shape,
+    ...weatherEnv.shape,
+    ...mailEnv.shape,
+  })
+  .superRefine((env, ctx) => {
+    if (env.NODE_ENV === 'production' && !isSecureAuthUrl(env.BETTER_AUTH_URL)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['BETTER_AUTH_URL'],
+        message: 'must use https in production, except on a loopback host',
+      });
+    }
+  });
 
 export type Env = Record<string, string | undefined>;
 
