@@ -19,15 +19,10 @@ export function listLocations(userId: string) {
     .orderBy(asc(location.createdAt), asc(location.id));
 }
 
-function lastPerCoordinates(inputs: LocationInput[]) {
-  const byCoordinates = new Map(inputs.map((input) => [`${input.latitude},${input.longitude}`, input]));
-  return [...byCoordinates.values()];
-}
-
 export async function upsertLocations(userId: string, inputs: LocationInput[]) {
   await db
     .insert(location)
-    .values(lastPerCoordinates(inputs).map(({ name, latitude, longitude }) => ({ userId, name, latitude, longitude })))
+    .values(inputs.map(({ name, latitude, longitude }) => ({ userId, name, latitude, longitude })))
     .onConflictDoUpdate({
       target: [location.userId, location.latitude, location.longitude],
       set: { name: sql`excluded.name` },

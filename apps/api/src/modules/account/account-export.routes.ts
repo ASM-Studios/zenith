@@ -1,6 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { requireSession } from '../auth/session.ts';
-import { exportAccount } from './account-export.repository.ts';
+import { exportAccount } from './account-export.service.ts';
 
 export const accountExportRoutes: FastifyPluginAsync = async (app) => {
   app.addHook('preHandler', requireSession);

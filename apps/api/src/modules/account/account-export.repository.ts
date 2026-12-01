@@ -58,20 +58,13 @@ function preferencesOf(userId: string) {
     .where(eq(userPreference.userId, userId));
 }
 
-export async function exportAccount(userId: string, exportedAt: Date) {
-  const [[profile], sessions, signInMethods, locations, [preferences]] = await Promise.all([
+export async function loadAccountRecords(userId: string) {
+  const [profile, sessions, signInMethods, locations, preferences] = await Promise.all([
     profileOf(userId),
     sessionsOf(userId),
     signInMethodsOf(userId),
     locationsOf(userId),
     preferencesOf(userId),
   ]);
-  return {
-    exportedAt,
-    profile,
-    sessions,
-    signInMethods,
-    locations,
-    preferences: preferences ?? { sourcePreferences: {}, updatedAt: null },
-  };
+  return { profile, sessions, signInMethods, locations, preferences };
 }
