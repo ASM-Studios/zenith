@@ -1,5 +1,6 @@
 import type { Page } from 'playwright';
 import type { Session } from '../src/dev/screenshot-plan.ts';
+import { weatherReading } from './screenshot-weather.ts';
 
 const apiPattern = /\/(api|ping)(\/|$)/;
 
@@ -19,7 +20,7 @@ function bodyFor(url: URL, method: string, session: Session): unknown {
   if (url.pathname === '/api/me/locations' && method === 'GET') {
     return sampleLocations;
   }
-  return {};
+  return weatherReading(url.pathname) ?? {};
 }
 
 export async function mockApi(page: Page, session: Session): Promise<void> {
