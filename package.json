@@ -17,6 +17,7 @@
   },
   "workspaces": [
     "packages/core",
+    "packages/cache",
     "packages/weather",
     "apps/api",
     "apps/web",

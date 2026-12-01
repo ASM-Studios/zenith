@@ -1,6 +1,5 @@
 import { z } from 'zod';
-import type { Cache } from '../ports/cache.ts';
-import type { WarnLogger } from '../ports/logger.ts';
+import type { Cache, WarnLogger } from '@zenith/cache';
 
 export const DEFAULT_BLOCK_SECONDS = 60;
 export const DEFAULT_DAILY_CALL_WARNING = 8_000;

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { Cache, CacheEntry, CacheStore } from '../../ports/cache.ts';
-import type { WarnLogger } from '../../ports/logger.ts';
+import type { Cache, CacheEntry, CacheStore } from '../ports/cache.ts';
+import type { WarnLogger } from '../ports/logger.ts';
 
 export interface CacheOptions {
   logger: WarnLogger;

@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
+    "@zenith/cache": "^1.0.0",
     "@zenith/core": "^1.0.0",
     "@zenith/weather": "^1.0.0",
     "better-auth": "^1.7.27",

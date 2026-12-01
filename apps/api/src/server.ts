@@ -3,7 +3,8 @@ import { client } from './db/index.ts';
 import { buildApp } from './app.ts';
 import { createLogger } from './lib/logger.ts';
 import { createRedis } from './lib/redis.ts';
-import { createCache, createMetNorwayProvider, createOpenMeteoProvider } from '@zenith/weather';
+import { createCache } from '@zenith/cache';
+import { createMetNorwayProvider, createOpenMeteoProvider } from '@zenith/weather';
 
 const logger = createLogger({ level: config.server.logLevel });
 const redis = createRedis(config.redis.url, logger);

@@ -1,4 +1,4 @@
-import type { CacheStore } from '../../ports/cache.ts';
+import type { CacheStore } from '../ports/cache.ts';
 
 export interface KeyValueStorage {
   getItem(key: string): string | null | Promise<string | null>;

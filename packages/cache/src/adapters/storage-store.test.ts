@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { createStorageStore, type KeyValueStorage } from './storage-store.ts';
-import { testClock } from '../../testing/index.ts';
+
+function testClock(start = new Date('2026-11-24T12:00:00.000Z')) {
+  let current = start;
+  return {
+    now: () => current,
+    advanceSeconds(seconds: number) {
+      current = new Date(current.getTime() + seconds * 1000);
+    },
+  };
+}
 
 function memoryStorage(): KeyValueStorage & { items: Map<string, string> } {
   const items = new Map<string, string>();
