@@ -1,8 +1,11 @@
 import argparse
+import io
 import json
 import sys
 import tempfile
 import unittest
+import urllib.error
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -12,6 +15,9 @@ sys.path.insert(0, str(ROOT / "hooks"))
 
 import lint_ts  # noqa: E402
 import smoke  # noqa: E402
+import smoke_headers  # noqa: E402
+
+ALL_HEADERS = {name.lower(): "value" for name in smoke_headers.REQUIRED_HEADERS}
 
 
 class ComposeState(unittest.TestCase):
@@ -78,6 +84,36 @@ class LintHook(unittest.TestCase):
         (tmp / "a.ts").touch()
         with mock.patch.object(lint_ts, "toplevel", return_value=tmp):
             self.assertIsNone(lint_ts.lint(tmp / "a.ts"))
+
+
+class SecurityHeaders(unittest.TestCase):
+    def test_reports_nothing_missing_when_all_headers_are_present_in_any_case(self):
+        headers = {name.upper(): "value" for name in smoke_headers.REQUIRED_HEADERS}
+        self.assertEqual(smoke_headers.missing_headers(headers), [])
+
+    def test_lists_the_absent_headers_in_sorted_order(self):
+        missing = smoke_headers.missing_headers({"Referrer-Policy": "no-referrer"})
+        expected = sorted(name for name in smoke_headers.REQUIRED_HEADERS if name != "Referrer-Policy")
+        self.assertEqual(missing, expected)
+
+    def test_reads_the_host_port_from_a_compose_port_binding(self):
+        self.assertEqual(smoke_headers.published_port("0.0.0.0:9090\n"), 9090)
+        self.assertEqual(smoke_headers.published_port("[::]:8080"), 8080)
+
+    def test_check_headers_reports_a_failed_request_as_false(self):
+        output = io.StringIO()
+        failure = mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("refused"))
+        with failure, redirect_stdout(output):
+            self.assertFalse(smoke_headers.check_headers("web", "http://localhost:8080/"))
+        self.assertIn("headers web: request failed", output.getvalue())
+
+    def test_check_headers_is_true_when_the_response_carries_every_header(self):
+        response = mock.MagicMock()
+        response.__enter__.return_value.headers = ALL_HEADERS
+        output = io.StringIO()
+        with mock.patch("urllib.request.urlopen", return_value=response), redirect_stdout(output):
+            self.assertTrue(smoke_headers.check_headers("api", "http://localhost:3000/ping"))
+        self.assertEqual(output.getvalue().strip(), "headers api: ok")
 
 
 if __name__ == "__main__":
