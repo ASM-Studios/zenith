@@ -8,8 +8,12 @@ declare module 'fastify' {
   }
 }
 
+export function findSession(request: FastifyRequest) {
+  return auth.api.getSession({ headers: fromNodeHeaders(request.headers) });
+}
+
 export async function requireSession(request: FastifyRequest) {
-  const session = await auth.api.getSession({ headers: fromNodeHeaders(request.headers) });
+  const session = await findSession(request);
   if (!session) {
     throw Object.assign(new Error('unauthorized'), { statusCode: 401 });
   }

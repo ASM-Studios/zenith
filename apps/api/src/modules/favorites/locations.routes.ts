@@ -1,7 +1,8 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { requireSession } from '../auth/session.ts';
 import { locationParams, postLocationsBody } from './locations.schema.ts';
-import { deleteLocation, listLocations, upsertLocations } from './locations.repository.ts';
+import { deleteLocation, listLocations } from './locations.repository.ts';
+import { saveLocations } from './locations.service.ts';
 
 export const locationRoutes: FastifyPluginAsync = async (app) => {
   app.addHook('preHandler', requireSession);
@@ -22,7 +23,7 @@ export const locationRoutes: FastifyPluginAsync = async (app) => {
       if (!body.success) {
         return reply.status(400).send({ error: 'invalid_body', issues: body.error.issues });
       }
-      return { locations: await upsertLocations(request.userId, body.data.locations) };
+      return { locations: await saveLocations(request.userId, body.data.locations) };
     },
   });
 
