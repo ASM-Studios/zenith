@@ -8,7 +8,11 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     method: ['GET', 'POST'],
     url: '/api/auth/*',
     async handler(request, reply) {
-      const url = new URL(request.url, `http://${request.headers.host}`);
+      const base = `http://${request.headers.host}`;
+      if (!URL.canParse(request.url, base)) {
+        return reply.status(400).send({ error: 'invalid_host' });
+      }
+      const url = new URL(request.url, base);
       const response = await auth.handler(
         new Request(url, {
           method: request.method,

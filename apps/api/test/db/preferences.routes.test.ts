@@ -87,6 +87,17 @@ describe('preferences routes', () => {
     expect(await db.select().from(userPreference)).toHaveLength(0);
   });
 
+  it('a NUL character in a key or a value returns 400 and stores nothing', async () => {
+    const ada = await signUpWithCookie(app, 'ada@example.com');
+
+    const inValue = await putRequest(ada, { weather: 'met\u0000no' });
+    const inKey = await putRequest(ada, { 'wea\u0000ther': 'metno' });
+
+    expect(inValue.statusCode).toBe(400);
+    expect(inKey.statusCode).toBe(400);
+    expect(await db.select().from(userPreference)).toHaveLength(0);
+  });
+
   it('deleting the user removes their preferences', async () => {
     const ada = await signUpWithCookie(app, 'ada@example.com');
     await putRequest(ada, { weather: 'metno' });

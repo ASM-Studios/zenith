@@ -138,6 +138,15 @@ describe('locations routes', () => {
     expect(await db.select().from(location)).toHaveLength(1);
   });
 
+  it('a NUL character in the name returns 400 and stores nothing', async () => {
+    const ada = await signUpWithCookie(app, 'ada@example.com');
+
+    const response = await postRequest(ada, [{ ...paris, name: 'Pa\u0000ris' }]);
+
+    expect(response.statusCode).toBe(400);
+    expect(await db.select().from(location)).toHaveLength(0);
+  });
+
   it('latitude 91 returns 400 and stores nothing', async () => {
     const ada = await signUpWithCookie(app, 'ada@example.com');
 
