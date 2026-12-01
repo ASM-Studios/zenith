@@ -59,9 +59,9 @@ Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 ## Local setup
 
 1. Install [devenv](https://devenv.sh), [direnv](https://direnv.net) and [Docker](https://docs.docker.com/get-docker/) with the Compose plugin, then run `direnv allow`. This provides Node 24 and the npm dependencies.
-2. Copy the environment file, then fill in `PASSWORD_PEPPER` and `BETTER_AUTH_SECRET` with the command given above each one; the API refuses to start without them:
+2. Create the environment file. It copies `.env.example` and fills every value announced by `# openssl rand -hex 32` (database and Redis passwords, `PASSWORD_PEPPER`, `BETTER_AUTH_SECRET`); the stack refuses to start without them:
    ```
-   cp .env.example .env
+   python3 .claude/scripts/env_file.py
    ```
    `SMTP_URL` and `MAIL_FROM` point to an SMTP server (Mailpit locally, a provider relay in production), where sign-up sends its verification link.
 3. Start the stack:

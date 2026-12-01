@@ -68,6 +68,17 @@ class EnvFile(unittest.TestCase):
         self.assertRegex(first, r"^PASSWORD_PEPPER=[0-9a-f]{64}$")
         self.assertNotEqual(first, second)
 
+    def test_generates_every_database_and_redis_password_of_the_real_example(self):
+        example = (SCRIPTS.parent.parent / ".env.example").read_text()
+        values = dict(line.split("=", 1) for line in env_file.fill_secrets(example).splitlines() if "=" in line)
+        passwords = [key for key in values if key.startswith(("POSTGRES_", "REDIS_")) and key.endswith("PASSWORD")]
+        self.assertEqual(
+            sorted(passwords),
+            ["POSTGRES_APP_PASSWORD", "POSTGRES_MIGRATE_PASSWORD", "POSTGRES_PASSWORD", "REDIS_PASSWORD"],
+        )
+        for key in passwords:
+            self.assertRegex(values[key], r"^[0-9a-f]{64}$", key)
+
     def test_never_overwrites_an_existing_env(self):
         root = Path(tempfile.mkdtemp())
         (root / ".env.example").write_text(TEMPLATE)

@@ -26,6 +26,24 @@ Postgres has no published port: it is only reachable from containers on the comp
 
 `db:generate` diffs the TypeScript schema against the last snapshot in `drizzle/meta/`; it never connects to Postgres. `drizzle-kit push`, `studio` and `introspect` do need a connection and are not used. If Studio is ever needed, publish the port on `127.0.0.1` only, in a local `compose.override.yml`.
 
+## Roles
+
+The API never connects with an account that can change the schema.
+
+| Account (`.env`) | Privileges | Used by |
+| --- | --- | --- |
+| `POSTGRES_USER` | superuser, created by the image on an empty volume | `db`, `db-roles` |
+| `POSTGRES_MIGRATE_USER` | owns the database, the `public` and `drizzle` schemas and every table | `migrate` |
+| `POSTGRES_APP_USER` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` on the tables of `public`, nothing else | `api` |
+
+The worker has no database credentials.
+
+`db-roles` runs `apps/api/src/db/roles.sql` with `psql` before every `migrate`. The script is idempotent: it creates both roles if they are missing, sets their passwords from `.env` (change a password there and restart the stack to rotate it), hands the database and any table still owned by another role to the migrate role, and grants the app role its rights on the existing tables. Default privileges give the app role the same rights on every table a later migration creates, so `migrate.ts` needs no grant.
+
+Redis requires `REDIS_PASSWORD`; the API and the worker pass it in `REDIS_URL`. Neither Postgres nor Redis publishes a port.
+
+`.env.example` holds no password: `python3 .claude/scripts/env_file.py` generates every one. Compose refuses to start when one is missing. `POSTGRES_PASSWORD` only applies to an empty volume, so changing it later needs `docker compose down -v`.
+
 ## Changing the schema
 
 1. Describe the table in TypeScript:
@@ -61,7 +79,7 @@ npm run db:generate -w @zenith/api     # migration for the difference
 
 ## Resetting the dev database
 
-Migrations on an empty database create everything, so "creating the database" and "migrating" are the same operation. Postgres itself creates the database and role from `POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD` the first time the `pgdata` volume is empty.
+Migrations on an empty database create everything, so "creating the database" and "migrating" are the same operation. Postgres itself creates the database and the superuser from `POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD` the first time the `pgdata` volume is empty; `db-roles` then creates the migrate and app roles.
 
 Start from an empty database (deletes all data):
 
