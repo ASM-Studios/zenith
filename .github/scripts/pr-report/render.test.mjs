@@ -58,26 +58,40 @@ describe('renderReport', () => {
         jobs: [],
         artifacts: [artifact(3, 'ios-home.png'), artifact(2, 'android-ubuntu-home.png'), artifact(1, 'coverage')],
       },
-      { name: 'CI', runId: 9, jobs: [], artifacts: [artifact(5, 'web-home.png')] },
+      { name: 'CI', runId: 9, jobs: [], artifacts: [artifact(5, 'web-desktop-home.png')] },
     ]);
     expect(report).toContain('https://github.com/o/r/actions/runs/7/artifacts/2');
-    expect(report.indexOf('**Web**')).toBeLessThan(report.indexOf('**Android**'));
+    expect(report.indexOf('**Web desktop**')).toBeLessThan(report.indexOf('**Android**'));
     expect(report.indexOf('**Android**')).toBeLessThan(report.indexOf('**iOS**'));
     expect(report).not.toContain('coverage');
   });
 
   it('embeds the screenshot image when it has a public url', () => {
-    const shot = { id: 5, name: 'web-home.png', imageUrl: 'https://assets.test/web-home.png' };
-    const report = render([{ name: 'CI', runId: 9, jobs: [], artifacts: [shot, artifact(6, 'web-home-fr.png')] }]);
-    expect(report).toContain('<img src="https://assets.test/web-home.png" alt="web-home.png" width="220">');
+    const shot = { id: 5, name: 'web-desktop-home.png', imageUrl: 'https://assets.test/web-desktop-home.png' };
+    const report = render([{ name: 'CI', runId: 9, jobs: [], artifacts: [shot, artifact(6, 'web-phone-home.png')] }]);
+    expect(report).toContain(
+      '<img src="https://assets.test/web-desktop-home.png" alt="web-desktop-home.png" width="220">',
+    );
     expect(report.match(/<img /g)).toHaveLength(1);
   });
 
   it('boxes the screenshots of a platform side by side in one table', () => {
-    const shots = [artifact(5, 'web-home.png'), artifact(6, 'web-home-fr.png')];
+    const shots = [artifact(5, 'web-desktop-home.png'), artifact(6, 'web-desktop-legal.png')];
     const report = render([{ name: 'CI', runId: 9, jobs: [], artifacts: shots }]);
     expect(report.match(/<table>/g)).toHaveLength(1);
     expect(report.match(/<td /g)).toHaveLength(2);
+  });
+
+  it('keeps desktop and phone web screenshots in separate tables, four per row', () => {
+    const screens = ['a', 'b', 'c', 'd', 'e'];
+    const shots = screens.flatMap((screen, index) => [
+      artifact(index, `web-desktop-${screen}.png`),
+      artifact(index + 10, `web-phone-${screen}.png`),
+    ]);
+    const report = render([{ name: 'Web screenshots', runId: 9, jobs: [], artifacts: shots }]);
+    expect(report.indexOf('**Web desktop**')).toBeLessThan(report.indexOf('**Web phone**'));
+    expect(report.match(/<table>/g)).toHaveLength(2);
+    expect(report.match(/<tr>/g)).toHaveLength(4);
   });
 
   it('leaves out the screenshots section when there is none', () => {

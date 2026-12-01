@@ -1,0 +1,82 @@
+name: Web screenshots
+
+on:
+  pull_request:
+    paths:
+      - apps/web/**
+      - packages/**
+      - .github/scripts/pr-report/**
+      - .github/scripts/upload-screenshots/**
+      - .github/workflows/web-screenshots.yml
+  workflow_dispatch:
+
+concurrency:
+  group: web-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture every page
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the web app
+        run: npm run build -w @zenith/web
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Take the screenshots
+        run: npm run screenshots -w @zenith/web -- "$RUNNER_TEMP/web-screenshots"
+
+      - name: Install the artifact client
+        if: ${{ !cancelled() }}
+        run: npm ci --prefix .github/scripts/upload-screenshots
+
+      - name: Keep each screenshot
+        if: ${{ !cancelled() }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          SCREENSHOTS_DIR: ${{ runner.temp }}/web-screenshots
+        with:
+          script: |
+            const { uploadAll } = await import(`${process.env.GITHUB_WORKSPACE}/.github/scripts/upload-screenshots/main.mjs`);
+            const run = { repo: `${context.repo.owner}/${context.repo.repo}`, runId: context.runId };
+            const lines = await uploadAll(process.env.SCREENSHOTS_DIR, run);
+            await core.summary.addRaw(lines.join('\n')).write();
+
+  report:
+    name: PR report
+    needs: [capture]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+
+      - name: Post the report and delete the previous one
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node .github/scripts/pr-report/main.mjs
