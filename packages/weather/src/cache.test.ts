@@ -42,6 +42,13 @@ describe('createCache', () => {
     await expect(cache.get('kp', kpSchema)).resolves.toEqual({ value: { kp: 4.33 }, updatedAt: now });
   });
 
+  it('keeps the updatedAt it is given instead of the current time', async () => {
+    const { cache } = setup();
+    const earlier = new Date(now.getTime() - 3_600_000);
+    await cache.set('kp', { kp: 2 }, 600, earlier);
+    await expect(cache.get('kp', kpSchema)).resolves.toEqual({ value: { kp: 2 }, updatedAt: earlier });
+  });
+
   it('returns null on a miss', async () => {
     const { cache, logger } = setup();
     await expect(cache.get('missing', kpSchema)).resolves.toBeNull();

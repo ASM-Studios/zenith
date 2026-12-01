@@ -15,7 +15,7 @@ export function LocationItem({ favorite, onRemove }: Props) {
         <div className="locations-item__coordinates">{t('locations.coordinates', { latitude, longitude })}</div>
       </div>
       <div className="locations-item__actions">
-        <Link className="button button--secondary" to={`/${i18n.language}/?${query.toString()}`}>
+        <Link className="button button--secondary" to={`/${i18n.language}/weather?${query.toString()}`}>
           {t('locations.open')}
         </Link>
         <button

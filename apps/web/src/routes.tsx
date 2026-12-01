@@ -14,6 +14,7 @@ import { LocationsPage } from './features/locations/LocationsPage.tsx';
 import { DeleteAccountPage } from './features/settings/DeleteAccountPage.tsx';
 import { RequireSession } from './features/settings/RequireSession.tsx';
 import { SettingsPage } from './features/settings/SettingsPage.tsx';
+import { WeatherPage } from './features/weather/WeatherPage.tsx';
 
 export const routes: RouteObject[] = [
   {
@@ -28,6 +29,7 @@ export const routes: RouteObject[] = [
           { path: 'sign-up', element: <SignUpPage /> },
           { path: 'verify-email', element: <VerifyEmailPage /> },
           { path: 'locations', element: <LocationsPage /> },
+          { path: 'weather', element: <WeatherPage /> },
           { path: 'legal', element: <LegalPage /> },
           { path: 'privacy', element: <PrivacyPage /> },
           { path: 'sources', element: <SourcesPage /> },

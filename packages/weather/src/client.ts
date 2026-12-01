@@ -49,7 +49,11 @@ export function createWeatherClient({ apiBaseUrl, direct, fetch = defaultFetch }
   return {
     async get(dataType, location, preferredIds = []) {
       const fromApi = await readFromApi(fetch, apiUrl(apiBaseUrl, dataType, location, preferredIds));
-      return fromApi ?? direct.get(dataType, location, preferredIds);
+      if (!fromApi) {
+        return direct.get(dataType, location, preferredIds);
+      }
+      await direct.remember(dataType, location, fromApi);
+      return fromApi;
     },
   };
 }

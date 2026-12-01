@@ -81,7 +81,7 @@ describe('favorite locations page without an account', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ajouter' }));
 
     const open = await screen.findByRole('link', { name: 'Ouvrir' });
-    expect(open.getAttribute('href')).toBe('/fr/?lat=48.85&lon=2.35&name=Paris');
+    expect(open.getAttribute('href')).toBe('/fr/weather?lat=48.85&lon=2.35&name=Paris');
   });
 
   test('the header links to the page', async () => {

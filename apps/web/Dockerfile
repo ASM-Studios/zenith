@@ -2,8 +2,12 @@ FROM docker.io/library/node:26-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e651733
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
+COPY packages/core/package.json packages/core/
+COPY packages/weather/package.json packages/weather/
 RUN npm ci --workspace=@zenith/web --include-workspace-root
 COPY tsconfig.base.json ./
+COPY packages/core packages/core
+COPY packages/weather packages/weather
 COPY apps/web apps/web
 ARG VITE_SITE_URL
 ARG VITE_LEGAL_PUBLISHER_NAME

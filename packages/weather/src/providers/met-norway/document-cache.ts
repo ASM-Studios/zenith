@@ -18,7 +18,7 @@ interface ForecastSource {
 }
 
 interface ForecastSourceOptions {
-  userAgent: string;
+  userAgent?: string;
   now?: () => number;
   maxDocuments?: number;
 }
@@ -26,6 +26,13 @@ interface ForecastSourceOptions {
 function expiryOf(headers: Headers, now: number): number {
   const expires = Date.parse(headers.get('expires') ?? '');
   return Number.isNaN(expires) ? now + FALLBACK_LIFETIME_MS : expires;
+}
+
+function requestHeaders(userAgent: string | undefined, lastModified: string | null): Record<string, string> {
+  if (userAgent === undefined) {
+    return {};
+  }
+  return lastModified ? { 'User-Agent': userAgent, 'If-Modified-Since': lastModified } : { 'User-Agent': userAgent };
 }
 
 export function createForecastSource({
@@ -54,10 +61,7 @@ export function createForecastSource({
         remember(url.href, stored);
         return stored.timeseries;
       }
-      const headers: Record<string, string> = { 'User-Agent': userAgent };
-      if (stored?.lastModified) {
-        headers['If-Modified-Since'] = stored.lastModified;
-      }
+      const headers = requestHeaders(userAgent, stored?.lastModified ?? null);
       const result = await fetchJsonResponse({
         providerId: MET_NORWAY_ID,
         url,

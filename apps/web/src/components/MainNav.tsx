@@ -5,6 +5,7 @@ export function MainNav() {
   const { t, i18n } = useTranslation();
   return (
     <nav className="site-nav" aria-label={t('nav.label')}>
+      <NavLink to={`/${i18n.language}/weather`}>{t('nav.weather')}</NavLink>
       <NavLink to={`/${i18n.language}/locations`}>{t('nav.locations')}</NavLink>
     </nav>
   );

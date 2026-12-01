@@ -15,7 +15,8 @@
   },
   "nav": {
     "label": "Main",
-    "locations": "Locations"
+    "locations": "Locations",
+    "weather": "Weather"
   },
   "auth": {
     "nav": {
@@ -113,6 +114,71 @@
       "positionDenied": "Position access was refused.",
       "positionUnavailable": "Your position is not available right now.",
       "generic": "Something went wrong, try again."
+    }
+  },
+  "weather": {
+    "title": "Weather in {{name}}",
+    "noLocation": "Choose a place to see its weather.",
+    "goToLocations": "Go to locations",
+    "loading": "Loading...",
+    "unavailable": "This data is unavailable right now and no saved copy exists.",
+    "updated": "Updated {{time}}",
+    "stale": "Saved data from {{time}}: the source is not answering.",
+    "source": "Source:",
+    "sourceChoice": {
+      "automatic": "Automatic",
+      "label": "Source for {{section}}"
+    },
+    "current": {
+      "title": "Now",
+      "feelsLike": "Feels like",
+      "humidity": "Humidity",
+      "wind": "Wind",
+      "gusts": "Gusts",
+      "pressure": "Pressure",
+      "precipitation": "Precipitation",
+      "cloudCover": "Cloud cover",
+      "visibility": "Visibility",
+      "uvIndex": "UV index"
+    },
+    "windValue": "{{speed}} from {{direction}}",
+    "pressureValue": "{{value}} hPa",
+    "compass": {
+      "N": "N",
+      "NE": "NE",
+      "E": "E",
+      "SE": "SE",
+      "S": "S",
+      "SW": "SW",
+      "W": "W",
+      "NW": "NW"
+    },
+    "conditions": {
+      "clear": "Clear",
+      "mostly-clear": "Mostly clear",
+      "partly-cloudy": "Partly cloudy",
+      "cloudy": "Cloudy",
+      "fog": "Fog",
+      "drizzle": "Drizzle",
+      "rain": "Rain",
+      "heavy-rain": "Heavy rain",
+      "freezing-rain": "Freezing rain",
+      "sleet": "Sleet",
+      "snow": "Snow",
+      "rain-showers": "Rain showers",
+      "snow-showers": "Snow showers",
+      "thunderstorm": "Thunderstorm"
+    },
+    "hourly": {
+      "title": "Next 48 hours",
+      "precipitation": "{{value}} chance of rain",
+      "cloudCover": "{{value}} cloud cover"
+    },
+    "daily": {
+      "title": "Next 7 days",
+      "range": "{{min}} to {{max}}",
+      "precipitation": "{{value}} chance of rain",
+      "uvIndex": "UV {{value}}"
     }
   },
   "footer": {

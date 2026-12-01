@@ -15,7 +15,8 @@
   },
   "nav": {
     "label": "Principale",
-    "locations": "Lieux"
+    "locations": "Lieux",
+    "weather": "Météo"
   },
   "auth": {
     "nav": {
@@ -113,6 +114,71 @@
       "positionDenied": "L'accès à votre position a été refusé.",
       "positionUnavailable": "Votre position n'est pas disponible pour le moment.",
       "generic": "Une erreur est survenue, réessayez."
+    }
+  },
+  "weather": {
+    "title": "Météo à {{name}}",
+    "noLocation": "Choisissez un lieu pour voir sa météo.",
+    "goToLocations": "Aller aux lieux",
+    "loading": "Chargement...",
+    "unavailable": "Ces données sont indisponibles pour le moment et aucune copie enregistrée n'existe.",
+    "updated": "Mise à jour {{time}}",
+    "stale": "Données enregistrées du {{time}} : la source ne répond pas.",
+    "source": "Source :",
+    "sourceChoice": {
+      "automatic": "Automatique",
+      "label": "Source pour {{section}}"
+    },
+    "current": {
+      "title": "Maintenant",
+      "feelsLike": "Ressenti",
+      "humidity": "Humidité",
+      "wind": "Vent",
+      "gusts": "Rafales",
+      "pressure": "Pression",
+      "precipitation": "Précipitations",
+      "cloudCover": "Couverture nuageuse",
+      "visibility": "Visibilité",
+      "uvIndex": "Indice UV"
+    },
+    "windValue": "{{speed}} de {{direction}}",
+    "pressureValue": "{{value}} hPa",
+    "compass": {
+      "N": "N",
+      "NE": "NE",
+      "E": "E",
+      "SE": "SE",
+      "S": "S",
+      "SW": "SO",
+      "W": "O",
+      "NW": "NO"
+    },
+    "conditions": {
+      "clear": "Dégagé",
+      "mostly-clear": "Plutôt dégagé",
+      "partly-cloudy": "Partiellement nuageux",
+      "cloudy": "Nuageux",
+      "fog": "Brouillard",
+      "drizzle": "Bruine",
+      "rain": "Pluie",
+      "heavy-rain": "Pluie forte",
+      "freezing-rain": "Pluie verglaçante",
+      "sleet": "Grésil",
+      "snow": "Neige",
+      "rain-showers": "Averses de pluie",
+      "snow-showers": "Averses de neige",
+      "thunderstorm": "Orage"
+    },
+    "hourly": {
+      "title": "Prochaines 48 heures",
+      "precipitation": "{{value}} de risque de pluie",
+      "cloudCover": "{{value}} de couverture nuageuse"
+    },
+    "daily": {
+      "title": "7 prochains jours",
+      "range": "{{min}} à {{max}}",
+      "precipitation": "{{value}} de risque de pluie",
+      "uvIndex": "UV {{value}}"
     }
   },
   "footer": {

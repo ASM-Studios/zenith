@@ -12,7 +12,7 @@ export interface CacheEntry<T> {
 
 export interface Cache {
   get<T>(key: string, schema: z.ZodType<T>): Promise<CacheEntry<T> | null>;
-  set<T>(key: string, value: T, ttlSeconds: number): Promise<CacheEntry<T>>;
+  set<T>(key: string, value: T, ttlSeconds: number, updatedAt?: Date): Promise<CacheEntry<T>>;
 }
 
 export interface CacheOptions {
@@ -55,11 +55,11 @@ export function createCache(store: CacheStore, options: CacheOptions): Cache {
       return result.data;
     },
 
-    async set<T>(key: string, value: T, ttlSeconds: number) {
+    async set<T>(key: string, value: T, ttlSeconds: number, updatedAt = now()) {
       if (!Number.isInteger(ttlSeconds) || ttlSeconds <= 0) {
         throw new RangeError(`ttlSeconds must be a positive integer, got ${ttlSeconds}`);
       }
-      const entry: CacheEntry<T> = { value, updatedAt: now() };
+      const entry: CacheEntry<T> = { value, updatedAt };
       const payload = JSON.stringify({ value, updatedAt: entry.updatedAt.toISOString() });
       try {
         await store.set(prefix + key, payload, 'EX', ttlSeconds);

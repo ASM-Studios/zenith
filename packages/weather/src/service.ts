@@ -24,6 +24,7 @@ export interface WeatherServiceOptions {
 
 export interface WeatherService {
   get(dataType: WeatherDataType, location: GeoPoint, preferredIds?: readonly string[]): Promise<WeatherReading>;
+  remember(dataType: WeatherDataType, location: GeoPoint, reading: WeatherReading): Promise<void>;
 }
 
 export function createWeatherService(options: WeatherServiceOptions): WeatherService {
@@ -51,6 +52,11 @@ export function createWeatherService(options: WeatherServiceOptions): WeatherSer
         logger.warn({ err: error, providerId: provider.id, dataType }, 'weather provider call failed');
         return recoverFromProviderError(error, provider, cached);
       }
+    },
+
+    async remember(dataType, location, reading) {
+      const key = weatherCacheKey(reading.provider.id, dataType, roundLocation(location));
+      await cache.set(key, reading.data, retentionSeconds(dataType), reading.updatedAt);
     },
   };
 }
