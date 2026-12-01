@@ -1,0 +1,13 @@
+.temperature-value,
+.temperature-stop {
+  --temperature-color: hsl(var(--temperature-hue) var(--temperature-saturation) var(--temperature-lightness));
+}
+
+.temperature-value {
+  color: var(--temperature-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.temperature-stop {
+  stop-color: var(--temperature-color);
+}

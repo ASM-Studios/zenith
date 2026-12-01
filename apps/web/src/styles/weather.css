@@ -107,26 +107,6 @@
   color: var(--danger);
 }
 
-.weather-hourly {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.weather-hourly__hour {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 96px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-size: 13px;
-}
-
 .weather-daily {
   display: flex;
   flex-direction: column;

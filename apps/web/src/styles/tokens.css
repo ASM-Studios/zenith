@@ -16,6 +16,8 @@
   --watch: #a87800;
   --warn: #d1600a;
   --danger: #d32f2f;
+  --temperature-saturation: 75%;
+  --temperature-lightness: 26%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,5 +38,7 @@
     --watch: #f2c94c;
     --warn: #ff9f43;
     --danger: #ff6b63;
+    --temperature-saturation: 85%;
+    --temperature-lightness: 72%;
   }
 }

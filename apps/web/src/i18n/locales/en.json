@@ -176,7 +176,7 @@
     },
     "daily": {
       "title": "Next 7 days",
-      "range": "{{min}} to {{max}}",
+      "range": "<min></min> to <max></max>",
       "precipitation": "{{value}} chance of rain",
       "uvIndex": "UV {{value}}"
     }

@@ -8,7 +8,7 @@ function unit(value: number, language: string, name: string, maximumFractionDigi
   return new Intl.NumberFormat(language, { style: 'unit', unit: name, maximumFractionDigits }).format(value);
 }
 
-export function optional(value: number | null, format: (value: number) => string): string | null {
+export function optional<T>(value: number | null, format: (value: number) => T): T | null {
   return value === null ? null : format(value);
 }
 
@@ -46,7 +46,16 @@ export function formatTime(instant: Date | string, language: string, timeZone?: 
 }
 
 export function formatHour(instant: string, language: string, timeZone?: string): string {
-  return new Intl.DateTimeFormat(language, { weekday: 'short', hour: '2-digit', timeZone }).format(new Date(instant));
+  return new Intl.DateTimeFormat(language, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone,
+  }).format(new Date(instant));
+}
+
+export function formatWeekday(instant: string, language: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat(language, { weekday: 'short', timeZone }).format(new Date(instant));
 }
 
 export function formatDay(date: string, language: string): string {

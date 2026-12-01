@@ -1,0 +1,47 @@
+.weather-hourly {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.weather-hourly__curve {
+  flex: none;
+  display: block;
+  overflow: visible;
+}
+
+.weather-hourly__curve path {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.weather-hourly__list {
+  display: flex;
+  gap: var(--hourly-card-gap);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.weather-hourly__hour {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: var(--hourly-card-width);
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.weather-hourly__day {
+  min-height: 1.45em;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
