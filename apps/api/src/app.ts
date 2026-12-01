@@ -7,6 +7,8 @@ import { setSecurityHeaders } from './lib/security-headers.ts';
 import { authRoutes } from './modules/auth/auth.routes.ts';
 import { locationRoutes } from './modules/favorites/locations.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
+import { spaceWeatherRoutes } from './modules/space/space.routes.ts';
+import { spaceWeatherSource } from './modules/space/source.ts';
 import { sessionSourcePreferences } from './modules/weather/weather.source-preferences.ts';
 import { weatherRoutes } from './modules/weather/weather.routes.ts';
 import type { Cache } from '@zenith/cache';
@@ -35,6 +37,7 @@ export function buildApp({ logger, cache, weatherProviders = [] }: AppDependenci
   app.register(preferenceRoutes);
   app.register(accountExportRoutes);
   app.register(weatherRoutes, { service: weatherService, sourcePreferences: sessionSourcePreferences });
+  app.register(spaceWeatherRoutes, { cache, source: spaceWeatherSource });
 
   return app;
 }

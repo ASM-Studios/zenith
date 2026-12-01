@@ -13,4 +13,8 @@ describe('job registry', () => {
   it('registers the heartbeat job', () => {
     expect(jobs.map((job) => job.name)).toContain('heartbeat');
   });
+
+  it('registers the space weather refresh jobs', () => {
+    expect(jobs.map((job) => job.name)).toContain('space-weather-kp');
+  });
 });

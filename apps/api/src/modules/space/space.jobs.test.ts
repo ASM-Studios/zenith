@@ -1,0 +1,40 @@
+import { ProviderUnavailableError } from '@zenith/core';
+import { createStubSpaceWeatherProvider, stubKp } from '@zenith/core/testing';
+import { createCache, type CacheOptions } from '@zenith/cache';
+import { memoryStore } from '@zenith/weather/testing';
+import { describe, expect, it, vi } from 'vitest';
+import type { JobLogger } from '../../jobs/job.ts';
+import { createSpaceWeatherJobs } from './space.jobs.ts';
+
+const noRetry = { retries: 0, baseDelayMs: 0, sleep: () => Promise.resolve() };
+
+function context() {
+  const { data, store } = memoryStore();
+  const logger = { info: vi.fn<JobLogger['info']>(), warn: vi.fn<CacheOptions['logger']['warn']>() };
+  return { data, logger, cache: createCache(store, { logger }) };
+}
+
+describe('space weather jobs', () => {
+  it('caches the Kp index the provider returns', async () => {
+    const { data, logger, cache } = context();
+    const [job] = createSpaceWeatherJobs(createStubSpaceWeatherProvider());
+
+    await job?.run({ cache, logger });
+
+    expect(job?.name).toBe('space-weather-kp');
+    expect(JSON.parse(data.get('zenith:space-weather:kp') ?? '{}')).toMatchObject({ value: stubKp });
+  });
+
+  it('fails and leaves the cache untouched when the source is down', async () => {
+    const { data, logger, cache } = context();
+    const error = new ProviderUnavailableError('stub', 'down');
+    const [job] = createSpaceWeatherJobs(createStubSpaceWeatherProvider({ error }), noRetry);
+
+    await expect(job?.run({ cache, logger })).rejects.toBe(error);
+    expect(data.size).toBe(0);
+  });
+
+  it('schedules nothing for data the provider does not offer', () => {
+    expect(createSpaceWeatherJobs(createStubSpaceWeatherProvider({ dataTypes: ['flares'] }))).toEqual([]);
+  });
+});

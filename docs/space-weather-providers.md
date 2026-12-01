@@ -34,6 +34,24 @@ Every type has a Zod schema (`KpSchema`, `SolarWindSchema`...) from which the ty
 
 Providers throw only the errors from `@zenith/core`, as described in [weather-providers.md](weather-providers.md#errors).
 
+## NOAA SWPC
+
+`createSwpcProvider` (`apps/api/src/modules/space/swpc`) is the source in use. SWPC times without a zone are UTC.
+
+| Data | Product | Notes |
+|---|---|---|
+| `kp` | `products/noaa-planetary-k-index-forecast.json` | `current` is the latest observed or estimated window that has started |
+
+## Refresh and endpoints
+
+The worker runs one `space-weather-<dataType>` job per entry of `space.feeds.ts` and writes the result to Redis for 24 hours. The API only reads that cache, so a client request never reaches SWPC.
+
+| Endpoint | Refreshed every | Stale after |
+|---|---|---|
+| `GET /api/space-weather/kp` | 15 min | 60 min |
+
+A response is `{ data, provider: { id, attribution }, updatedAt, status }`, with `status` `fresh` or `stale`. Before the first successful refresh, or after 24 hours without one, it is `503` `{ error: 'no_data' }`.
+
 ## Fixtures
 
 `createStubSpaceWeatherProvider` from `@zenith/core/testing` serves fixed data without network access, and can restrict its data types or fail with a given error.

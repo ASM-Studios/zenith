@@ -4,6 +4,7 @@ export type { WeatherFetch } from './adapters/http/api-readings.ts';
 export * from './domain/cache-policy.ts';
 export * from './domain/data.ts';
 export * from './domain/errors.ts';
+export { fetchJson } from './adapters/providers/shared/fetch-json.ts';
 export * from './adapters/providers/met-norway/provider.ts';
 export * from './adapters/providers/open-meteo/provider.ts';
 export * from './application/quota.ts';
