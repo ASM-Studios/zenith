@@ -10,7 +10,7 @@ const logger = createLogger({ level: 'info' }, { write: (line: string) => logLin
 const app = buildTestApp({ logger });
 
 app.get('/test/failing-query', async () => db.execute(sql`select ${sentinel}::int`));
-app.post('/test/echo', (request, reply) => reply.send(request.body));
+app.post('/test/json', (_request, reply) => reply.send({ ok: true }));
 
 beforeEach(() => {
   logLines.length = 0;
@@ -44,7 +44,7 @@ describe('error handler', () => {
   it('a client error keeps its status and message', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/test/echo',
+      url: '/test/json',
       headers: { 'content-type': 'application/json' },
       payload: '{',
     });
