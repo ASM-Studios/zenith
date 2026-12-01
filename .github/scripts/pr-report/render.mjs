@@ -1,8 +1,8 @@
 export const reportMarker = '<!-- zenith-ci-report -->';
 
 const ICONS = { passed: '✅', failed: '❌', cancelled: '⚪', skipped: '⏭️', running: '⏳' };
-const PLATFORMS = { web: 'Web', android: 'Android', ios: 'iOS' };
-const SCREENSHOT = /^(web|android|ios)-[a-z0-9-]+\.png$/;
+const PLATFORMS = { 'web-desktop': 'Web desktop', 'web-phone': 'Web phone', android: 'Android', ios: 'iOS' };
+const SCREENSHOT = new RegExp(`^(${Object.keys(PLATFORMS).join('|')})-[a-z0-9-]+\\.png$`);
 
 export const isScreenshot = (name) => SCREENSHOT.test(name);
 
@@ -32,6 +32,7 @@ function jobsTable(workflow) {
 }
 
 const IMAGE_WIDTH = 220;
+const PER_ROW = 4;
 
 function screenshotCell(artifact, url) {
   const link = `<a href="${url}">${artifact.name}</a>`;
@@ -44,7 +45,11 @@ function screenshotTable(entries) {
   const cells = entries
     .toSorted((a, b) => a.name.localeCompare(b.name))
     .map(({ cell }) => `<td align="center">${cell}</td>`);
-  return `<table><tr>${cells.join('')}</tr></table>`;
+  const rows = [];
+  for (let start = 0; start < cells.length; start += PER_ROW) {
+    rows.push(`<tr>${cells.slice(start, start + PER_ROW).join('')}</tr>`);
+  }
+  return `<table>${rows.join('')}</table>`;
 }
 
 function screenshotLinks(repo, workflows) {
