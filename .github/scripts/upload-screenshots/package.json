@@ -1,0 +1,8 @@
+{
+  "name": "zenith-upload-screenshots",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@actions/artifact": "6.3.1"
+  }
+}
