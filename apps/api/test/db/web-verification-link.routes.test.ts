@@ -65,6 +65,39 @@ describe('verification link to the web app', () => {
     expect(mailsTo(email)).toHaveLength(0);
   });
 
+  it('mails the callback link to a client that sends no Origin header, as the mobile app does', async () => {
+    await app.inject({
+      method: 'POST',
+      url: '/api/auth/sign-up/email',
+      payload: {
+        email,
+        password: 'a-long-password',
+        name: 'Ada',
+        callbackURL: 'http://localhost:5173/en/verify-email',
+      },
+    });
+
+    expect(lastLink(email)).toMatch(/^http:\/\/localhost:5173\/en\/verify-email\?token=/);
+  });
+
+  it('mails a fresh callback link when an unverified user signs in with a callbackURL', async () => {
+    await signUp('http://localhost:5173/en/verify-email');
+    const signIn = (callbackURL: string) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/auth/sign-in/email',
+        payload: { email, password: 'a-long-password', callbackURL },
+      });
+
+    const refused = await signIn('http://localhost:5173/en/verify-email');
+
+    expect(refused.json()).toMatchObject({ code: 'EMAIL_NOT_VERIFIED' });
+    expect(mailsTo(email)).toHaveLength(2);
+    expect(lastLink(email)).toMatch(/^http:\/\/localhost:5173\/en\/verify-email\?token=/);
+    const untrusted = await signIn('http://evil.example/en/verify-email');
+    expect(untrusted.json()).toMatchObject({ code: 'INVALID_CALLBACK_URL' });
+  });
+
   it('answers an expired or forged token with an error code the web page can show', async () => {
     const response = await app.inject({ method: 'GET', url: '/api/auth/verify-email?token=forged' });
 

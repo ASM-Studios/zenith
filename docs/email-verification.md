@@ -8,7 +8,7 @@ Sign-up creates the user unverified and mails a verification link. Better Auth i
 | --- | --- | --- | --- |
 | `SMTP_URL` | yes | `smtp://user:pass@smtp.example.com:587` | SMTP server, `smtp://` or `smtps://`, credentials allowed. Mailpit locally: `smtp://localhost:1025` |
 | `MAIL_FROM` | yes | `Zenith <no-reply@zenith.example>` | Sender of the verification and notice mails |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | no | `http://localhost:5173,http://localhost:8080` | Web origins allowed to call the auth routes and to host the page a mailed link opens |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | no | `http://localhost:5173,http://localhost:8080,http://10.0.2.2:8080` | Web origins allowed to call the auth routes and to host the page a mailed link opens |
 
 Mail is sent with nodemailer over SMTP, so any provider's relay works. Tests mock mail sending.
 
@@ -45,7 +45,7 @@ Accounts created before this change and never verified cannot sign in until they
 
 The web app has plain test pages at `/<lang>/sign-up` and `/<lang>/sign-in`. Both send a `callbackURL` of `<web origin>/<lang>/verify-email`. The API mails a link to that page with the token (`<web origin>/<lang>/verify-email?token=...`), so the link never opens the API. The page sends the token to `GET /api/auth/verify-email`, reads the session the API just opened, and moves to the sign-in page, which reports a confirmed, expired or invalid link and shows the signed-in user. The settings page (`/<lang>/settings`) badges the email as verified. A client that sends no `callbackURL`, or a relative one, still gets the API link.
 
-1. Start Mailpit: `docker run --rm -p 1025:1025 -p 8025:8025 axllent/mailpit`.
+1. Start Mailpit. `npm run dev:stack` and `npm run dev:all` already run it, and then the API of the stack reaches it as `smtp://mailpit:1025`. For the API on the host (`npm run dev`), start it by hand: `docker run --rm -p 1025:1025 -p 8025:8025 axllent/mailpit`.
 2. Keep `BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:5173,http://localhost:8080` in `.env` (see `.env.example`). Better Auth rejects auth requests from any other origin with `403 INVALID_ORIGIN`, and refuses a `callbackURL` outside these origins with `403 INVALID_CALLBACK_URL`, so a mailed link only ever points to a trusted web page.
 3. Start the API with `npm run dev` (it needs Postgres and Redis, see the README) and the web app with `npm run dev:web`, then open `http://localhost:5173/en/sign-up`.
 4. Read the mail at `http://localhost:8025` and open the link, then sign in and sign out.

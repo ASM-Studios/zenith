@@ -66,7 +66,11 @@ describe('loadConfig', () => {
     expect(() => loadConfig({ ...validEnv, LOG_LEVEL: 'verbose' })).toThrow(/LOG_LEVEL/);
   });
 
-  it.each(['http://localhost:5173,https://zenith.example', ''])('accepts BETTER_AUTH_TRUSTED_ORIGINS=%s', (origins) => {
+  it.each([
+    'http://localhost:5173,https://zenith.example',
+    'http://localhost:5173,http://localhost:8080,http://10.0.2.2:8080',
+    '',
+  ])('accepts BETTER_AUTH_TRUSTED_ORIGINS=%s', (origins) => {
     expect(() => loadConfig({ ...validEnv, BETTER_AUTH_TRUSTED_ORIGINS: origins })).not.toThrow();
   });
 
