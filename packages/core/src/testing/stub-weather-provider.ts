@@ -1,4 +1,4 @@
-import { ProviderTimeoutError, ProviderUnsupportedError, type ProviderError } from '../providers/errors.ts';
+import { ProviderUnsupportedError, type ProviderError } from '../providers/errors.ts';
 import {
   isCovered,
   WEATHER_DATA_METHODS,
@@ -9,6 +9,8 @@ import {
   type WeatherProvider,
   type WeatherQuery,
 } from '../weather/index.ts';
+import { pickDeclaredMethods } from './pick-declared-methods.ts';
+import { createStubResponder } from './stub-response.ts';
 import {
   stubAirQuality,
   stubAlerts,
@@ -31,20 +33,15 @@ type WeatherDataMethods = Required<Pick<WeatherProvider, WeatherDataMethod>>;
 export function createStubWeatherProvider(options: StubWeatherProviderOptions = {}): WeatherProvider {
   const { id = 'stub', coverage = { kind: 'global' }, dataTypes = [...WEATHER_DATA_TYPES], error } = options;
 
-  function respond<T>(data: T): (query: WeatherQuery) => Promise<T> {
-    return async (query) => {
-      if (query.signal?.aborted) {
-        throw new ProviderTimeoutError(id, 'request aborted', { cause: query.signal.reason });
-      }
+  const respond = createStubResponder<WeatherQuery>({
+    providerId: id,
+    error,
+    assertSupported: (query) => {
       if (!isCovered(coverage, query.location)) {
         throw new ProviderUnsupportedError(id, 'location outside coverage');
       }
-      if (error) {
-        throw error;
-      }
-      return structuredClone(data);
-    };
-  }
+    },
+  });
 
   const methods: WeatherDataMethods = {
     getCurrent: respond(stubCurrentConditions),
@@ -55,14 +52,10 @@ export function createStubWeatherProvider(options: StubWeatherProviderOptions = 
     getAlerts: respond(stubAlerts),
   };
 
-  const declaredMethods: Partial<WeatherDataMethods> = Object.fromEntries(
-    dataTypes.map((dataType) => [WEATHER_DATA_METHODS[dataType], methods[WEATHER_DATA_METHODS[dataType]]]),
-  );
-
   return {
     id,
     attribution: stubAttribution,
     capabilities: { coverage, dataTypes: [...dataTypes] },
-    ...declaredMethods,
+    ...pickDeclaredMethods(dataTypes, WEATHER_DATA_METHODS, methods),
   };
 }
