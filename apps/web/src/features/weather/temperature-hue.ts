@@ -3,8 +3,8 @@ import { cssVariables } from './css-variables.ts';
 
 const COLDEST_CELSIUS = 0;
 const HOTTEST_CELSIUS = 30;
-const COLD_HUE = 240;
-const HOT_HUE = 0;
+export const COLD_HUE = 240;
+export const HOT_HUE = 0;
 
 const HUE_PER_DEGREE = (COLD_HUE - HOT_HUE) / (HOTTEST_CELSIUS - COLDEST_CELSIUS);
 

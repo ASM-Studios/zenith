@@ -30,11 +30,12 @@ describe('hourly forecast list', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(48);
   });
 
-  test('leaves out the values the source does not provide', () => {
-    renderList([{ ...firstHour(), precipitationProbabilityPercent: null }]);
+  test('shows no text detail besides the hour and the temperature', () => {
+    renderList([{ ...firstHour(), precipitationProbabilityPercent: 40, windSpeedKmh: 12, cloudCoverPercent: 80 }]);
 
-    expect(screen.queryByText(/chance of rain/)).toBeNull();
+    expect(screen.queryByText(/rain|km\/h|cloud/)).toBeNull();
   });
+
   test('draws each hour condition as a labelled icon', () => {
     renderList([{ ...firstHour(), condition: 'cloudy' }]);
 
@@ -63,7 +64,14 @@ describe('hourly forecast list', () => {
 
     const curve = container.querySelector('svg.weather-hourly__curve');
     expect(curve?.getAttribute('aria-hidden')).toBe('true');
-    expect(curve?.querySelector('path')?.getAttribute('d')?.split(/[ML]/).filter(Boolean)).toHaveLength(48);
+    const line = curve?.querySelector('.weather-hourly__line')?.getAttribute('d');
+    expect(line?.split(/[ML]/).filter(Boolean)).toHaveLength(48);
+  });
+
+  test('frames the curve with a line at its top and its bottom', () => {
+    const { container } = renderList(stubHourlyForecast);
+
+    expect(container.querySelectorAll('.weather-hourly__frame')).toHaveLength(2);
   });
 
   test('draws no curve when the forecast has no hours', () => {

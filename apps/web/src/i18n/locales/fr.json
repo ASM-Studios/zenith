@@ -170,9 +170,7 @@
       "thunderstorm": "Orage"
     },
     "hourly": {
-      "title": "Prochaines 48 heures",
-      "precipitation": "{{value}} de risque de pluie",
-      "cloudCover": "{{value}} de couverture nuageuse"
+      "title": "Prochaines 48 heures"
     },
     "daily": {
       "title": "7 prochains jours",

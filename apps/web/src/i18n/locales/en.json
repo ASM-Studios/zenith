@@ -170,9 +170,7 @@
       "thunderstorm": "Thunderstorm"
     },
     "hourly": {
-      "title": "Next 48 hours",
-      "precipitation": "{{value}} chance of rain",
-      "cloudCover": "{{value}} cloud cover"
+      "title": "Next 48 hours"
     },
     "daily": {
       "title": "Next 7 days",
