@@ -1,7 +1,8 @@
 import type { WeatherProvider, WeatherQuery } from '@zenith/core';
 import { vi } from 'vitest';
-import { createCache, type CacheStore } from '../cache.ts';
-import { createWeatherService, type WeatherServiceOptions } from '../service.ts';
+import { createCache } from '../adapters/cache/json-cache.ts';
+import { createWeatherService, type WeatherServiceOptions } from '../application/service.ts';
+import type { CacheStore } from '../ports/cache.ts';
 
 const noSleep = () => Promise.resolve();
 

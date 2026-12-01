@@ -6,7 +6,7 @@ import {
   type WeatherProvider,
   type WeatherQuery,
 } from '@zenith/core';
-import { weatherDataSchemas } from './data.ts';
+import { weatherDataSchemas } from '../domain/data.ts';
 
 export async function fetchWeatherData(
   provider: WeatherProvider,

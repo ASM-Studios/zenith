@@ -1,12 +1,13 @@
 import type { GeoPoint, WeatherDataType, WeatherProvider } from '@zenith/core';
-import type { Cache } from './cache.ts';
-import { isFresh, retentionSeconds, roundLocation, weatherCacheKey } from './cache-policy.ts';
-import { weatherDataSchemas } from './data.ts';
-import { NoWeatherProviderError } from './errors.ts';
+import type { Cache } from '../ports/cache.ts';
+import type { WarnLogger } from '../ports/logger.ts';
+import { isFresh, retentionSeconds, roundLocation, weatherCacheKey } from '../domain/cache-policy.ts';
+import { weatherDataSchemas } from '../domain/data.ts';
+import { NoWeatherProviderError } from '../domain/errors.ts';
 import { createQuotaGuard } from './quota.ts';
-import { recoverFromProviderError } from './recovery.ts';
-import { toWeatherReading, type WeatherReading } from './reading.ts';
-import { createWeatherRegistry } from './registry.ts';
+import { recoverFromProviderError } from '../domain/recovery.ts';
+import { toWeatherReading, type WeatherReading } from '../domain/reading.ts';
+import { createWeatherRegistry } from '../domain/registry.ts';
 import { DEFAULT_RETRY, type RetryOptions } from './retry.ts';
 import { createUpstream } from './upstream.ts';
 
@@ -15,7 +16,7 @@ export const DEFAULT_PROVIDER_TIMEOUT_MS = 10_000;
 export interface WeatherServiceOptions {
   cache: Cache;
   providers: readonly WeatherProvider[];
-  logger: { warn(obj: object, msg: string): void };
+  logger: WarnLogger;
   now?: () => Date;
   timeoutMs?: number;
   retry?: Partial<RetryOptions>;

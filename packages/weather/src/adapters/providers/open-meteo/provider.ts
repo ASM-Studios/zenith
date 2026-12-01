@@ -1,5 +1,5 @@
 import type { WeatherProvider } from '@zenith/core';
-import { fetchJson } from '../fetch-json.ts';
+import { fetchJson } from '../shared/fetch-json.ts';
 import { mapAirQuality, mapPollen } from './air.map.ts';
 import { airQualityUrl, pollenUrl } from './air.request.ts';
 import { AirQualityResponseSchema, PollenResponseSchema } from './air.schema.ts';

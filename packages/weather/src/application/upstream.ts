@@ -1,5 +1,5 @@
 import { ProviderQuotaError, type GeoPoint, type WeatherDataType, type WeatherProvider } from '@zenith/core';
-import { fetchWeatherData } from './fetch.ts';
+import { fetchWeatherData } from './call-provider.ts';
 import type { QuotaGuard } from './quota.ts';
 import { withRetries, type RetryOptions } from './retry.ts';
 

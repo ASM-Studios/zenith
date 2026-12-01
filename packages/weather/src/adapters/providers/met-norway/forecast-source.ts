@@ -1,5 +1,6 @@
 import { ProviderInvalidResponseError, type GeoPoint } from '@zenith/core';
-import { fetchJsonResponse } from '../fetch-json.ts';
+import { fetchJsonResponse } from '../shared/fetch-json.ts';
+import { createBoundedMap } from './bounded-map.ts';
 import { ForecastResponseSchema, type ForecastEntry } from './forecast.schema.ts';
 import { forecastUrl } from './forecast.request.ts';
 import { MET_NORWAY_ID } from './identity.ts';
@@ -40,25 +41,14 @@ export function createForecastSource({
   now = Date.now,
   maxDocuments = DEFAULT_MAX_DOCUMENTS,
 }: ForecastSourceOptions): ForecastSource {
-  const documents = new Map<string, StoredForecast>();
-
-  function remember(key: string, stored: StoredForecast) {
-    documents.delete(key);
-    documents.set(key, stored);
-    for (const oldest of documents.keys()) {
-      if (documents.size <= maxDocuments) {
-        break;
-      }
-      documents.delete(oldest);
-    }
-  }
+  const documents = createBoundedMap<StoredForecast>(maxDocuments);
 
   return {
     async load(location, signal) {
       const url = forecastUrl(location);
       const stored = documents.get(url.href);
       if (stored && now() < stored.expiresAt) {
-        remember(url.href, stored);
+        documents.set(url.href, stored);
         return stored.timeseries;
       }
       const headers = requestHeaders(userAgent, stored?.lastModified ?? null);
@@ -73,13 +63,13 @@ export function createForecastSource({
       const lastModified = result.headers.get('last-modified');
       if (result.modified) {
         const { timeseries } = result.data.properties;
-        remember(url.href, { timeseries, expiresAt, lastModified });
+        documents.set(url.href, { timeseries, expiresAt, lastModified });
         return timeseries;
       }
       if (!stored) {
         throw new ProviderInvalidResponseError(MET_NORWAY_ID, 'not modified without a stored forecast');
       }
-      remember(url.href, { ...stored, expiresAt, lastModified: lastModified ?? stored.lastModified });
+      documents.set(url.href, { ...stored, expiresAt, lastModified: lastModified ?? stored.lastModified });
       return stored.timeseries;
     },
   };

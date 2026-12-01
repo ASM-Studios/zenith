@@ -8,8 +8,8 @@ import {
 } from '@zenith/core';
 import { createStubWeatherProvider } from '@zenith/core/testing';
 import { describe, expect, it, vi } from 'vitest';
-import { FRESH_TTL_SECONDS } from '../src/cache-policy.ts';
-import { WeatherSourceError } from '../src/errors.ts';
+import { FRESH_TTL_SECONDS } from '../src/domain/cache-policy.ts';
+import { WeatherSourceError } from '../src/domain/errors.ts';
 import { paris, weatherSetup } from '../src/testing/weather-setup.ts';
 
 function failingFirst(errors: ProviderError[]) {

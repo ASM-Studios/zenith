@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { GmtMinuteSchema, optionalNumber } from './scalars.ts';
+import { GmtMinuteSchema, optionalNumber } from '../shared/scalars.ts';
 
 export const AirQualityRowSchema = z.object({
   time: GmtMinuteSchema,

@@ -1,5 +1,4 @@
 import { ProviderError, ProviderQuotaError, type ProviderErrorKind, type WeatherProvider } from '@zenith/core';
-import type { CacheEntry } from './cache.ts';
 import { WeatherSourceError } from './errors.ts';
 import { toWeatherReading, type WeatherReading } from './reading.ts';
 
@@ -17,7 +16,7 @@ function retryAfterSeconds(error: ProviderError): number | null {
 export function recoverFromProviderError(
   error: unknown,
   provider: WeatherProvider,
-  cached: CacheEntry<unknown> | null,
+  cached: { value: unknown; updatedAt: Date } | null,
 ): WeatherReading {
   if (!(error instanceof ProviderError)) {
     throw error;

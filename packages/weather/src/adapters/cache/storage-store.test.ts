@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createStorageStore, type KeyValueStorage } from './storage-store.ts';
-import { testClock } from './testing/index.ts';
+import { testClock } from '../../testing/index.ts';
 
 function memoryStorage(): KeyValueStorage & { items: Map<string, string> } {
   const items = new Map<string, string>();
