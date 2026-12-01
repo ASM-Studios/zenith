@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_BLOCK_SECONDS, createQuotaGuard } from './quota.ts';
-import { weatherSetup } from './testing/weather-setup.ts';
+import { weatherSetup } from '../testing/weather-setup.ts';
 
 function guardWith(dailyCallWarning?: number) {
   const setup = weatherSetup();

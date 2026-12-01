@@ -1,8 +1,9 @@
 import { ProviderUnavailableError } from '@zenith/core';
 import { createStubWeatherProvider, stubCurrentConditions } from '@zenith/core/testing';
 import { describe, expect, it, vi } from 'vitest';
-import { createWeatherClient, type WeatherFetch } from '../src/client.ts';
-import { WeatherSourceError } from '../src/errors.ts';
+import { createWeatherClient } from '../src/create-weather-client.ts';
+import type { WeatherFetch } from '../src/adapters/http/api-readings.ts';
+import { WeatherSourceError } from '../src/domain/errors.ts';
 import { countCalls, paris, weatherSetup } from '../src/testing/index.ts';
 
 const down = () => Promise.reject(new TypeError('network down'));

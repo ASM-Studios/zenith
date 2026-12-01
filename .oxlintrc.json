@@ -42,6 +42,82 @@
       "rules": {
         "react/react-in-jsx-scope": "off"
       }
+    },
+    {
+      "files": ["packages/weather/src/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/ports/**",
+                  "**/application/**",
+                  "**/adapters/**",
+                  "**/testing/**",
+                  "**/create-weather-client*"
+                ],
+                "message": "domain must not depend on an outer layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/weather/src/ports/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/application/**", "**/adapters/**", "**/testing/**", "**/create-weather-client*"],
+                "message": "ports must not depend on an outer layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/weather/src/application/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/adapters/**", "**/testing/**", "**/create-weather-client*"],
+                "message": "application must not depend on an outer layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/weather/src/adapters/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/application/**", "**/testing/**", "**/create-weather-client*"],
+                "message": "adapters must not depend on an outer layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/weather/src/**/*.test.ts"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
     }
   ]
 }

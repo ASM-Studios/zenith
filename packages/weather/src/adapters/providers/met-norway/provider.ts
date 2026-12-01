@@ -1,7 +1,7 @@
 import type { WeatherProvider } from '@zenith/core';
 import { mapCurrent } from './current.map.ts';
 import { mapDaily } from './daily.map.ts';
-import { createForecastSource } from './document-cache.ts';
+import { createForecastSource } from './forecast-source.ts';
 import { mapHourly } from './hourly.map.ts';
 import { MET_NORWAY_ATTRIBUTION, MET_NORWAY_ID } from './identity.ts';
 

@@ -128,11 +128,11 @@ export function createExampleProvider(baseUrl: string): WeatherProvider {
 }
 ```
 
-`fetchJson` (`packages/weather/src/providers/fetch-json.ts`) validates the body with the schema and turns every failure into the errors above, an unexpected 4xx being an `invalid-response`. `mapCurrent` converts the validated response to `CurrentConditions`. Tests mock the HTTP calls with msw (see [testing.md](testing.md)).
+`fetchJson` (`packages/weather/src/adapters/providers/shared/fetch-json.ts`) validates the body with the schema and turns every failure into the errors above, an unexpected 4xx being an `invalid-response`. `mapCurrent` converts the validated response to `CurrentConditions`. Tests mock the HTTP calls with msw (see [testing.md](testing.md)).
 
 ## Open-Meteo
 
-`createOpenMeteoProvider` (`packages/weather/src/providers/open-meteo`) needs no API key. Its data is under CC BY 4.0.
+`createOpenMeteoProvider` (`packages/weather/src/adapters/providers/open-meteo`) needs no API key. Its data is under CC BY 4.0.
 
 - Global coverage, data types `current`, `hourly` (48 hours), `daily` (7 days), `airQuality` and `pollen`.
 - `airQuality` gives the European index, else the US index, else `null`.
@@ -143,7 +143,7 @@ export function createExampleProvider(baseUrl: string): WeatherProvider {
 
 ## MET Norway
 
-`createMetNorwayProvider` (`packages/weather/src/providers/met-norway`) uses Locationforecast 2.0 (`complete`) and needs no API key. Its data is under CC BY 4.0.
+`createMetNorwayProvider` (`packages/weather/src/adapters/providers/met-norway`) uses Locationforecast 2.0 (`complete`) and needs no API key. Its data is under CC BY 4.0.
 
 - Global coverage, data types `current`, `hourly` (48 hours) and `daily` (7 days). No air quality, pollen or alerts.
 - Every request carries `User-Agent: zenith/1.0 <contact>`, the contact being `MET_NORWAY_CONTACT` (an email or a URL, the repository URL by default). Coordinates are sent with at most 4 decimals.

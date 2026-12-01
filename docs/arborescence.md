@@ -61,8 +61,10 @@ zenith/
 │   │
 │   └── weather/                          # SHARED · @zenith/weather (providers, cache, retries, stale serving; used by api, web and mobile)
 │       ├── src/
-│       │   ├── providers/                # Open-Meteo and the other sources, fetch-json
-│       │   ├── service.ts                # cache, fallback and stale logic over a CacheStore
+│       │   ├── domain/                   # pure rules (readings, errors, cache policy, registry)
+│       │   ├── ports/                    # interfaces (cache, logger, remote readings)
+│       │   ├── application/              # use cases (service, client, quota, retry)
+│       │   ├── adapters/                 # cache, http, providers
 │       │   └── testing/                  # weather setup shared by the tests
 │       ├── test/                         # provider tests, fixtures, msw handlers
 │       ├── package.json

@@ -1,5 +1,4 @@
 import type { ProviderAttribution, WeatherProvider } from '@zenith/core';
-import type { CacheEntry } from './cache.ts';
 
 export type WeatherStatus = 'fresh' | 'stale' | 'unavailable';
 
@@ -12,7 +11,7 @@ export interface WeatherReading {
 
 export function toWeatherReading(
   provider: WeatherProvider,
-  entry: CacheEntry<unknown>,
+  entry: { value: unknown; updatedAt: Date },
   status: WeatherReading['status'],
 ): WeatherReading {
   return {

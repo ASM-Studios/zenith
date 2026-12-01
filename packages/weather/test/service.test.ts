@@ -1,10 +1,10 @@
 import { ProviderTimeoutError, type WeatherQuery } from '@zenith/core';
 import { createStubWeatherProvider, stubAttribution, stubCurrentConditions } from '@zenith/core/testing';
 import { describe, expect, it } from 'vitest';
-import { createCache } from '../src/cache.ts';
-import { FRESH_TTL_SECONDS, retentionSeconds } from '../src/cache-policy.ts';
-import { NoWeatherProviderError, WeatherSourceError } from '../src/errors.ts';
-import { createWeatherService } from '../src/service.ts';
+import { createCache } from '../src/adapters/cache/json-cache.ts';
+import { FRESH_TTL_SECONDS, retentionSeconds } from '../src/domain/cache-policy.ts';
+import { NoWeatherProviderError, WeatherSourceError } from '../src/domain/errors.ts';
+import { createWeatherService } from '../src/application/service.ts';
 import { countCalls, memoryStore, paris, weatherSetup } from '../src/testing/weather-setup.ts';
 
 describe('weather service', () => {

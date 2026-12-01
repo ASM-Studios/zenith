@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { optionalNumber } from '../open-meteo/scalars.ts';
+import { optionalNumber } from '../shared/scalars.ts';
 
 const InstantDetailsSchema = z.object({
   air_temperature: z.number(),

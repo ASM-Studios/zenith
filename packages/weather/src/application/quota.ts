@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import type { Cache } from './cache.ts';
+import type { Cache } from '../ports/cache.ts';
+import type { WarnLogger } from '../ports/logger.ts';
 
 export const DEFAULT_BLOCK_SECONDS = 60;
 export const DEFAULT_DAILY_CALL_WARNING = 8_000;
@@ -17,7 +18,7 @@ export interface QuotaGuard {
 }
 
 export interface QuotaOptions {
-  logger: { warn(obj: object, msg: string): void };
+  logger: WarnLogger;
   now: () => Date;
   dailyCallWarning?: number;
 }
