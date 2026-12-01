@@ -4,7 +4,7 @@ x-redis-url: &redis-url redis://:${REDIS_PASSWORD:?}@redis:${REDIS_PORT:-6379}
 
 services:
   db:
-    image: docker.io/library/postgres:19@sha256:aaa10f7ba7328b4a221a6c3184d83eef885bd16bf1f6de864757863156b0a4d1
+    image: docker.io/library/postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -40,7 +40,7 @@ services:
       start_period: 10s
 
   db-roles:
-    image: docker.io/library/postgres:19@sha256:aaa10f7ba7328b4a221a6c3184d83eef885bd16bf1f6de864757863156b0a4d1
+    image: docker.io/library/postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     command: ["psql", "-q", "-f", "/roles.sql"]
     environment:
       PGHOST: db
