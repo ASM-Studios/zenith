@@ -2,6 +2,7 @@ import type { WeatherProvider } from '@zenith/core';
 import Fastify from 'fastify';
 import type { Logger } from 'pino';
 import { accountExportRoutes } from './modules/account/account-export.routes.ts';
+import { handleError } from './lib/error-handler.ts';
 import { authRoutes } from './modules/auth/auth.routes.ts';
 import { locationRoutes } from './modules/favorites/locations.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
@@ -23,6 +24,7 @@ export function buildApp({ logger, cache, weatherProviders = [] }: AppDependenci
     logger: logger.child({ module: 'weather' }),
   });
 
+  app.setErrorHandler(handleError);
   app.decorate('cache', cache);
   app.get('/ping', async () => 'pong');
   app.register(authRoutes);

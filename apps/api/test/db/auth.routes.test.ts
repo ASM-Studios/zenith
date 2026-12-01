@@ -74,4 +74,11 @@ describe('auth routes', () => {
     expect(response.statusCode).toBe(403);
     expect(response.json()).toMatchObject({ code: 'INVALID_ORIGIN' });
   });
+
+  it('a Host header that is not a valid URL answers 400', async () => {
+    const response = await app.inject({ method: 'GET', url: '/api/auth/ok', headers: { host: 'bad host[' } });
+
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toEqual({ error: 'invalid_host' });
+  });
 });

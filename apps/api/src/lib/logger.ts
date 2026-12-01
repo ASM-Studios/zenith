@@ -1,4 +1,5 @@
 import { pino, type DestinationStream, type Level, type Logger } from 'pino';
+import { safeError } from './safe-error.ts';
 
 interface RequestLike {
   method?: string;
@@ -31,7 +32,7 @@ export function createLogger(options: { level: Level | 'silent' }, destination?:
           remoteAddress: req.ip,
         }),
         res: (reply: ReplyLike) => ({ statusCode: reply.statusCode }),
-        err: pino.stdSerializers.err,
+        err: safeError,
       },
     },
     destination,
