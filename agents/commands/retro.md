@@ -9,12 +9,12 @@ from what you did during the session.
    redundant searches, context that grew too large.
 2. **What was avoidable.**
 3. **Model choice**: for each major step, was the model appropriate?
-   What could have been delegated to a lighter subagent?
+   What could have been delegated to a lighter-tier subagent?
 4. **What could have been automated with scripts**: repetitive or mechanical
    steps (bulk edits, log filtering, data extraction, builds, test runs,
    formatting) that a script, hook, or custom command would have handled
    without spending tokens. For each, say briefly what the script would do.
 5. **Three concrete actions** for the next session (`/clear` or `/compact`
-   earlier, an instruction to add to CLAUDE.md, etc.).
+   earlier, an instruction to add to AGENTS.md, etc.).
 
 Stay factual and concise.

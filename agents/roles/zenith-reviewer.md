@@ -1,7 +1,7 @@
 ---
 name: zenith-reviewer
 description: Review one area (api, core, web, mobile, infra, docs) of a large Zenith PR for bugs and conventions.
-model: sonnet
+tier: standard
 tools: Read, Grep, Glob, Bash
 ---
 

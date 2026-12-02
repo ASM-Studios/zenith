@@ -1,7 +1,7 @@
 ---
 name: zenith-pr-scout
 description: Find which open Zenith PR or branch already carries a change, and the merge order. Read-only.
-model: haiku
+tier: light
 tools: Bash, Read, Grep
 ---
 
