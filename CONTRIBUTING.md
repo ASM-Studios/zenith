@@ -63,6 +63,7 @@ The rules, skills, roles and commands exist once, in `AGENTS.md` and `agents/`. 
 | Gemini CLI | `GEMINI.md`, `.gemini/commands` | none; MCP through `.gemini/settings.json` or the CLI |
 | Cursor | `AGENTS.md`, `.cursor/rules/zenith.mdc`, `.mcp.json` | none |
 | Copilot | `.github/copilot-instructions.md` | none |
+| Mistral Vibe | `AGENTS.md`, `.agents/skills`, `.vibe/config.toml` (zenith-gh MCP server) | trust the repo folder when Vibe asks, project config and skills are ignored otherwise |
 | OpenCode | `AGENTS.md` | none; MCP through `opencode.json` |
 
 An agent without MCP support calls `python3 tools/mcp/cli.py pr-board` or `ci-failure <repo> <run_id>` instead. Models are named by tier (light, standard, strong) in `agents/tiers.json`.

@@ -50,5 +50,17 @@ def gemini_commands():
     return files
 
 
+def vibe_skills():
+    files = {}
+    for path in sorted((AGENTS / "skills").glob("*/*")):
+        files[f".agents/skills/{path.parent.name}/{path.name}"] = path.read_text()
+    return files
+
+
+def vibe_config():
+    server = '[[mcp_servers]]\nname = "zenith-gh"\ntransport = "stdio"\ncommand = "python3"\nargs = ["tools/mcp/zenith_gh.py"]\n'
+    return {".vibe/config.toml": server}
+
+
 def generated_files():
-    return {**claude_roles(), **pointers(), **gemini_commands()}
+    return {**claude_roles(), **pointers(), **gemini_commands(), **vibe_skills(), **vibe_config()}

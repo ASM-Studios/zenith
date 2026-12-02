@@ -33,6 +33,16 @@ class GeneratedLayouts(unittest.TestCase):
             for name in layouts.skill_names():
                 self.assertIn(f"agents/skills/{name}/SKILL.md", text)
 
+    def test_vibe_gets_every_skill_file_unchanged(self):
+        skills = layouts.vibe_skills()
+        self.assertEqual(sorted(skills), sorted(f".agents/skills/{p.parent.name}/{p.name}" for p in (AGENTS / "skills").glob("*/*")))
+        self.assertEqual(skills[".agents/skills/zenith-pr/SKILL.md"], (AGENTS / "skills/zenith-pr/SKILL.md").read_text())
+
+    def test_vibe_config_declares_the_stdio_zenith_gh_server(self):
+        config = layouts.vibe_config()[".vibe/config.toml"]
+        self.assertIn('transport = "stdio"', config)
+        self.assertIn("tools/mcp/zenith_gh.py", config)
+
 
 class SyncCommand(unittest.TestCase):
     def test_check_fails_when_a_generated_file_changed(self):
