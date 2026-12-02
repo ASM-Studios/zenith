@@ -9,7 +9,3 @@ export const weatherQuery = z.object({
   longitude: coordinate(-180, 180),
   provider: z.string().min(1).max(64).optional(),
 });
-
-export function describeIssues(issues: readonly z.core.$ZodIssue[]): string {
-  return issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`).join('; ');
-}

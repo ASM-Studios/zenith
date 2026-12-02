@@ -26,6 +26,7 @@
   "scripts": {
     "dev": "npm run dev --workspace=@zenith/api",
     "dev:worker": "npm run worker:dev --workspace=@zenith/api",
+    "db:seed:cities": "npm run db:seed:cities --workspace=@zenith/api --",
     "dev:web": "npm run dev --workspace=@zenith/web",
     "build": "npm run build --workspaces --if-present",
     "lint": "oxlint --type-aware --deny-warnings",

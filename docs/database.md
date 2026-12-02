@@ -12,6 +12,7 @@ Postgres 17, accessed from `apps/api` through Drizzle ORM (`drizzle-orm` + `post
 | `apps/api/src/db/migrate.ts` | Applies pending migrations |
 | `apps/api/drizzle/` | Generated SQL migrations + `meta/` snapshots — committed |
 | `apps/api/drizzle.config.ts` | drizzle-kit config |
+| `apps/api/src/modules/cities/` | City search routes and GeoNames import |
 
 ## Network
 
@@ -65,6 +66,40 @@ Rules:
 - Never edit a migration that is committed or applied anywhere. Fix forward with a new one.
 - Never generate migrations in the Dockerfile or at startup. They would be unreviewed, unversioned, and could diverge from what a database already applied.
 - A new `NOT NULL` column without a default fails on a table that has rows. Add a default, or reset the dev database.
+
+## City index (GeoNames)
+
+The `city` table (`apps/api/src/db/schema/cities.ts`) holds the GeoNames `cities500` dump: cities of 500 inhabitants and more, worldwide. Columns: `geoname_id` (primary key), `name`, `ascii_name`, `country_code`, `admin1`, `latitude`, `longitude`, `population` and `timezone`.
+
+The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created by the migrate role), defines the immutable wrapper `immutable_unaccent(text)` and creates two GIN trigram indexes, on `immutable_unaccent(lower(name))` and on `lower(ascii_name)`. These expression indexes are written in the migration SQL.
+
+### Import
+
+`docker compose up` only creates the empty `city` table. Fill it once with the `seed-cities` service, which runs as the app account on the `backend` network (profile `tools`, so `up` never starts it):
+
+```sh
+docker compose run --rm --build seed-cities
+```
+
+It downloads `cities500.zip` from https://download.geonames.org/export/dump/ into a temporary folder of the container, unzips it and imports it. Running it again downloads again and changes nothing.
+
+Outside Docker, `npm run db:seed:cities` does the same with `DATABASE_URL` set. It keeps the unzipped dump in `data/geonames/cities500.txt` (ignored by git) and reuses it; delete it to fetch a newer one. To import another file, pass its path (`npm run db:seed:cities -- <path>`) or set `CITIES_FILE`. `GEONAMES_DIR` changes the download folder.
+
+The import upserts on `geoname_id`, so it is idempotent: running it again changes nothing.
+
+### Search
+
+`GET /api/cities?q=<text>&limit=<1..20, default 10>` is public. The search is accent-insensitive and typo-tolerant, and ranks results by trigram similarity, then by population.
+
+```json
+{ "cities": [{ "id", "name", "country", "region", "latitude", "longitude", "timezone" }] }
+```
+
+Invalid input returns `400` with `{ "error": "invalid_query", "issues": [...] }`.
+
+### Attribution
+
+City data comes from GeoNames (https://www.geonames.org/), licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 ## Auth tables (Better Auth)
 
