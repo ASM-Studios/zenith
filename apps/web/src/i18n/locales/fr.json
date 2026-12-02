@@ -116,6 +116,68 @@
       "generic": "Une erreur est survenue, réessayez."
     }
   },
+  "ephemeris": {
+    "title": "Ciel",
+    "day": "Jour",
+    "mode": {
+      "label": "Fenêtre",
+      "fixed": "Jour fixe",
+      "rolling": "24 heures glissantes"
+    },
+    "chart": {
+      "label": "Hauteur du Soleil et de la Lune au-dessus de l'horizon sur 24 heures"
+    },
+    "timeZone": "Heures en {{zone}}",
+    "none": "Aucun ce jour",
+    "sun": {
+      "title": "Soleil",
+      "rise": "Lever",
+      "set": "Coucher",
+      "above": "Jour polaire : le Soleil reste au-dessus de l'horizon toute la journée.",
+      "below": "Nuit polaire : le Soleil reste sous l'horizon toute la journée."
+    },
+    "moon": {
+      "title": "Lune",
+      "rise": "Lever",
+      "set": "Coucher",
+      "above": "La Lune reste au-dessus de l'horizon toute la journée.",
+      "below": "La Lune reste sous l'horizon toute la journée.",
+      "illumination": "Illumination",
+      "phase": "Phase"
+    },
+    "phases": {
+      "new": "Nouvelle lune",
+      "waxing-crescent": "Premier croissant",
+      "first-quarter": "Premier quartier",
+      "waxing-gibbous": "Gibbeuse croissante",
+      "full": "Pleine lune",
+      "waning-gibbous": "Gibbeuse décroissante",
+      "last-quarter": "Dernier quartier",
+      "waning-crescent": "Dernier croissant"
+    },
+    "twilights": {
+      "title": "Crépuscule",
+      "civil": "Civil",
+      "nautical": "Nautique",
+      "astronomical": "Astronomique",
+      "dawn": "Aube",
+      "dusk": "Crépuscule",
+      "above": "Le Soleil ne descend jamais à {{degrees}}° sous l'horizon.",
+      "below": "Le Soleil reste à plus de {{degrees}}° sous l'horizon toute la journée."
+    },
+    "night": {
+      "title": "Nuit noire",
+      "range": "De {{start}} à {{end}}",
+      "open": "À partir de {{start}}",
+      "above": "Pas de nuit noire : le Soleil ne descend jamais à 18° sous l'horizon.",
+      "below": "Noir toute la journée : le Soleil reste à plus de 18° sous l'horizon."
+    },
+    "position": {
+      "title": "Position à {{time}}",
+      "sun": "Hauteur du Soleil",
+      "moon": "Hauteur de la Lune"
+    }
+  },
   "weather": {
     "title": "Météo à {{name}}",
     "noLocation": "Choisissez un lieu pour voir sa météo.",

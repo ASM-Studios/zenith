@@ -23,6 +23,7 @@
     "build": "tsc --build"
   },
   "dependencies": {
+    "astronomy-engine": "^2.1.19",
     "zod": "^4.6.7"
   }
 }

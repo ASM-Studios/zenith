@@ -1,0 +1,194 @@
+.ephemeris-card h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ephemeris-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ephemeris-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.ephemeris-modes {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ephemeris-modes legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ephemeris-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.ephemeris-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ephemeris-block h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ephemeris-block p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.ephemeris-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.ephemeris-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ephemeris-fact dt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ephemeris-fact dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ephemeris-twilight {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ephemeris-twilight h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sky-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sky-chart__below {
+  fill: var(--subtle);
+}
+
+.sky-chart__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.sky-chart__horizon {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.sky-chart__now {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.sky-chart__label {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.sky-chart__curve {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.sky-chart__curve--sun {
+  stroke: var(--warn);
+}
+
+.sky-chart__curve--moon {
+  stroke: var(--source-2);
+}
+
+.sky-chart__marks--sun {
+  --mark: var(--warn);
+}
+
+.sky-chart__marks--moon {
+  --mark: var(--source-2);
+}
+
+.sky-chart__dot {
+  fill: var(--card);
+  stroke: var(--mark);
+  stroke-width: 2;
+}
+
+.sky-chart__time {
+  fill: var(--mark);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sky-chart__legend {
+  display: flex;
+  gap: 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.sky-chart__legend li::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: var(--mark);
+}
+
+.sky-chart__legend-sun {
+  --mark: var(--warn);
+}
+
+.sky-chart__legend-moon {
+  --mark: var(--source-2);
+}
