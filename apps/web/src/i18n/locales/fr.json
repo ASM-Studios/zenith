@@ -114,6 +114,13 @@
       "positionDenied": "L'accès à votre position a été refusé.",
       "positionUnavailable": "Votre position n'est pas disponible pour le moment.",
       "generic": "Une erreur est survenue, réessayez."
+    },
+    "citySearch": {
+      "label": "Rechercher une ville",
+      "results": "Villes trouvées",
+      "loading": "Recherche...",
+      "empty": "Aucune ville trouvée.",
+      "error": "La recherche de ville a échoué, réessayez."
     }
   },
   "ephemeris": {
