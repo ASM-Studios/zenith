@@ -43,6 +43,8 @@ Providers throw only the errors from `@zenith/core`, as described in [weather-pr
 | `kp` | `products/noaa-planetary-k-index-forecast.json` | `current` is the latest observed or estimated window that has started |
 | `solarWind` | `json/rtsw/rtsw_wind_1m.json`, `rtsw_mag_1m.json` | newest `active` reading; `bz_gsm`, `null` when the magnetometer is more than 10 min away |
 | `flares` | `json/goes/primary/xray-flares-7-day.json` | oldest first; a flare without a peak class yet, or an unreadable row, is left out |
+| `auroraGrid` | `json/ovation_aurora_latest.json` | stored as a 360 by 181 raster, longitude 0..359 mapped to -180..179 |
+| `hemisphericPower` | `text/aurora-nowcast-hemi-power.txt` | plain text, newest row, gigawatts per hemisphere |
 
 ## Refresh and endpoints
 
@@ -53,6 +55,11 @@ The worker runs one `space-weather-<dataType>` job per entry of `space.feeds.ts`
 | `GET /api/space-weather/kp` | 15 min | 60 min |
 | `GET /api/space-weather/solar-wind` | 5 min | 20 min |
 | `GET /api/space-weather/flares` | 10 min | 45 min |
+| `GET /api/space-weather/hemispheric-power` | 10 min | 45 min |
+| `GET /api/space-weather/aurora/probability?latitude&longitude` | 5 min | 30 min |
+| `GET /api/space-weather/aurora/oval` | 5 min | 30 min |
+
+The two aurora endpoints read the same raster. `probability` answers `{ observationTime, forecastTime, probabilityPercent }` for the position, `oval` the cells above 0 percent. An invalid position is `400` `{ error: 'invalid_query', message }`.
 
 A response is `{ data, provider: { id, attribution }, updatedAt, status }`, with `status` `fresh` or `stale`. Before the first successful refresh, or after 24 hours without one, it is `503` `{ error: 'no_data' }`.
 

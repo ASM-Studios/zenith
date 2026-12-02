@@ -36,7 +36,8 @@ export function createSpaceWeatherJobs(
           () => fetchData({ signal: AbortSignal.timeout(DEFAULT_PROVIDER_TIMEOUT_MS) }),
           retry,
         );
-        const entry = await cache.set(spaceWeatherCacheKey(dataType), data, STALE_RETENTION_SECONDS);
+        const { store = (value: unknown) => value } = spaceWeatherFeeds[dataType];
+        const entry = await cache.set(spaceWeatherCacheKey(dataType), store(data), STALE_RETENTION_SECONDS);
         logger.info({ dataType, providerId: provider.id }, 'space weather refreshed');
         return entry.updatedAt.toISOString();
       },

@@ -16,7 +16,13 @@ describe('job registry', () => {
 
   it('registers the space weather refresh jobs', () => {
     expect(jobs.map((job) => job.name)).toEqual(
-      expect.arrayContaining(['space-weather-kp', 'space-weather-solarWind', 'space-weather-flares']),
+      expect.arrayContaining([
+        'space-weather-kp',
+        'space-weather-solarWind',
+        'space-weather-flares',
+        'space-weather-auroraGrid',
+        'space-weather-hemisphericPower',
+      ]),
     );
   });
 });

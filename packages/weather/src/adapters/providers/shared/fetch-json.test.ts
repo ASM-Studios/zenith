@@ -8,7 +8,7 @@ import { delay, http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { server } from '../../../../../../test/msw-server.js';
-import { fetchJson, fetchJsonResponse } from './fetch-json.ts';
+import { fetchJson, fetchJsonResponse, fetchText } from './fetch-json.ts';
 
 const url = new URL('https://provider.test/data');
 const schema = z.object({ value: z.number() });
@@ -157,5 +157,21 @@ describe('fetchJson', () => {
 
     expect(failure).toBeInstanceOf(ProviderInvalidResponseError);
     expect(failure).toMatchObject({ cause: expect.any(z.ZodError) });
+  });
+});
+
+describe('fetchText', () => {
+  const request = { providerId: 'test', url };
+
+  it('returns the body untouched', async () => {
+    server.use(http.get(url.href, () => HttpResponse.text('# header\n1 2')));
+
+    await expect(fetchText(request)).resolves.toBe('# header\n1 2');
+  });
+
+  it('reports an HTTP failure as the matching provider error', async () => {
+    server.use(http.get(url.href, () => new HttpResponse(null, { status: 503 })));
+
+    await expect(fetchText(request)).rejects.toBeInstanceOf(ProviderUnavailableError);
   });
 });

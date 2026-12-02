@@ -1,5 +1,9 @@
 import {
+  AuroraGridSchema,
+  AuroraRasterSchema,
+  HemisphericPowerSchema,
   KpSchema,
+  rasterizeAuroraGrid,
   SolarFlareSchema,
   SolarWindSchema,
   SPACE_WEATHER_DATA_TYPES,
@@ -8,7 +12,8 @@ import {
 import { z } from 'zod';
 
 export interface SpaceWeatherFeed {
-  path: string;
+  path?: string;
+  store?: (data: unknown) => unknown;
   schema: z.ZodType;
   everyMs: number;
   staleAfterMs: number;
@@ -27,6 +32,18 @@ const feeds = {
   flares: {
     path: '/api/space-weather/flares',
     schema: z.array(SolarFlareSchema),
+    everyMs: 10 * MINUTE_MS,
+    staleAfterMs: 45 * MINUTE_MS,
+  },
+  auroraGrid: {
+    schema: AuroraRasterSchema,
+    store: (data) => rasterizeAuroraGrid(AuroraGridSchema.parse(data)),
+    everyMs: 5 * MINUTE_MS,
+    staleAfterMs: 30 * MINUTE_MS,
+  },
+  hemisphericPower: {
+    path: '/api/space-weather/hemispheric-power',
+    schema: HemisphericPowerSchema,
     everyMs: 10 * MINUTE_MS,
     staleAfterMs: 45 * MINUTE_MS,
   },

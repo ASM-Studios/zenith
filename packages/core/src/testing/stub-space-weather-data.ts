@@ -47,6 +47,15 @@ export const stubAuroraGrid: AuroraGrid = {
   ),
 };
 
+export function fullAuroraGrid(probabilityAt: (latitude: number, longitude: number) => number): AuroraGrid {
+  const points = Array.from({ length: 181 * 360 }, (_, index) => {
+    const latitude = Math.floor(index / 360) - 90;
+    const longitude = (index % 360) - 180;
+    return { latitude, longitude, probabilityPercent: probabilityAt(latitude, longitude) };
+  });
+  return { ...stubAuroraGrid, points };
+}
+
 export const stubHemisphericPower: HemisphericPower = {
   observationTime: STUB_TIME,
   forecastTime: STUB_FORECAST_TIME,

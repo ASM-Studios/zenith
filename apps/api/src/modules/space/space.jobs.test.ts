@@ -1,5 +1,5 @@
 import { ProviderUnavailableError } from '@zenith/core';
-import { createStubSpaceWeatherProvider, stubKp } from '@zenith/core/testing';
+import { createStubSpaceWeatherProvider, fullAuroraGrid, stubKp } from '@zenith/core/testing';
 import { createCache, type CacheOptions } from '@zenith/cache';
 import { memoryStore } from '@zenith/weather/testing';
 import { describe, expect, it, vi } from 'vitest';
@@ -38,5 +38,19 @@ describe('space weather jobs', () => {
     const jobs = createSpaceWeatherJobs(createStubSpaceWeatherProvider({ dataTypes: ['flares'] }));
 
     expect(jobs.map((job) => job.name)).toEqual(['space-weather-flares']);
+  });
+
+  it('stores the aurora grid as a compact raster', async () => {
+    const { data, logger, cache } = context();
+    const provider = {
+      ...createStubSpaceWeatherProvider({ dataTypes: ['auroraGrid'] }),
+      getAuroraGrid: () => Promise.resolve(fullAuroraGrid(() => 0)),
+    };
+    const [job] = createSpaceWeatherJobs(provider);
+
+    await job?.run({ cache, logger });
+
+    const stored = JSON.parse(data.get('zenith:space-weather:auroraGrid') ?? '{}');
+    expect(stored.value.probabilities).toHaveLength(360 * 181);
   });
 });
