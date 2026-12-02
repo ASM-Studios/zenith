@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
+import { EphemerisPanel } from '../ephemeris/EphemerisPanel.tsx';
+import { useCurrentTime } from '../ephemeris/useCurrentTime.ts';
 import { useFavorites } from '../locations/useFavorites.ts';
 import { CurrentWeather } from './CurrentWeather.tsx';
 import { DailyWeather, HourlyWeather } from './ForecastWeather.tsx';
@@ -10,6 +12,7 @@ export function WeatherPage() {
   const [params] = useSearchParams();
   const { favorites, ready } = useFavorites();
   const location = weatherLocation(params, favorites);
+  const now = useCurrentTime();
 
   if (!location) {
     return ready ? (
@@ -29,6 +32,7 @@ export function WeatherPage() {
       <CurrentWeather location={location} />
       <HourlyWeather location={location} />
       <DailyWeather location={location} />
+      <EphemerisPanel location={location} now={now} />
     </div>
   );
 }

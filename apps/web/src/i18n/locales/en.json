@@ -116,6 +116,60 @@
       "generic": "Something went wrong, try again."
     }
   },
+  "ephemeris": {
+    "title": "Sky",
+    "day": "Day",
+    "timeZone": "Times in {{zone}}",
+    "none": "None this day",
+    "sun": {
+      "title": "Sun",
+      "rise": "Sunrise",
+      "set": "Sunset",
+      "above": "Polar day: the Sun stays above the horizon all day.",
+      "below": "Polar night: the Sun stays below the horizon all day."
+    },
+    "moon": {
+      "title": "Moon",
+      "rise": "Moonrise",
+      "set": "Moonset",
+      "above": "The Moon stays above the horizon all day.",
+      "below": "The Moon stays below the horizon all day.",
+      "illumination": "Illumination",
+      "phase": "Phase"
+    },
+    "phases": {
+      "new": "New moon",
+      "waxing-crescent": "Waxing crescent",
+      "first-quarter": "First quarter",
+      "waxing-gibbous": "Waxing gibbous",
+      "full": "Full moon",
+      "waning-gibbous": "Waning gibbous",
+      "last-quarter": "Last quarter",
+      "waning-crescent": "Waning crescent"
+    },
+    "twilights": {
+      "title": "Twilight",
+      "civil": "Civil",
+      "nautical": "Nautical",
+      "astronomical": "Astronomical",
+      "dawn": "Dawn",
+      "dusk": "Dusk",
+      "above": "The Sun never goes {{degrees}}° below the horizon.",
+      "below": "The Sun stays more than {{degrees}}° below the horizon all day."
+    },
+    "night": {
+      "title": "Dark night",
+      "range": "From {{start}} to {{end}}",
+      "open": "From {{start}}",
+      "above": "No dark night: the Sun never goes 18° below the horizon.",
+      "below": "Dark all day: the Sun stays more than 18° below the horizon."
+    },
+    "position": {
+      "title": "Position at {{time}}",
+      "sun": "Sun altitude",
+      "moon": "Moon altitude"
+    }
+  },
   "weather": {
     "title": "Weather in {{name}}",
     "noLocation": "Choose a place to see its weather.",
