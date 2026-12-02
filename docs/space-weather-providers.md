@@ -41,6 +41,8 @@ Providers throw only the errors from `@zenith/core`, as described in [weather-pr
 | Data | Product | Notes |
 |---|---|---|
 | `kp` | `products/noaa-planetary-k-index-forecast.json` | `current` is the latest observed or estimated window that has started |
+| `solarWind` | `json/rtsw/rtsw_wind_1m.json`, `rtsw_mag_1m.json` | newest `active` reading; `bz_gsm`, `null` when the magnetometer is more than 10 min away |
+| `flares` | `json/goes/primary/xray-flares-7-day.json` | oldest first; a flare without a peak class yet, or an unreadable row, is left out |
 
 ## Refresh and endpoints
 
@@ -49,6 +51,8 @@ The worker runs one `space-weather-<dataType>` job per entry of `space.feeds.ts`
 | Endpoint | Refreshed every | Stale after |
 |---|---|---|
 | `GET /api/space-weather/kp` | 15 min | 60 min |
+| `GET /api/space-weather/solar-wind` | 5 min | 20 min |
+| `GET /api/space-weather/flares` | 10 min | 45 min |
 
 A response is `{ data, provider: { id, attribution }, updatedAt, status }`, with `status` `fresh` or `stale`. Before the first successful refresh, or after 24 hours without one, it is `503` `{ error: 'no_data' }`.
 

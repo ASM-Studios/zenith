@@ -1,4 +1,9 @@
-import { offersSpaceWeatherDataType, SPACE_WEATHER_DATA_METHODS, type SpaceWeatherProvider } from '@zenith/core';
+import {
+  offersSpaceWeatherDataType,
+  SPACE_WEATHER_DATA_METHODS,
+  type SpaceWeatherProvider,
+  type SpaceWeatherQuery,
+} from '@zenith/core';
 import {
   DEFAULT_PROVIDER_TIMEOUT_MS,
   DEFAULT_RETRY,
@@ -14,7 +19,10 @@ export function createSpaceWeatherJobs(
   retry: RetryOptions = DEFAULT_RETRY,
 ): JobDefinition[] {
   return SPACE_WEATHER_FEED_TYPES.flatMap((dataType) => {
-    const fetchData = offersSpaceWeatherDataType(provider, dataType)
+    const fetchData: ((query: SpaceWeatherQuery) => Promise<unknown>) | undefined = offersSpaceWeatherDataType(
+      provider,
+      dataType,
+    )
       ? provider[SPACE_WEATHER_DATA_METHODS[dataType]]
       : undefined;
     if (!fetchData) {

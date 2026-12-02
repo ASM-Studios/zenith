@@ -34,7 +34,9 @@ describe('space weather jobs', () => {
     expect(data.size).toBe(0);
   });
 
-  it('schedules nothing for data the provider does not offer', () => {
-    expect(createSpaceWeatherJobs(createStubSpaceWeatherProvider({ dataTypes: ['flares'] }))).toEqual([]);
+  it('schedules only the data the provider offers', () => {
+    const jobs = createSpaceWeatherJobs(createStubSpaceWeatherProvider({ dataTypes: ['flares'] }));
+
+    expect(jobs.map((job) => job.name)).toEqual(['space-weather-flares']);
   });
 });

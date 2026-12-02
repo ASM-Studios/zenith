@@ -1,4 +1,4 @@
-import { stubKp, stubSpaceWeatherAttribution } from '@zenith/core/testing';
+import { stubKp, stubSolarFlares, stubSolarWind, stubSpaceWeatherAttribution } from '@zenith/core/testing';
 import { createCache, type CacheOptions } from '@zenith/cache';
 import { memoryStore, testClock } from '@zenith/weather/testing';
 import Fastify from 'fastify';
@@ -44,6 +44,18 @@ describe('space weather routes', () => {
       updatedAt: clock.now().toISOString(),
       status: 'fresh',
     });
+  });
+
+  it.each([
+    ['solarWind', '/api/space-weather/solar-wind', stubSolarWind],
+    ['flares', '/api/space-weather/flares', stubSolarFlares],
+  ] as const)('serves the cached %s', async (dataType, path, data) => {
+    const { app, cache } = routesApp();
+    await cache.set(spaceWeatherCacheKey(dataType), data, 60);
+
+    const response = await app.inject({ method: 'GET', url: path });
+
+    expect(response.json()).toMatchObject({ data, status: 'fresh' });
   });
 
   it('marks data the jobs stopped refreshing as stale', async () => {
