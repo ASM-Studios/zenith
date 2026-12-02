@@ -1,0 +1,4 @@
+description = "Explain a failing CI run or PR checks in at most 15 lines"
+prompt = """
+Spawn the `zenith-ci-triage` agent on {{args}} and relay its report unchanged.
+"""
