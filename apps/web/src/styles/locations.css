@@ -85,3 +85,41 @@
   line-height: 1.45;
   color: var(--danger);
 }
+
+.city-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.city-search__status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.city-search__results {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-search__result {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.city-search__place {
+  color: var(--text-muted);
+}

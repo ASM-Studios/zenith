@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import { rome } from '../../test/cities.ts';
 import { fill } from '../../test/fill-field.ts';
 import { renderRoute } from '../../test/render-route.tsx';
 import { json, sentBody, stubApi } from '../../test/stub-api.ts';
@@ -14,6 +15,13 @@ afterEach(() => {
 const signedIn = json(200, { session: {}, user: { name: 'Ada', email: 'ada@example.com' } });
 const abisko = { id: 'a1', name: 'Abisko', latitude: 68.35, longitude: 18.83 };
 const paris = { id: 'p1', name: 'Paris', latitude: 48.85, longitude: 2.35 };
+
+async function pickRome() {
+  renderRoute('/en/locations');
+  await screen.findByRole('heading', { level: 1 });
+  fill('Search a city', 'rome');
+  fireEvent.click(await screen.findByRole('button', { name: /Rome/ }));
+}
 
 describe('favorite locations page with an account', () => {
   test('it lists the favorites of the account', async () => {
@@ -94,5 +102,35 @@ describe('favorite locations page with an account', () => {
     expect(await screen.findByRole('alert')).toBeTruthy();
     expect(screen.getByText('Paris')).toBeTruthy();
     expect(localStorage.getItem(favoritesStorageKey)).not.toBeNull();
+  });
+  describe('adding a city from the search', () => {
+    test('it sends the picked city to the account', async () => {
+      const fetch = stubApi({
+        '/api/auth/get-session': signedIn,
+        'GET /api/me/locations': json(200, { locations: [] }),
+        '/api/cities?q=rome': json(200, { cities: [rome] }),
+        'POST /api/me/locations': json(200, {
+          locations: [{ id: 'r1', name: 'Rome', latitude: 41.9, longitude: 12.5 }],
+        }),
+      });
+      await pickRome();
+
+      expect(await screen.findByText('41.9, 12.5')).toBeTruthy();
+      expect(sentBody(fetch, '/api/me/locations')).toEqual({
+        locations: [{ name: 'Rome', latitude: 41.9, longitude: 12.5 }],
+      });
+    });
+
+    test('it shows an error when the account refuses the city', async () => {
+      stubApi({
+        '/api/auth/get-session': signedIn,
+        'GET /api/me/locations': json(200, { locations: [] }),
+        '/api/cities?q=rome': json(200, { cities: [rome] }),
+        'POST /api/me/locations': json(500, {}),
+      });
+      await pickRome();
+
+      expect((await screen.findByRole('alert')).textContent).toContain('Something went wrong');
+    });
   });
 });
