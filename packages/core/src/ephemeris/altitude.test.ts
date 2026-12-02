@@ -18,4 +18,8 @@ describe('bodyAltitude', () => {
   it('puts the full Moon high over Paris at midnight in winter', () => {
     expect(bodyAltitude('moon', paris, new Date('2024-12-15T23:30:00Z'))).toBeGreaterThan(55);
   });
+
+  it('puts Venus at its culmination height over Paris on the 2024 summer solstice', () => {
+    expect(bodyAltitude('venus', paris, new Date('2024-06-21T12:12:40Z'))).toBeCloseTo(65.08, 1);
+  });
 });

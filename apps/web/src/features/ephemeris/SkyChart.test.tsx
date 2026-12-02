@@ -28,7 +28,7 @@ describe('sky chart', () => {
     renderCard(paris, noonInParis);
 
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1);
-    expect(screen.getByRole('img', { name: /Altitude of the Sun and the Moon/ })).toBeTruthy();
+    expect(screen.getByRole('img', { name: /Altitude of the Sun, the Moon and the chosen planet/ })).toBeTruthy();
   });
 
   test('labels the Sun rise and set where its curve crosses the horizon', () => {
@@ -45,6 +45,15 @@ describe('sky chart', () => {
     const { rises, sets } = riseSet('moon', paris, from, to);
 
     expect(texts('moon-crossing')).toEqual([...rises, ...sets].map((time) => formatClock(time, 'en', 'Europe/Paris')));
+  });
+
+  test('labels the crossings of the chosen planet on the chart', () => {
+    renderCard(paris, noonInParis);
+    const { from, to } = dayBounds('2026-03-20', 'Europe/Paris');
+    const { rises, sets } = riseSet('venus', paris, from, to);
+
+    expect(texts('venus-crossing')).toEqual([...rises, ...sets].map((time) => formatClock(time, 'en', 'Europe/Paris')));
+    expect(screen.getAllByText('Venus').length).toBeGreaterThan(0);
   });
 
   test('labels no Sun crossing during the polar day', () => {

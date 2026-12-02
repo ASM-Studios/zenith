@@ -144,12 +144,27 @@
   stroke: var(--source-2);
 }
 
+.sky-chart__curve--planet {
+  stroke: var(--source-3);
+  stroke-dasharray: 6 3;
+}
+
 .sky-chart__marks--sun {
   --mark: var(--warn);
 }
 
 .sky-chart__marks--moon {
   --mark: var(--source-2);
+}
+
+.sky-chart__marks--mercury,
+.sky-chart__marks--venus,
+.sky-chart__marks--mars,
+.sky-chart__marks--jupiter,
+.sky-chart__marks--saturn,
+.sky-chart__marks--uranus,
+.sky-chart__marks--neptune {
+  --mark: var(--source-3);
 }
 
 .sky-chart__dot {
@@ -191,4 +206,8 @@
 
 .sky-chart__legend-moon {
   --mark: var(--source-2);
+}
+
+.sky-chart__legend-planet {
+  --mark: var(--source-3);
 }

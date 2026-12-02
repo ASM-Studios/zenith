@@ -40,6 +40,15 @@ describe('riseSet', () => {
     expect(riseSet('sun', paris, instant, instant)).toEqual({ rises: [], sets: [] });
   });
 
+  it('matches the Paris rise and set of Venus on the 2024 summer solstice', () => {
+    const { from, to } = utcDay('2024-06-21');
+    const { rises, sets } = riseSet('venus', paris, from, to);
+    expect(rises).toHaveLength(1);
+    expect(sets).toHaveLength(1);
+    expect(minutesBetween(rises[0], new Date('2024-06-21T04:05:40Z'))).toBeLessThan(2);
+    expect(minutesBetween(sets[0], new Date('2024-06-21T20:19:37Z'))).toBeLessThan(2);
+  });
+
   it('puts the Paris moonrise of the December 2024 full moon close to sunset', () => {
     const { from, to } = utcDay('2024-12-15');
     const sun = riseSet('sun', paris, from, to);

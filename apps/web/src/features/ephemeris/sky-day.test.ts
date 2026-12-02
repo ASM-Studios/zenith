@@ -1,4 +1,4 @@
-import { bodyAltitude, riseSet, twilights } from '@zenith/core';
+import { bodyAltitude, culminations, planetAppearance, riseSet, twilights } from '@zenith/core';
 import { describe, expect, test } from 'vitest';
 import { skyDay } from './sky-day.ts';
 import { dayBounds } from './zoned-day.ts';
@@ -20,6 +20,19 @@ describe('sky day', () => {
     expect(sky.sun.presence).toBe('crossing');
   });
 
+  test('matches the core rise, set, culmination and appearance of the chosen planet', () => {
+    const { from, to } = dayBounds('2026-03-20', parisZone);
+
+    const sky = skyDay(paris, '2026-03-20', parisZone, equinoxNoon, 'jupiter');
+
+    expect(sky.planet.body).toBe('jupiter');
+    expect(sky.planet.rises).toEqual(riseSet('jupiter', paris, from, to).rises);
+    expect(sky.planet.sets).toEqual(riseSet('jupiter', paris, from, to).sets);
+    expect(sky.planet.culminations).toEqual(culminations('jupiter', paris, from, to));
+    expect(sky.planet.appearance).toEqual(planetAppearance('jupiter', equinoxNoon));
+    expect(sky.planet.presence).toBe('crossing');
+  });
+
   test('matches the core twilight times for each kind', () => {
     const { from, to } = dayBounds('2026-03-20', parisZone);
 
@@ -35,6 +48,13 @@ describe('sky day', () => {
 
     expect(sky.night?.start.getTime()).toBe(sky.twilights.astronomical.dusks[0]?.getTime());
     expect(sky.night?.end && sky.night.end > sky.night.start).toBe(true);
+  });
+
+  test('leaves the dark night open when no dawn follows the last dusk of the season', () => {
+    const sky = skyDay({ latitude: 89, longitude: 0 }, '2026-11-16', 'UTC', new Date('2026-11-16T12:00:00Z'));
+
+    expect(sky.night?.start).toBeDefined();
+    expect(sky.night?.end).toBeNull();
   });
 
   test('reports the polar day of Tromso in June as the Sun staying above the horizon', () => {
