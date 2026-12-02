@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@zenith/cache": "^1.0.0",
     "@zenith/core": "^1.0.0",
     "@zenith/weather": "^1.0.0",
     "i18next": "^27.2.5",

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createCache } from '@zenith/weather';
+import { createCache } from '@zenith/cache';
 import type { JobContext, JobDefinition } from './job.ts';
 import { createProcessor, UnknownJobError } from './processor.ts';
 

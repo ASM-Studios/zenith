@@ -1,12 +1,10 @@
+import { createCache, createStorageStore, type KeyValueStorage } from '@zenith/cache';
 import type { WeatherProvider } from '@zenith/core';
 import {
-  createCache,
   createMetNorwayProvider,
   createOpenMeteoProvider,
-  createStorageStore,
   createWeatherClient,
   createWeatherService,
-  type KeyValueStorage,
   type RetryOptions,
   type WeatherClient,
   type WeatherFetch,

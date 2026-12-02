@@ -82,6 +82,22 @@
       }
     },
     {
+      "files": ["packages/cache/src/ports/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/adapters/**"],
+                "message": "ports must not depend on an outer layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["packages/weather/src/application/**"],
       "rules": {
         "no-restricted-imports": [

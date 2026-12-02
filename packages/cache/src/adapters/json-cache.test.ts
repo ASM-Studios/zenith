@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { createCache, type CacheStore } from './json-cache.ts';
+import type { CacheStore } from '../ports/cache.ts';
+import { createCache } from './json-cache.ts';
 
 const now = new Date('2026-11-23T12:00:00.000Z');
 const kpSchema = z.object({ kp: z.number() });

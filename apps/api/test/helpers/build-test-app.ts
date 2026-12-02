@@ -1,7 +1,7 @@
 import type { WeatherProvider } from '@zenith/core';
 import type { Logger } from 'pino';
 import { buildApp } from '../../src/app.ts';
-import { createCache } from '@zenith/weather';
+import { createCache } from '@zenith/cache';
 import { createLogger } from '../../src/lib/logger.ts';
 
 interface TestAppOptions {

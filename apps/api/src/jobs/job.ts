@@ -1,4 +1,4 @@
-import type { Cache } from '@zenith/weather';
+import type { Cache } from '@zenith/cache';
 
 export interface JobLogger {
   info(obj: object, msg: string): void;

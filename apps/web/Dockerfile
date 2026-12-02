@@ -3,10 +3,12 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
 COPY packages/core/package.json packages/core/
+COPY packages/cache/package.json packages/cache/
 COPY packages/weather/package.json packages/weather/
 RUN npm ci --workspace=@zenith/web --include-workspace-root
 COPY tsconfig.base.json ./
 COPY packages/core packages/core
+COPY packages/cache packages/cache
 COPY packages/weather packages/weather
 COPY apps/web apps/web
 ARG VITE_SITE_URL

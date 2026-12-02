@@ -9,7 +9,8 @@ import { locationRoutes } from './modules/favorites/locations.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
 import { sessionSourcePreferences } from './modules/weather/weather.source-preferences.ts';
 import { weatherRoutes } from './modules/weather/weather.routes.ts';
-import { createWeatherService, type Cache } from '@zenith/weather';
+import type { Cache } from '@zenith/cache';
+import { createWeatherService } from '@zenith/weather';
 
 export interface AppDependencies {
   logger: Logger;

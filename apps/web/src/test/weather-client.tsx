@@ -1,5 +1,6 @@
 import type { WeatherProvider } from '@zenith/core';
-import type { KeyValueStorage, WeatherClient, WeatherFetch } from '@zenith/weather';
+import type { KeyValueStorage } from '@zenith/cache';
+import type { WeatherClient, WeatherFetch } from '@zenith/weather';
 import type { ReactNode } from 'react';
 import { WeatherClientContext } from '../features/weather/weather-client-context.ts';
 import { createBrowserWeatherClient } from '../features/weather/weather-client.ts';

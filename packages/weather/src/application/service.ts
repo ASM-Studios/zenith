@@ -1,6 +1,5 @@
 import type { GeoPoint, WeatherDataType, WeatherProvider } from '@zenith/core';
-import type { Cache } from '../ports/cache.ts';
-import type { WarnLogger } from '../ports/logger.ts';
+import type { Cache, WarnLogger } from '@zenith/cache';
 import { isFresh, retentionSeconds, roundLocation, weatherCacheKey } from '../domain/cache-policy.ts';
 import { weatherDataSchemas } from '../domain/data.ts';
 import { NoWeatherProviderError } from '../domain/errors.ts';

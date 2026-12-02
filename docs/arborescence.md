@@ -59,12 +59,20 @@ zenith/
 │       ├── package.json
 │       └── tsconfig.json
 │   │
-│   └── weather/                          # SHARED · @zenith/weather (providers, cache, retries, stale serving; used by api, web and mobile)
+│   ├── cache/                            # SHARED · @zenith/cache (JSON cache over a key-value store, warn logger port; used by api, web and weather)
+│       ├── src/
+│       │   ├── ports/                    # interfaces (cache, store, logger)
+│       │   ├── adapters/                 # JSON cache, store over Web Storage
+│       │   └── index.ts
+│       ├── package.json
+│       └── tsconfig.json
+│   │
+│   └── weather/                          # SHARED · @zenith/weather (providers, retries, stale serving; used by api, web and mobile)
 │       ├── src/
 │       │   ├── domain/                   # pure rules (readings, errors, cache policy, registry)
-│       │   ├── ports/                    # interfaces (cache, logger, remote readings)
+│       │   ├── ports/                    # interfaces (remote readings)
 │       │   ├── application/              # use cases (service, client, quota, retry)
-│       │   ├── adapters/                 # cache, http, providers
+│       │   ├── adapters/                 # http, providers
 │       │   └── testing/                  # weather setup shared by the tests
 │       ├── test/                         # provider tests, fixtures, msw handlers
 │       ├── package.json

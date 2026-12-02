@@ -6,5 +6,6 @@ COPY --chown=node:node package.json package-lock.json ./
 COPY --chown=node:node apps/api/package.json apps/api/
 COPY --chown=node:node apps/web/package.json apps/web/
 COPY --chown=node:node packages/core/package.json packages/core/
+COPY --chown=node:node packages/cache/package.json packages/cache/
 COPY --chown=node:node packages/weather/package.json packages/weather/
 RUN npm ci --workspace=@zenith/api --workspace=@zenith/web --include-workspace-root
