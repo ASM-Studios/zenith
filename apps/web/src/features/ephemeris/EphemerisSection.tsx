@@ -5,8 +5,8 @@ type Props = { title: string; children: ReactNode };
 export function EphemerisSection({ title, children }: Props) {
   const id = useId();
   return (
-    <section className="weather-section" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
+    <section className="ephemeris-block" aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
       {children}
     </section>
   );

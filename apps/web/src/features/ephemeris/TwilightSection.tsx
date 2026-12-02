@@ -26,7 +26,7 @@ export function TwilightSection({ sky, timeZone }: Props) {
         const degrees = Math.abs(TWILIGHT_ALTITUDE[kind]);
         return (
           <div key={kind} className="ephemeris-twilight">
-            <h3>{t(`ephemeris.twilights.${kind}`)}</h3>
+            <h4>{t(`ephemeris.twilights.${kind}`)}</h4>
             {day.presence === 'crossing' ? (
               <EphemerisFacts>
                 <EphemerisFact
@@ -45,7 +45,7 @@ export function TwilightSection({ sky, timeZone }: Props) {
         );
       })}
       <div className="ephemeris-twilight">
-        <h3>{t('ephemeris.night.title')}</h3>
+        <h4>{t('ephemeris.night.title')}</h4>
         <p>{nightText(sky, i18n.language, timeZone, t)}</p>
       </div>
     </EphemerisSection>

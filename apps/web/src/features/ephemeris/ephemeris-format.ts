@@ -2,6 +2,10 @@ export function formatClock(instant: Date, language: string, timeZone: string): 
   return new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit', timeZone }).format(instant);
 }
 
+export function formatHourTick(instant: number, language: string, timeZone: string): string {
+  return new Intl.DateTimeFormat(language, { hour: 'numeric', timeZone }).format(instant);
+}
+
 export function formatClockList(instants: readonly Date[], language: string, timeZone: string): string | null {
   if (instants.length === 0) return null;
   return instants.map((instant) => formatClock(instant, language, timeZone)).join(', ');

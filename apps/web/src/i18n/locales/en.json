@@ -119,6 +119,14 @@
   "ephemeris": {
     "title": "Sky",
     "day": "Day",
+    "mode": {
+      "label": "Window",
+      "fixed": "Fixed day",
+      "rolling": "Next 24 hours"
+    },
+    "chart": {
+      "label": "Altitude of the Sun and the Moon above the horizon over 24 hours"
+    },
     "timeZone": "Times in {{zone}}",
     "none": "None this day",
     "sun": {

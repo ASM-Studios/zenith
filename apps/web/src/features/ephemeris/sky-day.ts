@@ -1,7 +1,7 @@
 import { bodyAltitude, moonIllumination, riseSet, twilights, TWILIGHT_ALTITUDE } from '@zenith/core';
 import type { Body, GeoPoint, Twilight } from '@zenith/core';
 import { moonPhase, type MoonPhase } from './moon-phase.ts';
-import { dayBounds, localMidnight } from './zoned-day.ts';
+import { skyWindow, type SkyWindow } from './sky-window.ts';
 
 const HOUR_MS = 3_600_000;
 
@@ -64,15 +64,7 @@ export function skySnapshot(position: GeoPoint, reference: Date) {
   };
 }
 
-export function referenceInstant(day: string, timeZone: string, now: Date): Date {
-  const { from, to } = dayBounds(day, timeZone);
-  if (now >= from && now < to) return now;
-  return new Date(localMidnight(day, timeZone).getTime() + 12 * HOUR_MS);
-}
-
-export function skyDay(position: GeoPoint, day: string, timeZone: string, now: Date): SkyDay {
-  const { from, to } = dayBounds(day, timeZone);
-  const reference = referenceInstant(day, timeZone, now);
+export function skyOver(position: GeoPoint, { from, to, reference }: SkyWindow): SkyDay {
   const night = darkNight(position, from, to);
   const astronomical = twilightDay('astronomical', position, from, to);
   return {
@@ -88,4 +80,8 @@ export function skyDay(position: GeoPoint, day: string, timeZone: string, now: D
     reference,
     ...skySnapshot(position, reference),
   };
+}
+
+export function skyDay(position: GeoPoint, day: string, timeZone: string, now: Date): SkyDay {
+  return skyOver(position, skyWindow('fixed', day, timeZone, now));
 }

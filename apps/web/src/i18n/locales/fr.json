@@ -119,6 +119,14 @@
   "ephemeris": {
     "title": "Ciel",
     "day": "Jour",
+    "mode": {
+      "label": "Fenêtre",
+      "fixed": "Jour fixe",
+      "rolling": "24 heures glissantes"
+    },
+    "chart": {
+      "label": "Hauteur du Soleil et de la Lune au-dessus de l'horizon sur 24 heures"
+    },
     "timeZone": "Heures en {{zone}}",
     "none": "Aucun ce jour",
     "sun": {
