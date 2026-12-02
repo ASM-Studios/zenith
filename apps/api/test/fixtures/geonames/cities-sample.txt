@@ -1,0 +1,7 @@
+6077243	Montréal	Montreal		45.50884	-73.58781	P	PPLA2	CA		10				1762949			America/Toronto	2024-01-01
+2867714	München	Munich		48.13743	11.57549	P	PPLA	DE		02				1260391			Europe/Berlin	2024-01-01
+2988507	Paris	Paris		48.85341	2.3488	P	PPLC	FR		11				2138551			Europe/Paris	2024-01-01
+4409896	Springfield	Springfield		37.21533	-93.29824	P	PPLA2	US		MO				169176			America/Chicago	2024-01-01
+4951788	Springfield	Springfield		42.10148	-72.58981	P	PPLA2	US		MA				153060			America/New_York	2024-01-01
+3128760	Barcelona	Barcelona		41.38879	2.15899	P	PPLA	ES		56				1620343			Europe/Madrid	2024-01-01
+not	a	valid	line

@@ -114,6 +114,13 @@
       "positionDenied": "Position access was refused.",
       "positionUnavailable": "Your position is not available right now.",
       "generic": "Something went wrong, try again."
+    },
+    "citySearch": {
+      "label": "Search a city",
+      "results": "Cities found",
+      "loading": "Searching...",
+      "empty": "No city found.",
+      "error": "The city search failed, try again."
     }
   },
   "ephemeris": {
