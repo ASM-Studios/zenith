@@ -8,6 +8,7 @@ zenith/
 │   │   │   │   ├── sky/                  # light pollution, sky data
 │   │   │   │   ├── auth/                 # user accounts (Better Auth)
 │   │   │   │   ├── favorites/            # favorite locations
+│   │   │   │   ├── cities/               # GeoNames city index and search
 │   │   │   │   └── notifications/        # rules, devices, push delivery
 │   │   │   ├── jobs/                     # scheduled jobs (BullMQ)
 │   │   │   ├── db/                       # Drizzle schema, migrations, demo seed

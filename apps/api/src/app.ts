@@ -5,6 +5,7 @@ import { accountExportRoutes } from './modules/account/account-export.routes.ts'
 import { handleError } from './lib/error-handler.ts';
 import { setSecurityHeaders } from './lib/security-headers.ts';
 import { authRoutes } from './modules/auth/auth.routes.ts';
+import { cityRoutes } from './modules/cities/cities.routes.ts';
 import { locationRoutes } from './modules/favorites/locations.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
 import { spaceWeatherRoutes } from './modules/space/space.routes.ts';
@@ -33,6 +34,7 @@ export function buildApp({ logger, cache, weatherProviders = [] }: AppDependenci
   app.decorate('cache', cache);
   app.get('/ping', async () => 'pong');
   app.register(authRoutes);
+  app.register(cityRoutes);
   app.register(locationRoutes);
   app.register(preferenceRoutes);
   app.register(accountExportRoutes);
