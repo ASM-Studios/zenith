@@ -75,11 +75,15 @@ The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created 
 
 ### Import
 
+`docker compose up` only creates the empty `city` table. Fill it once with the `seed-cities` service, which runs as the app account on the `backend` network (profile `tools`, so `up` never starts it):
+
 ```sh
-npm run db:seed:cities
+docker compose run --rm --build seed-cities
 ```
 
-With no argument, the command downloads `cities500.zip` from https://download.geonames.org/export/dump/ the first time, unzips it to `data/geonames/cities500.txt` (ignored by git) and reuses that file afterwards. Delete it to fetch a newer dump. To import another file, pass its path (`npm run db:seed:cities -- <path>`) or set `CITIES_FILE`. `DATABASE_URL` must point to the migrate account.
+It downloads `cities500.zip` from https://download.geonames.org/export/dump/ into a temporary folder of the container, unzips it and imports it. Running it again downloads again and changes nothing.
+
+Outside Docker, `npm run db:seed:cities` does the same with `DATABASE_URL` set. It keeps the unzipped dump in `data/geonames/cities500.txt` (ignored by git) and reuses it; delete it to fetch a newer one. To import another file, pass its path (`npm run db:seed:cities -- <path>`) or set `CITIES_FILE`. `GEONAMES_DIR` changes the download folder.
 
 The import upserts on `geoname_id`, so it is idempotent: running it again changes nothing.
 
