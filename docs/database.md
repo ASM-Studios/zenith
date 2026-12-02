@@ -12,6 +12,7 @@ Postgres 17, accessed from `apps/api` through Drizzle ORM (`drizzle-orm` + `post
 | `apps/api/src/db/migrate.ts` | Applies pending migrations |
 | `apps/api/drizzle/` | Generated SQL migrations + `meta/` snapshots — committed |
 | `apps/api/drizzle.config.ts` | drizzle-kit config |
+| `apps/api/src/modules/cities/` | City search routes and GeoNames import |
 
 ## Network
 
@@ -65,6 +66,37 @@ Rules:
 - Never edit a migration that is committed or applied anywhere. Fix forward with a new one.
 - Never generate migrations in the Dockerfile or at startup. They would be unreviewed, unversioned, and could diverge from what a database already applied.
 - A new `NOT NULL` column without a default fails on a table that has rows. Add a default, or reset the dev database.
+
+## City index (GeoNames)
+
+The `city` table (`apps/api/src/db/schema/cities.ts`) holds the GeoNames `cities500` dump: cities of 500 inhabitants and more, worldwide. Columns: `geoname_id` (primary key), `name`, `ascii_name`, `country_code`, `admin1`, `latitude`, `longitude`, `population` and `timezone`.
+
+The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created by the migrate role), defines the immutable wrapper `immutable_unaccent(text)` and creates two GIN trigram indexes, on `immutable_unaccent(lower(name))` and on `lower(ascii_name)`. These expression indexes are written in the migration SQL.
+
+### Import
+
+1. Download `cities500.zip` from https://download.geonames.org/export/dump/ and unzip it.
+2. Run the seed with `DATABASE_URL` pointing to the migrate account:
+
+   ```sh
+   npm run db:seed:cities -- <path to cities500.txt>   # or set CITIES_FILE instead
+   ```
+
+The import upserts on `geoname_id`, so it is idempotent: running it again changes nothing.
+
+### Search
+
+`GET /api/cities?q=<text>&limit=<1..20, default 10>` is public. The search is accent-insensitive and typo-tolerant, and ranks results by trigram similarity, then by population.
+
+```json
+{ "cities": [{ "id", "name", "country", "region", "latitude", "longitude", "timezone" }] }
+```
+
+Invalid input returns `400` with `{ "error": "invalid_query", "issues": [...] }`.
+
+### Attribution
+
+City data comes from GeoNames (https://www.geonames.org/), licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 ## Auth tables (Better Auth)
 
