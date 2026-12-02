@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-HOOKS = Path(__file__).resolve().parent.parent / "hooks"
+HOOKS = Path(__file__).resolve().parent.parent.parent / "tools" / "guards"
 sys.path.insert(0, str(HOOKS))
 
 import stack_base  # noqa: E402

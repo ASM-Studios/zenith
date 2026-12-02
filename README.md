@@ -62,7 +62,7 @@ Prerequisites: [Docker](https://docs.docker.com/get-docker/) with the Compose pl
 cp .env.example .env
 ```
 
-Fill every empty value announced by `# openssl rand -hex 32` (database and Redis passwords, `PASSWORD_PEPPER`, `BETTER_AUTH_SECRET`) with that command, or run `python3 .claude/scripts/env_file.py` instead of `cp` to generate them; the stack refuses to start without them. `SMTP_URL` and `MAIL_FROM` point to an SMTP server (Mailpit locally, a provider relay in production), where sign-up sends its verification link. Then:
+Fill every empty value announced by `# openssl rand -hex 32` (database and Redis passwords, `PASSWORD_PEPPER`, `BETTER_AUTH_SECRET`) with that command, or run `python3 tools/scripts/env_file.py` instead of `cp` to generate them; the stack refuses to start without them. `SMTP_URL` and `MAIL_FROM` point to an SMTP server (Mailpit locally, a provider relay in production), where sign-up sends its verification link. Then:
 
 ```sh
 docker compose up -d --build

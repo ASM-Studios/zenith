@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-HOOKS = Path(__file__).resolve().parent.parent / "hooks"
+HOOKS = Path(__file__).resolve().parent.parent.parent / "tools" / "guards"
 sys.path.insert(0, str(HOOKS))
 
 import size_rules  # noqa: E402

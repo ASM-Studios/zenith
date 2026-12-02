@@ -23,6 +23,7 @@
     "apps/mobile"
   ],
   "scripts": {
+    "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\"",
     "dev": "npm run dev --workspace=@zenith/api",
     "dev:worker": "npm run worker:dev --workspace=@zenith/api",
     "dev:web": "npm run dev --workspace=@zenith/web",

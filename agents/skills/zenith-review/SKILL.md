@@ -10,11 +10,11 @@ A review finds the defects a merge would ship: wrong behaviour, leaked secrets, 
 ## Steps
 
 1. **Check out the PR away from the user's checkout.** Fetch the head (`git fetch origin pull/<n>/head:review/pr-<n>`) into a worktree (`git worktree add <dir> review/pr-<n>`). Done when `git log --oneline origin/dev..HEAD` lists the PR's commits.
-   Start with `python3 .claude/scripts/review_pr.py <n>...`: per PR it prints the diffstat and the commit, title and body format findings, flags em dashes and AI attribution on added lines, and reports merge conflicts between the PRs given. It checks conventions only; the hunt for bugs stays yours.
+   Start with `python3 tools/scripts/review_pr.py <n>...`: per PR it prints the diffstat and the commit, title and body format findings, flags em dashes and AI attribution on added lines, and reports merge conflicts between the PRs given. It checks conventions only; the hunt for bugs stays yours.
 2. **Read the intent.** Read the title, the body, the linked issue and every commit subject (`gh pr view <n> -R ASM-Studios/zenith`). Done when you can say in one line what the PR should do and what it must not break.
 3. **Read the whole diff, then the code around it.** Use `git diff <merge-base>..HEAD`, file by file. For each changed function, open its callers and callees. Done when every changed file has been read and every changed public name (export, route, config key, env var, DB column) has been traced to all its users with `git grep`.
 4. **Hunt by category** (see Checklist). Write each suspicion down with its file and line.
-5. **Verify each suspicion.** Prove it with the code path, a quick test (`python3 .claude/scripts/check_summary.py` in the worktree prints only failures and coverage gaps), a runtime run (`python3 .claude/scripts/smoke.py`) or `python3 .claude/hooks/ci_local.py` (Docker or Node 24, any platform; see `zenith-pr`, Where to run). Mark each finding **Confirmed** (reproduced or follows from the code without assumptions) or **Plausible** (depends on an assumption you name). Drop the ones you disproved, and consult the strong-tier advisor on a finding whose severity (Blocker or Major) stays unclear. Done when every remaining finding has a concrete failure scenario.
+5. **Verify each suspicion.** Prove it with the code path, a quick test (`python3 tools/scripts/check_summary.py` in the worktree prints only failures and coverage gaps), a runtime run (`python3 tools/scripts/smoke.py`) or `python3 tools/guards/ci_local.py` (Docker or Node 24, any platform; see `zenith-pr`, Where to run). Mark each finding **Confirmed** (reproduced or follows from the code without assumptions) or **Plausible** (depends on an assumption you name). Drop the ones you disproved, and consult the strong-tier advisor on a finding whose severity (Blocker or Major) stays unclear. Done when every remaining finding has a concrete failure scenario.
 6. **Check the conventions** against `zenith-pr` (Naming, Descriptions, Style, Attribution, file size and SRP). A broken convention is a finding of its own, ranked below the bugs.
 7. **Report** (see Report). Post comments on GitHub only when the user says go.
 8. **Summarize for the PR comment** (see Summary). Always the last step: hand the user something short enough to paste as a review comment, not the full report.
@@ -23,9 +23,9 @@ A review finds the defects a merge would ship: wrong behaviour, leaked secrets, 
 
 `zenith-pr` runs this skill on your own staged work, so steps 1 and 2 change: review `git diff --cached` in the current checkout (no worktree), and read the issue instead of a PR body. The staged diff is the one left after the simplify pass of `zenith-pr`, so review it as it will be committed. Steps 3 to 6 and the Report stay. Fix each Blocker and Major finding, restage and review again. When none is left, write the report and record it:
 
-1. `python3 .claude/hooks/review_stamp.py template` prints the header for the staged tree: its `Tree:` hash, a `Verdict:` line and every staged file under `Files reviewed:`.
+1. `python3 tools/guards/review_stamp.py template` prints the header for the staged tree: its `Tree:` hash, a `Verdict:` line and every staged file under `Files reviewed:`.
 2. Save it to a scratch file, set the verdict to `merge`, and list the remaining Minor findings after `Findings:`, one per line in the Report format.
-3. `python3 .claude/hooks/review_stamp.py <report file>` installs it. It refuses a report for another tree, a verdict other than `merge`, a staged file missing from the list, or any open `[Blocker]` or `[Major]` line.
+3. `python3 tools/guards/review_stamp.py <report file>` installs it. It refuses a report for another tree, a verdict other than `merge`, a staged file missing from the list, or any open `[Blocker]` or `[Major]` line.
 
 `guard_git.py` refuses `git commit` unless the installed report matches the staged tree. Every change is reviewed, docs-only included, and the stamp is never called without a report.
 

@@ -42,7 +42,7 @@ The worker has no database credentials.
 
 Redis requires `REDIS_PASSWORD`; the API and the worker pass it in `REDIS_URL`. Neither Postgres nor Redis publishes a port.
 
-`.env.example` holds no password: `python3 .claude/scripts/env_file.py` generates every one. Compose refuses to start when one is missing. `POSTGRES_PASSWORD` only applies to an empty volume, so changing it later needs `docker compose down -v`.
+`.env.example` holds no password: `python3 tools/scripts/env_file.py` generates every one. Compose refuses to start when one is missing. `POSTGRES_PASSWORD` only applies to an empty volume, so changing it later needs `docker compose down -v`.
 
 ## Changing the schema
 

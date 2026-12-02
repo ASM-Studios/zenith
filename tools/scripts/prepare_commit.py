@@ -32,7 +32,7 @@ def main():
         print(f"size: {rule}. {fix}")
     if hits or oversized:
         sys.exit(1)
-    print("next: zenith-review on `git diff --cached`, then python3 .claude/hooks/review_stamp.py <report file>")
+    print("next: zenith-review on `git diff --cached`, then python3 tools/guards/review_stamp.py <report file>")
 
 
 if __name__ == "__main__":

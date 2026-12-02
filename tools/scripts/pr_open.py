@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 
 from repo import REPO, RULES, check_pr, gh, git, toplevel
+from stack_base import stack_base
 
 PASSING = {"SUCCESS", "NEUTRAL", "SKIPPED"}
 UNFINISHED = {"", "PENDING", "EXPECTED"}
@@ -52,13 +53,13 @@ def wait_checks(number, timeout):
         time.sleep(POLL_SECONDS)
 
 
-def open_or_update(branch, title, body, body_file):
+def open_or_update(branch, title, body, body_file, base="dev"):
     pr = find_pr(branch)
     if pr and body_file:
         gh("pr", "edit", str(pr["number"]), "-R", REPO, "--body-file", body_file)
     if pr:
         return pr, "updated" if body_file else "exists"
-    done = gh("pr", "create", "-R", REPO, "--draft", "--base", "dev", "--head", branch, "--title", title, "--body", body)
+    done = gh("pr", "create", "-R", REPO, "--draft", "--base", base, "--head", branch, "--title", title, "--body", body)
     pr = find_pr(branch)
     if not pr:
         sys.exit(done.stderr.strip() or "gh pr create failed")
@@ -100,7 +101,7 @@ def main():
     problem = check_pr(["--title", title, "--body", body])
     if problem:
         sys.exit(f"{problem[0]}. {problem[1]}")
-    pr, action = open_or_update(branch, title, body, args.body_file)
+    pr, action = open_or_update(branch, title, body, args.body_file, stack_base(root).removeprefix("origin/"))
     print(f"pr {action}: {pr['url']}")
     if args.no_wait:
         return
