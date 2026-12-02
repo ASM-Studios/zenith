@@ -5,7 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-from repo import REPO, RULES, check_pr, gh, git, toplevel
+from repo import REPO, RULES, branch_of, check_base, check_pr, gh, git, toplevel, unmerged_ancestor
 
 PASSING = {"SUCCESS", "NEUTRAL", "SKIPPED"}
 UNFINISHED = {"", "PENDING", "EXPECTED"}
@@ -32,7 +32,7 @@ def summarize(rollup):
 
 
 def find_pr(branch):
-    done = gh("pr", "list", "-R", REPO, "--head", branch, "--state", "open", "--json", "number,url")
+    done = gh("pr", "list", "-R", REPO, "--head", branch, "--state", "open", "--json", "number,url,baseRefName")
     prs = json.loads(done.stdout or "[]")
     return prs[0] if prs else None
 
@@ -52,13 +52,20 @@ def wait_checks(number, timeout):
         time.sleep(POLL_SECONDS)
 
 
-def open_or_update(branch, title, body, body_file):
+def base_of(root):
+    ancestor = unmerged_ancestor(root)
+    return branch_of(ancestor) if ancestor else "dev"
+
+
+def open_or_update(branch, title, body, body_file, base="dev"):
     pr = find_pr(branch)
     if pr and body_file:
         gh("pr", "edit", str(pr["number"]), "-R", REPO, "--body-file", body_file)
+    if pr and pr.get("baseRefName", base) != base:
+        gh("pr", "edit", str(pr["number"]), "-R", REPO, "--base", base)
     if pr:
         return pr, "updated" if body_file else "exists"
-    done = gh("pr", "create", "-R", REPO, "--draft", "--base", "dev", "--head", branch, "--title", title, "--body", body)
+    done = gh("pr", "create", "-R", REPO, "--draft", "--base", base, "--head", branch, "--title", title, "--body", body)
     pr = find_pr(branch)
     if not pr:
         sys.exit(done.stderr.strip() or "gh pr create failed")
@@ -79,6 +86,7 @@ def main():
     parser = argparse.ArgumentParser(description="Open or update the PR of the current branch and report its checks")
     parser.add_argument("--title", help="defaults to the last commit subject")
     parser.add_argument("--body-file", help="defaults to `Closes #<issue>` for a new PR")
+    parser.add_argument("--base", help="defaults to the nearest unmerged pushed branch below this one, else dev")
     parser.add_argument("--ready", action="store_true", help="mark the open PR ready for review and stop")
     parser.add_argument("--no-wait", action="store_true")
     parser.add_argument("--timeout", type=int, default=300, help="seconds to wait for the checks")
@@ -100,7 +108,12 @@ def main():
     problem = check_pr(["--title", title, "--body", body])
     if problem:
         sys.exit(f"{problem[0]}. {problem[1]}")
-    pr, action = open_or_update(branch, title, body, args.body_file)
+    base = args.base or base_of(root)
+    problem = check_base(root, base)
+    if problem:
+        sys.exit(f"{problem[0]}. {problem[1]}")
+    print(f"base: {base}")
+    pr, action = open_or_update(branch, title, body, args.body_file, base)
     print(f"pr {action}: {pr['url']}")
     if args.no_wait:
         return

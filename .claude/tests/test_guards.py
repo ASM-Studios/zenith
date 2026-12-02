@@ -13,6 +13,7 @@ import ci_stamp  # noqa: E402
 import guard_git  # noqa: E402
 import review_stamp  # noqa: E402
 import size_rules  # noqa: E402
+import stack_rules  # noqa: E402
 
 GOOD_COMMIT = 'git commit -s -m "fix(api): bind the session to the user"'
 GOOD_BODY = "## Summary\n\nCloses #12\n\n- Bind the session\n\n## Checklist\n\n- [ ] `npm run check` passes"
@@ -26,6 +27,9 @@ class GitGuard(unittest.TestCase):
         reviewed = mock.patch.object(review_stamp, "is_fresh", return_value=True)
         reviewed.start()
         self.addCleanup(reviewed.stop)
+        fresh = mock.patch.object(stack_rules, "check_fresh", return_value=None)
+        fresh.start()
+        self.addCleanup(fresh.stop)
         sizes = mock.patch.object(size_rules, "size_problems", return_value=[])
         self.sizes = sizes.start()
         self.addCleanup(sizes.stop)
