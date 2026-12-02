@@ -3,7 +3,7 @@ import { downloadCities } from '../modules/cities/cities.download.ts';
 import { importCities } from '../modules/cities/cities.import.ts';
 import { client } from './index.ts';
 
-const dataDirectory = fileURLToPath(new URL('../../../../data/geonames', import.meta.url));
+const dataDirectory = process.env.GEONAMES_DIR ?? fileURLToPath(new URL('../../../../data/geonames', import.meta.url));
 
 try {
   const file = process.argv[2] ?? process.env.CITIES_FILE ?? (await downloadCities(dataDirectory));

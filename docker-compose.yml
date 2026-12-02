@@ -73,6 +73,24 @@ services:
       db-roles:
         condition: service_completed_successfully
 
+  seed-cities:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: zenith-api:latest
+    command: ["apps/api/dist/db/seed-cities.js"]
+    environment:
+      DATABASE_URL: *app-database-url
+      GEONAMES_DIR: /tmp/geonames
+    tmpfs:
+      - /tmp
+    networks:
+      - backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   api:
     build:
       context: .
