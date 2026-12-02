@@ -29,3 +29,6 @@ __pycache__/
 .expo/
 .android/
 local.properties
+
+# Downloaded datasets
+data/
