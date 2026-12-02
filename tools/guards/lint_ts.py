@@ -37,8 +37,9 @@ def lint(path):
     return "\n".join((done.stdout + done.stderr).strip().splitlines()[:MAX_LINES])
 
 
-def main():
-    path = target(read_payload())
+def main(argv=()):
+    payload = {"tool_input": {"file_path": argv[0]}} if argv else read_payload()
+    path = target(payload)
     report = lint(path) if path else None
     if report:
         sys.stderr.write(f"oxlint found problems in {path}, fix them now:\n{report}\n")
@@ -46,4 +47,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

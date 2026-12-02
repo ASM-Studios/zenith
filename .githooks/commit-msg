@@ -1,0 +1,7 @@
+#!/bin/sh
+root=$(git rev-parse --show-toplevel) || exit 1
+for py in python3 python; do
+  command -v "$py" >/dev/null 2>&1 && exec "$py" "$root/tools/guards/git_hook.py" commit-msg "$@"
+done
+echo "zenith rules need python3 or python on PATH" >&2
+exit 1

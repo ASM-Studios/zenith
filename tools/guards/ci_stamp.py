@@ -12,8 +12,8 @@ def git(cwd, *args):
     return done.stdout.strip() if done.returncode == 0 else None
 
 
-def head_tree(cwd):
-    return git(cwd, "rev-parse", "HEAD^{tree}")
+def head_tree(cwd, rev="HEAD"):
+    return git(cwd, "rev-parse", f"{rev}^{{tree}}")
 
 
 def stamp_path(cwd):
@@ -28,8 +28,8 @@ def write(cwd):
     return bool(tree and path)
 
 
-def is_fresh(cwd):
-    tree, path = head_tree(cwd), stamp_path(cwd)
+def is_fresh(cwd, rev="HEAD"):
+    tree, path = head_tree(cwd, rev), stamp_path(cwd)
     if not tree or not path:
         return True
     return path.is_file() and path.read_text().strip() == tree

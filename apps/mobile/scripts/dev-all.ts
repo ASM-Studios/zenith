@@ -27,7 +27,7 @@ if (!existsSync(join(repoRoot, '.env'))) {
       'python3 is needed to create .env. Copy .env.example to .env and fill the secrets, then run this command again.',
     );
   }
-  if (run('python3', [join(repoRoot, '.claude', 'scripts', 'env_file.py'), repoRoot]) !== 0) {
+  if (run('python3', [join(repoRoot, 'tools', 'scripts', 'env_file.py'), repoRoot]) !== 0) {
     fail('Could not create .env. Copy .env.example to .env and fill the secrets, then run this command again.');
   }
 }

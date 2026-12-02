@@ -2,7 +2,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HOOKS = Path(__file__).resolve().parent.parent / "hooks"
+HOOKS = Path(__file__).resolve().parent.parent / "guards"
 sys.path.insert(0, str(HOOKS))
 
 from ci_stamp import git  # noqa: E402

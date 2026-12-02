@@ -47,8 +47,8 @@ Issue titles follow the same `type(scope): desc` convention.
 Every commit, docs-only included, needs a `zenith-review` of the staged diff (`git diff --cached`):
 
 1. Stage with `git add` (never `commit -a`), run the `zenith-review` skill and fix every Blocker and Major finding.
-2. `python3 .claude/hooks/review_stamp.py template` prints the report header for the staged tree. Complete it with the verdict `merge` and the remaining findings.
-3. `python3 .claude/hooks/review_stamp.py <report file>` installs the report. Calling it without a report does nothing.
+2. `python3 tools/guards/review_stamp.py template` prints the report header for the staged tree. Complete it with the verdict `merge` and the remaining findings.
+3. `python3 tools/guards/review_stamp.py <report file>` installs the report. Calling it without a report does nothing.
 
 `git commit` is refused unless the installed report matches the staged tree: any later `git add` needs a new review. The report is checked, not trusted: it must name the staged tree and every staged file, carry the verdict `merge` and list no open Blocker or Major finding.
 
@@ -61,7 +61,7 @@ Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 1. Install [devenv](https://devenv.sh), [direnv](https://direnv.net) and [Docker](https://docs.docker.com/get-docker/) with the Compose plugin, then run `direnv allow`. This provides Node 24 and the npm dependencies.
 2. Create the environment file. It copies `.env.example` and fills every value announced by `# openssl rand -hex 32` (database and Redis passwords, `PASSWORD_PEPPER`, `BETTER_AUTH_SECRET`); the stack refuses to start without them:
    ```
-   python3 .claude/scripts/env_file.py
+   python3 tools/scripts/env_file.py
    ```
    `SMTP_URL` and `MAIL_FROM` point to an SMTP server (Mailpit locally, a provider relay in production), where sign-up sends its verification link.
 3. Start the stack:
@@ -111,15 +111,15 @@ Runs lint, workflow lint (actionlint), tests and build. It must pass before open
 
 ## Running CI locally
 
-`Dockerfile.ci` holds a clean copy of the repo with its dependencies installed. `python3 .claude/hooks/ci_local.py` builds it, then runs `npm run check` in a container with the Docker socket mounted, which the database tests need to start Postgres with Testcontainers:
+`Dockerfile.ci` holds a clean copy of the repo with its dependencies installed. `python3 tools/guards/ci_local.py` builds it, then runs `npm run check` in a container with the Docker socket mounted, which the database tests need to start Postgres with Testcontainers:
 
 ```
-python3 .claude/hooks/ci_local.py
+python3 tools/guards/ci_local.py
 ```
 
 The container uses host networking on Linux. On macOS and Windows it reaches Postgres through `host.docker.internal`, which is not verified yet.
 
-Run it on committed work before every push. AI agents use `python3 .claude/hooks/ci_local.py` instead, which also unlocks their `git push` hook (see [CLAUDE.md](CLAUDE.md)).
+Run it on committed work before every push. AI agents use `python3 tools/guards/ci_local.py` instead, which also unlocks their `git push` hook (see [CLAUDE.md](CLAUDE.md)).
 
 ## Project board automation
 

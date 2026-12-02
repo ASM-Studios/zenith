@@ -4,12 +4,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import ci_stamp  # noqa: E402
+import commit_rules  # noqa: E402
+import push_rules  # noqa: E402
 import review_stamp  # noqa: E402
-import size_rules  # noqa: E402
-import stack_base  # noqa: E402
 from gh_rules import check_pr  # noqa: E402
-from git_message import commit_messages, forbidden_in  # noqa: E402
+from git_message import commit_messages  # noqa: E402
 from hookio import RULES, block, command_of, read_payload, split_segments  # noqa: E402
 from shell_text import command_text  # noqa: E402
 from workdir import git_directory, resolve, strip_global_options  # noqa: E402
@@ -39,15 +38,7 @@ def check_push(args, cwd):
         return ("force-push", "Hand the force-push to the user in your report.")
     if any(t in PROTECTED for t in targets) or (not targets and current_branch(cwd) in PROTECTED):
         return ("push to a protected branch", "Push your own branch and open a PR.")
-    oversized = size_rules.size_problems(cwd, [f"{stack_base.stack_base(cwd)}...HEAD"], "HEAD")
-    if oversized:
-        return oversized[0]
-    if not ci_stamp.is_fresh(cwd):
-        return (
-            "push without a passing local CI run on this commit",
-            "Run `python3 .claude/hooks/ci_local.py` (Docker or Node 24, any platform), then push.",
-        )
-    return None
+    return push_rules.content_problem(cwd)
 
 
 def has_signoff(args):
@@ -62,14 +53,9 @@ def check_commit(args, cwd=""):
     if "--no-verify" in args or "-n" in args:
         return ("commit with --no-verify", "Fix what the hooks report.")
     for message in commit_messages(args):
-        bad = forbidden_in(message)
-        if bad:
-            return (f"commit text contains {bad!r}", "Remove it, no AI attribution and no em dash.")
-        lines = [line for line in message.splitlines() if line.strip()]
-        subject = lines[0] if lines else ""
-        trailers_only = all(line.startswith("Signed-off-by:") for line in lines[1:])
-        if not re.match(RULES["commit_pattern"], subject) or not trailers_only:
-            return ("commit message format", "One line: `type(scope): desc`, no body, type in feat|fix|docs|evol|test|chore, scope in core|api|web|mobile|infra|ci|data|docs.")
+        problem = commit_rules.message_problem(message)
+        if problem:
+            return problem
     if not has_signoff(args):
         return ("commit without sign-off", "Add `-s` (git commit -s).")
     if stages_everything(args):
@@ -77,7 +63,7 @@ def check_commit(args, cwd=""):
     if not review_stamp.is_fresh(cwd):
         return (
             "commit without a zenith-review of the staged diff",
-            "Run the `zenith-review` skill on `git diff --cached`, fix what it finds, then `python3 .claude/hooks/review_stamp.py`.",
+            "Run the `zenith-review` skill on `git diff --cached`, fix what it finds, then `python3 tools/guards/review_stamp.py`.",
         )
     return None
 
