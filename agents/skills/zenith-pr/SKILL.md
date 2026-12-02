@@ -61,7 +61,7 @@ Code follows the repo's oxlint rules: no `any`, `import type` for types, no impo
 - **After a squash merge.** Rebase each dependent branch with `git rebase --onto origin/dev <old-base-sha>`, check each commit's subject and tree, then push with `--force-with-lease` (the user runs it) after `python3 tools/guards/ci_local.py` on each rebased branch, since the pre-push hook refuses a push without a CI stamp.
 - **Missing CI run.** If a retarget skips the `pull_request` event, close and reopen the PR to trigger it.
 - **Subagents.** Use the project's agents (`zenith-pr-scout`, `zenith-ci-triage`, `zenith-reviewer`); each pins its own tier, so never pass a higher tier and never use a general-purpose agent for log or PR lookups. Implementation agents of step 4 are the exception: a general-purpose agent at the light tier, for mechanical parts only. The single simplify agent of step 7 is the other one: a general-purpose agent at the standard tier.
-- **GitHub tools.** The `zenith-gh` MCP gives `zenith_pr_board` (open PRs with CI state) and `zenith_ci_failure` (first error lines of a failed run).
+- **GitHub tools.** The `zenith-gh` MCP gives `zenith_pr_board` (open PRs with CI state) and `zenith_ci_failure` (first error lines of a failed run). Without MCP support run `python3 tools/mcp/cli.py pr-board` or `python3 tools/mcp/cli.py ci-failure <repo> <run_id>`, same output.
 - **Local setup.** `CONTRIBUTING.md` holds the devenv, `.env` and `docker compose` steps.
 
 ## Feedback log
