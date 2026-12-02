@@ -75,12 +75,11 @@ The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created 
 
 ### Import
 
-1. Download `cities500.zip` from https://download.geonames.org/export/dump/ and unzip it.
-2. Run the seed with `DATABASE_URL` pointing to the migrate account:
+```sh
+npm run db:seed:cities
+```
 
-   ```sh
-   npm run db:seed:cities -- <path to cities500.txt>   # or set CITIES_FILE instead
-   ```
+With no argument, the command downloads `cities500.zip` from https://download.geonames.org/export/dump/ the first time, unzips it to `data/geonames/cities500.txt` (ignored by git) and reuses that file afterwards. Delete it to fetch a newer dump. To import another file, pass its path (`npm run db:seed:cities -- <path>`) or set `CITIES_FILE`. `DATABASE_URL` must point to the migrate account.
 
 The import upserts on `geoname_id`, so it is idempotent: running it again changes nothing.
 
