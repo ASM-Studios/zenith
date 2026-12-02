@@ -74,6 +74,15 @@ zenith/
 ├── scripts/                              # light pollution atlas preprocessing (Python)
 ├── docs/                                 # technical and user documentation
 │
+├── agents/                               # single source of the agent rules: skills/, roles/, commands/, tiers.json, sync.py
+├── tools/
+│   ├── scripts/                          # workflow scripts (worktree, check_summary, pr_open, ...)
+│   ├── guards/                           # commit and push rules, stamps, git hook entry point
+│   ├── mcp/                              # zenith-gh MCP server and its CLI
+│   └── tests/                            # tests of the scripts, guards, hooks and sync
+├── .githooks/                            # pre-commit, commit-msg, pre-push (core.hooksPath)
+├── AGENTS.md                             # rules for every agent; CLAUDE.md points to it
+│
 ├── .github/
 │   ├── workflows/
 │   │   └── ci.yml                        # lint, tests, build

@@ -49,4 +49,4 @@ Run from the repo root or a worktree. Each prints a short report; prefer them to
 - Git hooks in `.githooks` (set by `npm ci` through `core.hooksPath`) refuse a commit or push that breaks the rules above, whatever the agent or editor. `tools/guards/guard_git.py` adds the checks only an agent session can make (`--no-verify`, force-push, PR text).
 - `tools/guards/ci_local.py` runs the CI locally and stamps the passing commit; `Dockerfile.ci` at the repo root is what it builds.
 - MCP server `zenith-gh` (`.mcp.json`, standard `mcpServers` format, relative path) gives `zenith_pr_board` and `zenith_ci_failure`; `python3 tools/mcp/cli.py` does the same for agents without MCP.
-- Tests for the hooks, scripts and the MCP server: `python3 -m unittest discover -s .claude/tests`.
+- Tests for the hooks, scripts and the MCP server: `python3 -m unittest discover -s tools/tests`.
