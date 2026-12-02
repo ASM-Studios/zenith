@@ -51,7 +51,7 @@ zenith/
 ├── packages/
 │   ├── core/                             # SHARED · @zenith/core (pure computations, shared by web and mobile)
 │       ├── src/
-│       │   ├── ephemeris/                # Sun, Moon, twilights (Astronomy Engine)
+│       │   ├── ephemeris/                # Sun, Moon, planets, twilights (Astronomy Engine)
 │       │   ├── indicator/                # stargazing indicator
 │       │   ├── constellations/           # visibility, sky map projection
 │       │   ├── types/                    # shared types (HourlyForecast…)

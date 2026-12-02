@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { riseSet, twilights } from '@zenith/core';
+import { culminations, riseSet, twilights } from '@zenith/core';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
@@ -125,6 +125,41 @@ describe('ephemeris panel', () => {
 
     expect(screen.getByText('Times in America/New_York')).toBeTruthy();
     expect(section('Sun').getByText('Sunrise').nextSibling?.textContent).not.toBe(before);
+  });
+
+  test('shows the rise, set, culmination and visibility of the chosen planet', () => {
+    renderPanel(paris, noonInParis);
+    const { from, to } = dayBounds('2026-03-20', 'Europe/Paris');
+    const { rises, sets } = riseSet('venus', paris, from, to);
+    const culmination = only(culminations('venus', paris, from, to));
+
+    const venus = section('Venus');
+
+    expect(venus.getByText('Rise').nextSibling?.textContent).toBe(formatClock(only(rises), 'en', 'Europe/Paris'));
+    expect(venus.getByText('Set').nextSibling?.textContent).toBe(formatClock(only(sets), 'en', 'Europe/Paris'));
+    expect(venus.getByText('Culmination').nextSibling?.textContent).toBe(
+      formatClock(culmination, 'en', 'Europe/Paris'),
+    );
+    expect(venus.getByText('Magnitude').nextSibling?.textContent).toMatch(/^-?\d\.\d$/);
+    expect(venus.getByText('Elongation').nextSibling?.textContent).toMatch(/°$/);
+    expect(venus.getByText('Visibility').nextSibling?.textContent).toMatch(/star$/);
+  });
+
+  test('switches the planet section with the picker', () => {
+    renderPanel(paris, noonInParis);
+
+    fireEvent.change(screen.getByLabelText('Planet'), { target: { value: 'mars' } });
+
+    expect(section('Mars').getByText('Culmination')).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Venus' })).toBeNull();
+  });
+
+  test('keeps the chosen planet when the picker reports an unknown value', () => {
+    renderPanel(paris, noonInParis);
+
+    fireEvent.change(screen.getByLabelText('Planet'), { target: { value: 'pluto' } });
+
+    expect(section('Venus').getByText('Culmination')).toBeTruthy();
   });
 
   test('speaks the language of the app', () => {

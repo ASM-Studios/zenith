@@ -125,7 +125,7 @@
       "rolling": "Next 24 hours"
     },
     "chart": {
-      "label": "Altitude of the Sun and the Moon above the horizon over 24 hours"
+      "label": "Altitude of the Sun, the Moon and the chosen planet above the horizon over 24 hours"
     },
     "timeZone": "Times in {{zone}}",
     "none": "None this day",
@@ -176,6 +176,40 @@
       "title": "Position at {{time}}",
       "sun": "Sun altitude",
       "moon": "Moon altitude"
+    },
+    "mercury": {
+      "title": "Mercury"
+    },
+    "venus": {
+      "title": "Venus"
+    },
+    "mars": {
+      "title": "Mars"
+    },
+    "jupiter": {
+      "title": "Jupiter"
+    },
+    "saturn": {
+      "title": "Saturn"
+    },
+    "uranus": {
+      "title": "Uranus"
+    },
+    "neptune": {
+      "title": "Neptune"
+    },
+    "planet": {
+      "label": "Planet",
+      "rise": "Rise",
+      "set": "Set",
+      "culmination": "Culmination",
+      "magnitude": "Magnitude",
+      "elongation": "Elongation",
+      "visibility": "Visibility",
+      "morning": "Morning star",
+      "evening": "Evening star",
+      "above": "Stays above the horizon all day.",
+      "below": "Stays below the horizon all day."
     }
   },
   "weather": {
