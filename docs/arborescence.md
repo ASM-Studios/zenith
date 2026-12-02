@@ -81,7 +81,7 @@ zenith/
 │   ├── mcp/                              # zenith-gh MCP server and its CLI
 │   └── tests/                            # tests of the scripts, guards, hooks and sync
 ├── .githooks/                            # pre-commit, commit-msg, pre-push (core.hooksPath)
-├── AGENTS.md                             # rules for every agent; CLAUDE.md, GEMINI.md and others point to it
+├── AGENTS.md                             # rules for every agent; CLAUDE.md points to it
 │
 ├── .github/
 │   ├── workflows/

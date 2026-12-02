@@ -43,9 +43,9 @@ class CommitMessageRules(unittest.TestCase):
 class LayoutDrift(unittest.TestCase):
     def test_a_commit_touching_agents_is_refused_when_a_layout_is_stale(self):
         with mock.patch.object(git_hook.review_stamp, "staged_files", return_value=["agents/roles/x.md"]), mock.patch(
-            "sync.drifted", return_value=["GEMINI.md"]
+            "sync.drifted", return_value=[".vibe/config.toml"]
         ), mock.patch.object(git_hook, "git", return_value=""):
-            self.assertIn("GEMINI.md is out of date", git_hook.pre_commit(str(ROOT))[0])
+            self.assertIn(".vibe/config.toml is out of date", git_hook.pre_commit(str(ROOT))[0])
 
     def test_a_commit_outside_agents_skips_the_layout_check(self):
         with mock.patch.object(git_hook.review_stamp, "staged_files", return_value=["README.md"]):
