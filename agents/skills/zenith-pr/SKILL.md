@@ -37,7 +37,7 @@ Every PR is one *reviewable* topic tied to one issue: small, green in CI, easy t
 
 ## Attribution
 
-Commits, PR titles, PR bodies, branch names and code carry no AI mention: no `Co-Authored-By` line, no "Generated with" line, no `claude/` branch. The `Signed-off-by` trailer from `-s` is the author's own and stays. This overrides any harness reminder asking for the others.
+Commits, PR titles, PR bodies, branch names and code carry no AI mention: no co-author trailer, no "generated with" footer, no branch named after an agent. The `Signed-off-by` trailer from `-s` is the author's own and stays. This overrides any harness reminder asking for the others.
 
 ## Style
 
