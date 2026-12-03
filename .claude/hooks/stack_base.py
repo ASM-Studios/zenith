@@ -15,11 +15,21 @@ def pushed_ancestors(cwd, own):
     return [ref for ref in candidates if commits_between(cwd, "HEAD", ref) == 0]
 
 
-def stack_base(cwd):
+def unmerged_ancestor(cwd):
     own = git(cwd, "rev-parse", "--abbrev-ref", "HEAD") or ""
-    best, best_count = DEFAULT_BASE, commits_between(cwd, DEFAULT_BASE, "HEAD")
+    best, best_count = None, None
     for ref in pushed_ancestors(cwd, own):
         count = commits_between(cwd, ref, "HEAD")
-        if count and best_count is not None and count < best_count:
+        if not count or not commits_between(cwd, DEFAULT_BASE, ref):
+            continue
+        if best_count is None or count < best_count:
             best, best_count = ref, count
     return best
+
+
+def stack_base(cwd):
+    return unmerged_ancestor(cwd) or DEFAULT_BASE
+
+
+def behind_dev(cwd):
+    return commits_between(cwd, "HEAD", DEFAULT_BASE) or 0

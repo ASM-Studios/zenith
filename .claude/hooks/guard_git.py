@@ -8,6 +8,7 @@ import ci_stamp  # noqa: E402
 import review_stamp  # noqa: E402
 import size_rules  # noqa: E402
 import stack_base  # noqa: E402
+import stack_rules  # noqa: E402
 from gh_rules import check_pr  # noqa: E402
 from git_message import commit_messages, forbidden_in  # noqa: E402
 from hookio import RULES, block, command_of, read_payload, split_segments  # noqa: E402
@@ -42,6 +43,9 @@ def check_push(args, cwd):
     oversized = size_rules.size_problems(cwd, [f"{stack_base.stack_base(cwd)}...HEAD"], "HEAD")
     if oversized:
         return oversized[0]
+    behind = stack_rules.check_fresh(cwd)
+    if behind:
+        return behind
     if not ci_stamp.is_fresh(cwd):
         return (
             "push without a passing local CI run on this commit",
@@ -109,6 +113,13 @@ def check_git(args, cwd):
     return None
 
 
+def check_gh_pr(action, args, cwd):
+    problem = check_pr(args)
+    if problem or action != "create":
+        return problem
+    return stack_rules.check_pr_base(cwd, args)
+
+
 def check(command, cwd=""):
     for segment in split_segments(command_text(command)):
         if segment[0] == "cd" and len(segment) > 1:
@@ -117,7 +128,7 @@ def check(command, cwd=""):
         if segment[0] == "git":
             verdict = check_git(segment[1:], cwd)
         elif segment[0] == "gh" and segment[1:3] in (["pr", "create"], ["pr", "edit"]):
-            verdict = check_pr(segment[3:])
+            verdict = check_gh_pr(segment[2], segment[3:], cwd)
         else:
             verdict = None
         if verdict:
