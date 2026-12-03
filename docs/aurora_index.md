@@ -6,7 +6,7 @@ Hourly score from 0 to 100 for seeing an aurora at one site. Occurrence comes fr
 
 | Symbol | Meaning | Source |
 | --- | --- | --- |
-| `P_aurora` | NOAA visible-aurora probability at the site, 0–100 % | SWPC OVATION grid, sampled via AACGM coordinates |
+| `P_aurora` | NOAA visible-aurora probability at the site, 0–100 % | SWPC OVATION grid, sampled at the geographic position |
 | `c_low`, `c_mid`, `c_high` | Fractional cloud cover per layer | Weather provider |
 | `h_sun` | Solar altitude | `Astronomy.Horizon(…, Body.Sun).altitude` |
 | `h_moon` | Lunar altitude | `Astronomy.Horizon(…, Body.Moon).altitude` |
@@ -17,15 +17,11 @@ Speed, IMF components, density, temperature, and hemispheric power are displayed
 
 ## Occurrence
 
-### Coordinate conversion
+### Coordinate system
 
-OVATION's grid is in AACGM coordinates. The server converts the user's geographic position to magnetic latitude and MLT using `aacgmv2` (MIT licence), then samples the grid by bilinear interpolation.
+No conversion is applied. The OVATION grid published by SWPC (`json/ovation_aurora_latest.json`, 1 degree, longitude 0 to 359) is read as geographic latitude and longitude: the live oval peaks near geographic 65 N in North America and reaches about 59 S near Australia, offset from the geographic pole as a geomagnetic oval would not be. NOAA's pages do not state the system, so this is inferred from the data and worth rechecking against a new product version.
 
-```text
-mlat, mlon, mlt = aacgmv2.get_aacgm_coord(glat, glon, height_km=110, dtime)
-```
-
-110 km is the nominal aurora emission peak altitude (Shepherd, 2014).
+The server rasterizes the grid to 360 by 181 cells, wraps the longitude, and samples the user's position by bilinear interpolation.
 
 ### Probability
 
@@ -82,5 +78,4 @@ I_aurora = C * max(0, 1 - S_aurora) * P_aurora
 ## Known limits
 
 - OVATION Prime 2013 underestimates probability during strong storms (Kp 7–8, Mooney et al., 2021).
-- AACGM accuracy at 110 km is within a fraction of a degree (Shepherd, 2014).
 - Cloud cover and sky brightness affect visibility only; they do not change the NOAA probability.

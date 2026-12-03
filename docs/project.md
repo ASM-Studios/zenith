@@ -45,7 +45,7 @@ Each provider has its own format, coverage and limits. We integrate them behind 
 Two separate hourly scores, from 0 to 100, computed server-side with Astronomy Engine for the ephemerides:
 
 - Astronomy score: product of clear sky and residual sky brightness (Sun, Moon via the Krisciunas & Schaefer 1991 model, light pollution).
-- Aurora score: the same visibility factor multiplied by the NOAA OVATION Prime 2013 probability at the user's magnetic position.
+- Aurora score: the same visibility factor multiplied by the NOAA OVATION Prime 2013 probability at the user's geographic position.
 
 Light pollution is part of the computation: artificial luminance at the zenith is estimated from the VIIRS satellite grid (Duriscoe et al. 2018, CC BY 4.0), read locally. The formulas, weightings and sources are documented in `docs/`.
 

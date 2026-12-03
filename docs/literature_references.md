@@ -79,7 +79,7 @@ OVATION Prime 2013: ROC ≈ 0.82 for oval location; probabilities systematically
 
 Shepherd, S. G. (2014). Altitude-adjusted corrected geomagnetic coordinates: Definition and functional approximations. *Journal of Geophysical Research: Space Physics, 119*, 7501–7521. https://doi.org/10.1002/2014JA020264
 
-Defines the coordinate system of OVATION's grid. Conversion performed server-side by `aacgmv2` (MIT licence, https://github.com/aburrell/aacgmv2). Reference altitude: 110 km.
+Defines AACGM, the coordinates of the OVATION research model. Zenith applies no conversion: the SWPC grid is read as geographic coordinates (see `aurora_index.md`).
 
 ### Newell & Gjerloev (2014) — Kp as three-day alert only
 

@@ -7,12 +7,15 @@ import {
 } from '@zenith/core';
 import type { z } from 'zod';
 
-interface FetchJsonRequest<Schema extends z.ZodType> {
+interface FetchTextRequest {
   providerId: string;
   url: URL;
-  schema: Schema;
   signal?: AbortSignal;
   headers?: Record<string, string>;
+}
+
+interface FetchJsonRequest<Schema extends z.ZodType> extends FetchTextRequest {
+  schema: Schema;
 }
 
 type JsonResponse<Data> = { modified: true; data: Data; headers: Headers } | { modified: false; headers: Headers };
@@ -49,22 +52,34 @@ function parseJson(providerId: string, body: string): unknown {
   }
 }
 
-export async function fetchJsonResponse<Schema extends z.ZodType>(
-  request: FetchJsonRequest<Schema>,
-): Promise<JsonResponse<z.output<Schema>>> {
-  const { providerId, url, schema, signal, headers } = request;
-  const response = await fetch(url, { signal, headers }).catch((cause: unknown) => {
+async function send({ providerId, url, signal, headers }: FetchTextRequest): Promise<Response> {
+  return fetch(url, { signal, headers }).catch((cause: unknown) => {
     throw transportError(providerId, cause, signal);
   });
-  if (response.status === 304) {
-    return { modified: false, headers: response.headers };
-  }
+}
+
+async function readBody({ providerId, signal }: FetchTextRequest, response: Response): Promise<string> {
   if (!response.ok) {
     throw statusError(providerId, response);
   }
-  const body = await response.text().catch((cause: unknown) => {
+  return response.text().catch((cause: unknown) => {
     throw transportError(providerId, cause, signal);
   });
+}
+
+export async function fetchText(request: FetchTextRequest): Promise<string> {
+  return readBody(request, await send(request));
+}
+
+export async function fetchJsonResponse<Schema extends z.ZodType>(
+  request: FetchJsonRequest<Schema>,
+): Promise<JsonResponse<z.output<Schema>>> {
+  const { providerId, schema } = request;
+  const response = await send(request);
+  if (response.status === 304) {
+    return { modified: false, headers: response.headers };
+  }
+  const body = await readBody(request, response);
   const parsed = schema.safeParse(parseJson(providerId, body));
   if (!parsed.success) {
     throw new ProviderInvalidResponseError(providerId, 'body does not match the expected shape', {
