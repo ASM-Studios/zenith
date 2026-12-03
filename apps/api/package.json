@@ -18,7 +18,7 @@
     "@zenith/cache": "^1.0.0",
     "@zenith/core": "^1.0.0",
     "@zenith/weather": "^1.0.0",
-    "better-auth": "^1.7.27",
+    "better-auth": "^1.7.28",
     "bullmq": "^6.7.10",
     "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",
