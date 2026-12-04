@@ -28,7 +28,7 @@ Code and files are split strictly by responsibility. PRs are sized for the peopl
 
 - **Code and files (strict):** each file and module has one reason to change. Line counts do not decide: a short file doing two jobs is split, a long file doing one job stays whole. When two parts could be tested apart, they are separate modules.
 - **PR:** one topic a reviewer can judge as a whole, such as a feature, a plan phase or a set of related fixes. Aim for 200 to 500 changed lines, lockfiles and generated files excluded.
-- **Group:** small related changes share one PR, one commit per change, each issue closed by the body.
+- **Group:** small related changes share one PR and one issue, one commit per change; the issue is sized like the PR.
 - **Split a PR** when it would pass about 500 lines, when topics are unrelated, or when a part must merge first or needs other reviewers.
 - **Exceptions:** a hotfix or an isolated fix stays its own PR, however small. Never pad a PR with unrelated work. A change that cannot be split may pass 500 lines, and the body says why in one bullet.
 - **Floor:** a change travels with its tests and wiring; no PR adds code nothing uses, and no module only forwards calls.
