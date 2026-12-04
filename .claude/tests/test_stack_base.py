@@ -40,33 +40,33 @@ class StackBase(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
-    def test_stack_base_is_the_pushed_branch_below_the_current_one(self):
-        self.assertEqual(stack_base.stack_base(self.cwd), "origin/cma/first")
+    def test_unmerged_ancestor_is_the_pushed_branch_below_the_current_one(self):
+        self.assertEqual(stack_base.unmerged_ancestor(self.cwd), "origin/cma/first")
 
-    def test_stack_base_ignores_the_remote_ref_of_the_current_branch(self):
+    def test_unmerged_ancestor_ignores_the_remote_ref_of_the_current_branch(self):
         publish(self.cwd, "cma/second")
         commit(self.cwd, "third")
 
-        self.assertEqual(stack_base.stack_base(self.cwd), "origin/cma/first")
+        self.assertEqual(stack_base.unmerged_ancestor(self.cwd), "origin/cma/first")
 
-    def test_stack_base_is_dev_when_no_other_branch_is_pushed_below(self):
+    def test_no_unmerged_ancestor_when_no_other_branch_is_pushed_below(self):
         run(self.cwd, "update-ref", "-d", "refs/remotes/origin/cma/first")
 
-        self.assertEqual(stack_base.stack_base(self.cwd), "origin/dev")
+        self.assertIsNone(stack_base.unmerged_ancestor(self.cwd))
 
-    def test_stack_base_takes_the_nearest_of_several_pushed_branches(self):
+    def test_unmerged_ancestor_takes_the_nearest_of_several_pushed_branches(self):
         publish(self.cwd, "cma/nearer")
         commit(self.cwd, "fourth")
 
-        self.assertEqual(stack_base.stack_base(self.cwd), "origin/cma/nearer")
+        self.assertEqual(stack_base.unmerged_ancestor(self.cwd), "origin/cma/nearer")
 
-    def test_stack_base_skips_a_pushed_branch_that_is_not_an_ancestor(self):
+    def test_unmerged_ancestor_skips_a_pushed_branch_that_is_not_an_ancestor(self):
         run(self.cwd, "switch", "-c", "cma/other", "origin/dev")
         commit(self.cwd, "other")
         publish(self.cwd, "cma/other")
         run(self.cwd, "switch", "cma/second")
 
-        self.assertEqual(stack_base.stack_base(self.cwd), "origin/cma/first")
+        self.assertEqual(stack_base.unmerged_ancestor(self.cwd), "origin/cma/first")
 
 
 if __name__ == "__main__":
