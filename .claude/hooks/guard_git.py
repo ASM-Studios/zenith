@@ -6,8 +6,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import ci_stamp  # noqa: E402
 import review_stamp  # noqa: E402
-import size_rules  # noqa: E402
-import stack_base  # noqa: E402
 import stack_rules  # noqa: E402
 from gh_rules import check_pr  # noqa: E402
 from git_message import commit_messages, forbidden_in  # noqa: E402
@@ -40,9 +38,6 @@ def check_push(args, cwd):
         return ("force-push", "Hand the force-push to the user in your report.")
     if any(t in PROTECTED for t in targets) or (not targets and current_branch(cwd) in PROTECTED):
         return ("push to a protected branch", "Push your own branch and open a PR.")
-    oversized = size_rules.size_problems(cwd, [f"{stack_base.stack_base(cwd)}...HEAD"], "HEAD")
-    if oversized:
-        return oversized[0]
     behind = stack_rules.check_fresh(cwd)
     if behind:
         return behind

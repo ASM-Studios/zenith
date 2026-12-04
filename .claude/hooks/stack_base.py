@@ -27,9 +27,5 @@ def unmerged_ancestor(cwd):
     return best
 
 
-def stack_base(cwd):
-    return unmerged_ancestor(cwd) or DEFAULT_BASE
-
-
 def behind_dev(cwd):
     return commits_between(cwd, "HEAD", DEFAULT_BASE) or 0

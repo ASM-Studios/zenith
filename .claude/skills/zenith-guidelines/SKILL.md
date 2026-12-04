@@ -9,7 +9,7 @@ The guidelines live in this repo: `CLAUDE.md` and `.claude/` (skills, agents, co
 
 ## Steps
 
-1. **Capture the lesson.** Write down what the person said (their words, short), what you did, and what they wanted instead. Done when the lesson fits in one positive sentence ("Files stay under ~200 lines"), not a ban.
+1. **Capture the lesson.** Write down what the person said (their words, short), what you did, and what they wanted instead. Done when the lesson fits in one positive sentence ("Each file has one reason to change"), not a ban.
 2. **Choose its home.** Team convention (how we name, commit, review, test, write code) goes in this repo. Personal preference or one-off context goes in the agent's local memory. When unsure, ask the user in one question.
 3. **Find the skill.** Pick the skill whose trigger covers the lesson (`zenith-pr` for code and PRs, `zenith-review` for reviews, `zenith-dev-fix` for regressions, this skill for the process itself). Always-on rules go in `CLAUDE.md`. A lesson with a distinct trigger of its own becomes a new skill in `.claude/skills/<name>/SKILL.md`, listed in `CLAUDE.md`. A rule a hook can enforce also goes in `.claude/hooks/rules.json` with a case in `.claude/tests`.
 4. **Edit the rule in place.** Change the step or reference line the lesson touches, so each rule lives in one place. Add one line to that skill's feedback log with the person's words. Keep each `SKILL.md` under ~150 lines; move long reference to a sibling file the skill points to.

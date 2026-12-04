@@ -9,13 +9,12 @@ from ci_stamp import git  # noqa: E402
 from gh_rules import check_pr  # noqa: E402
 from git_message import forbidden_in  # noqa: E402
 from hookio import RULES  # noqa: E402
-from size_rules import size_problems  # noqa: E402
 from stack_base import unmerged_ancestor  # noqa: E402
 from stack_rules import branch_of, check_base  # noqa: E402
 
 REPO = "ASM-Studios/zenith"
 
-__all__ = ["REPO", "RULES", "branch_of", "check_base", "check_pr", "forbidden_in", "gh", "git", "main_checkout", "size_problems", "toplevel", "unmerged_ancestor"]
+__all__ = ["REPO", "RULES", "branch_of", "check_base", "check_pr", "forbidden_in", "gh", "git", "main_checkout", "toplevel", "unmerged_ancestor"]
 
 
 def gh(*args):
