@@ -40,7 +40,8 @@ Issue titles follow the same `type(scope): desc` convention.
 - Every PR must be reviewed and approved by another team member before merge.
 - Authors do not merge their own PR without approval.
 - CI must be green.
-- Each PR and each file has one reason to change, whatever its line count. Work with several reasons is split: open one sub-issue of the original issue per sub-PR, name each branch after its sub-issue and close it with `Closes #<sub-issue>`. The parent issue is only mentioned (`Part of #<issue>`).
+- Each file has one reason to change, whatever its line count.
+- A PR is one topic a reviewer can judge as a whole, about 200 to 500 changed lines. Group small related changes; split unrelated topics or larger work: open one sub-issue of the original issue per sub-PR, name each branch after its sub-issue and close it with `Closes #<sub-issue>`. The parent issue is only mentioned (`Part of #<issue>`).
 
 ### Review before commit (Claude Code)
 

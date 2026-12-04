@@ -15,6 +15,10 @@ class SplitRule(unittest.TestCase):
         for path in ("CLAUDE.md", "CONTRIBUTING.md", ".claude/skills/zenith-pr/SKILL.md", ".claude/skills/zenith-review/SKILL.md"):
             self.assertIn("one reason to change", (ROOT / path).read_text(), path)
 
+    def test_prs_are_sized_for_review(self):
+        for path in ("CLAUDE.md", "CONTRIBUTING.md", ".claude/skills/zenith-pr/SKILL.md"):
+            self.assertIn("200 to 500 changed lines", (ROOT / path).read_text(), path)
+
 
 if __name__ == "__main__":
     unittest.main()
