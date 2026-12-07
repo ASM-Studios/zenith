@@ -10,15 +10,19 @@ from with_node import run
 BRANCH = re.compile(RULES["branch_pattern"])
 
 
+def issue_ref(issue):
+    return f"#{issue}" if str(issue).isdigit() else str(issue).lower()
+
+
 def branch_name(trigram, issue, desc):
-    branch = f"{trigram}/#{issue}/{desc}"
+    branch = f"{trigram}/{issue_ref(issue)}/{desc}"
     if not BRANCH.match(branch):
         sys.exit(f"invalid branch {branch!r}: trigram is 3 lowercase letters, desc is kebab-case")
     return branch
 
 
 def worktree_path(checkout, issue):
-    return checkout.parent / f"{checkout.name}-worktrees" / str(issue)
+    return checkout.parent / f"{checkout.name}-worktrees" / str(issue).lower()
 
 
 def install(path):
@@ -31,7 +35,7 @@ def install(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Create the worktree and branch for an issue")
-    parser.add_argument("issue", type=int)
+    parser.add_argument("issue", help="issue number, or advisory id GHSA-xxxx-xxxx-xxxx")
     parser.add_argument("desc", help="kebab-case description, e.g. kp-endpoint")
     parser.add_argument("--trigram", help="defaults to git config zenith.trigram")
     parser.add_argument("--base", default="origin/dev")

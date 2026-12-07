@@ -43,6 +43,10 @@ Issue titles follow the same `type(scope): desc` convention.
 - Each file has one reason to change, whatever its line count.
 - A PR is one topic a reviewer can judge as a whole, about 200 to 500 changed lines. One PR closes one issue, sized like the PR. Group small related changes under it; split unrelated topics or larger work: open one sub-issue of the original issue per sub-PR, name each branch after its sub-issue and close it with `Closes #<sub-issue>`. The parent issue is only mentioned (`Part of #<issue>`).
 
+### Security advisories
+
+A draft security advisory is fixed in its temporary private fork, never in a public issue or PR. The branch is `<trigram>/ghsa-<id>/<desc>`, pushed only to the fork remote `ghsa-<id>`, and the PR body links `Advisory GHSA-<id>` instead of an issue. No CI runs in the fork, so `ci_local.py` is the gate. An advisory admin merges from the advisory page. `python3 .claude/scripts/advisory.py` lists advisories, creates the fork and fills a draft after the merge; the `zenith-advisory` skill walks through it.
+
 ### Review before commit (Claude Code)
 
 Every commit, docs-only included, needs a `zenith-review` of the staged diff (`git diff --cached`):
