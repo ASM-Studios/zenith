@@ -36,6 +36,14 @@
   stroke: var(--text-muted);
 }
 
+.sky-map__line,
+.sky-map__star,
+.sky-map__moon,
+.sky-map__label,
+.sky-map__cardinal {
+  pointer-events: none;
+}
+
 .sky-map__star {
   fill: var(--text-primary);
 }
@@ -94,7 +102,7 @@
 
 .sky-map__hit {
   stroke: transparent;
-  stroke-width: 10;
+  stroke-width: 20;
   pointer-events: stroke;
   cursor: pointer;
 }
