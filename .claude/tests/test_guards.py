@@ -49,6 +49,12 @@ class GitGuard(unittest.TestCase):
     def test_own_branch_push_is_allowed(self):
         self.allowed("git push -u origin mbo/#12/ci-pipeline")
 
+    def test_advisory_branch_is_pushed_only_to_its_fork(self):
+        self.allowed("git push -u ghsa-m778-5pfx-j9v3 mbo/ghsa-m778-5pfx-j9v3/api-port")
+        self.blocked("git push -u origin mbo/ghsa-m778-5pfx-j9v3/api-port")
+        self.blocked("git push origin HEAD:mbo/ghsa-m778-5pfx-j9v3/api-port")
+        self.blocked("git push ghsa-xjr4-qfgx-5v55 mbo/ghsa-m778-5pfx-j9v3/api-port")
+
     def test_no_verify_is_blocked(self):
         self.blocked("git commit -s --no-verify -m 'fix(api): b'")
         self.blocked("git push --no-verify origin mbo/#12/x")
@@ -87,6 +93,11 @@ class GitGuard(unittest.TestCase):
         self.blocked("git checkout -b mbo/feat-x")
         self.blocked("git worktree add -b mbo/hooks ../wt origin/master")
 
+    def test_advisory_branch_names(self):
+        self.allowed("git worktree add -b mbo/ghsa-m778-5pfx-j9v3/api-port ../wt origin/dev")
+        self.blocked("git checkout -b mbo/GHSA-m778-5pfx-j9v3/api-port")
+        self.blocked("git checkout -b mbo/ghsa-m778/api-port")
+
     def test_chained_commands_are_each_checked(self):
         self.blocked("git add -A && git push origin dev")
         self.allowed("git add -A && " + GOOD_COMMIT)
@@ -101,6 +112,11 @@ class GitGuard(unittest.TestCase):
         self.blocked('gh pr create --title "feat(ci): b" --body "- Block pushes"')
         self.blocked('gh pr create --title "feat(ci): b" --body "Closes #1\n- ' + "word " * 13 + '"')
         self.blocked('gh pr edit 3 --title "feat(ci): b" --body "Closes #1\n- Generated with a tool"')
+
+    def test_advisory_pr_body_links_the_advisory(self):
+        self.allowed('gh pr create --title "fix(infra): b" --body "Advisory GHSA-m778-5pfx-j9v3\n- Bind locally"')
+        self.blocked('gh pr create --title "fix(infra): b" --body "GHSA-m778-5pfx-j9v3\n- Bind locally"')
+        self.blocked('gh pr create --title "fix(infra): b" --body "Advisory GHSA-m778\n- Bind locally"')
 
     def test_unrelated_commands_pass(self):
         self.allowed("ls -la && git status")

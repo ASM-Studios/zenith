@@ -105,6 +105,16 @@ class Worktree(unittest.TestCase):
     def test_places_the_worktree_next_to_the_main_checkout(self):
         self.assertEqual(worktree.worktree_path(Path("/p/Zenith"), 88), Path("/p/Zenith-worktrees/88"))
 
+    def test_names_an_advisory_branch_and_worktree_after_the_lowercase_id(self):
+        self.assertEqual(worktree.branch_name("mbo", "GHSA-m778-5pfx-j9v3", "api-port"), "mbo/ghsa-m778-5pfx-j9v3/api-port")
+        self.assertEqual(
+            worktree.worktree_path(Path("/p/Zenith"), "GHSA-m778-5pfx-j9v3"), Path("/p/Zenith-worktrees/ghsa-m778-5pfx-j9v3")
+        )
+
+    def test_rejects_a_truncated_advisory_id(self):
+        with self.assertRaises(SystemExit):
+            worktree.branch_name("mbo", "GHSA-m778", "api-port")
+
 
 class CheckSummary(unittest.TestCase):
     def test_keeps_only_the_lines_that_signal_a_problem(self):

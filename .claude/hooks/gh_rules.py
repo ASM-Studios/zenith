@@ -16,12 +16,12 @@ def option(args, names):
 
 
 CHECKBOX = re.compile(r"^- \[[ xX]\]")
-CLOSES = re.compile(r"^Closes #[0-9]+$", re.M)
+LINKS = re.compile(r"^(Closes #[0-9]+|Advisory GHSA(-[a-z0-9]{4}){3})$", re.M)
 
 
 def check_body(body):
-    if not CLOSES.search(body):
-        return ("PR body without issue link", "Add a `Closes #<issue>` line.")
+    if not LINKS.search(body):
+        return ("PR body without issue link", "Add a `Closes #<issue>` line, or `Advisory GHSA-<id>` in a private fork.")
     for line in body.splitlines():
         if not line.startswith("- ") or CHECKBOX.match(line):
             continue

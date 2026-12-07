@@ -5,6 +5,7 @@ import sys
 import time
 from pathlib import Path
 
+from advisory_branch import advisory_id, ghsa_of, target_of
 from repo import REPO, RULES, branch_of, check_base, check_pr, gh, git, toplevel, unmerged_ancestor
 
 PASSING = {"SUCCESS", "NEUTRAL", "SKIPPED"}
@@ -15,7 +16,16 @@ POLL_SECONDS = 15
 def issue_of(branch):
     if not re.match(RULES["branch_pattern"], branch):
         return None
-    return int(branch.split("/")[1][1:])
+    ref = branch.split("/")[1]
+    return int(ref[1:]) if ref.startswith("#") else None
+
+
+def default_body(branch):
+    ghsa = ghsa_of(branch)
+    if ghsa:
+        return f"Advisory {advisory_id(ghsa)}\n"
+    issue = issue_of(branch)
+    return f"Closes #{issue}\n" if issue else None
 
 
 def summarize(rollup):
@@ -31,8 +41,8 @@ def summarize(rollup):
     return passed, failed, pending
 
 
-def find_pr(branch):
-    done = gh("pr", "list", "-R", REPO, "--head", branch, "--state", "open", "--json", "number,url,baseRefName")
+def find_pr(branch, repo=REPO):
+    done = gh("pr", "list", "-R", repo, "--head", branch, "--state", "open", "--json", "number,url,baseRefName")
     prs = json.loads(done.stdout or "[]")
     return prs[0] if prs else None
 
@@ -57,26 +67,26 @@ def base_of(root):
     return branch_of(ancestor) if ancestor else "dev"
 
 
-def open_or_update(branch, title, body, body_file, base="dev"):
-    pr = find_pr(branch)
+def open_or_update(branch, title, body, body_file, base="dev", repo=REPO):
+    pr = find_pr(branch, repo)
     if pr and body_file:
-        gh("pr", "edit", str(pr["number"]), "-R", REPO, "--body-file", body_file)
+        gh("pr", "edit", str(pr["number"]), "-R", repo, "--body-file", body_file)
     if pr and pr.get("baseRefName", base) != base:
-        gh("pr", "edit", str(pr["number"]), "-R", REPO, "--base", base)
+        gh("pr", "edit", str(pr["number"]), "-R", repo, "--base", base)
     if pr:
         return pr, "updated" if body_file else "exists"
-    done = gh("pr", "create", "-R", REPO, "--draft", "--base", base, "--head", branch, "--title", title, "--body", body)
-    pr = find_pr(branch)
+    done = gh("pr", "create", "-R", repo, "--draft", "--base", base, "--head", branch, "--title", title, "--body", body)
+    pr = find_pr(branch, repo)
     if not pr:
         sys.exit(done.stderr.strip() or "gh pr create failed")
     return pr, "created"
 
 
-def mark_ready(branch):
-    pr = find_pr(branch)
+def mark_ready(branch, repo=REPO):
+    pr = find_pr(branch, repo)
     if not pr:
         sys.exit("no open PR for this branch")
-    done = gh("pr", "ready", str(pr["number"]), "-R", REPO)
+    done = gh("pr", "ready", str(pr["number"]), "-R", repo)
     if done.returncode != 0:
         sys.exit(done.stderr.strip() or "gh pr ready failed")
     return pr
@@ -95,16 +105,19 @@ def main():
     if not root:
         sys.exit("not inside the Zenith git repository")
     branch = git(root, "branch", "--show-current") or ""
-    issue = issue_of(branch)
-    if not issue:
-        sys.exit(f"branch {branch!r} does not match <trigram>/#<issue>/<desc>")
-    if not git(root, "ls-remote", "--heads", "origin", branch):
+    fallback_body = default_body(branch)
+    if not fallback_body:
+        sys.exit(f"branch {branch!r} does not match <trigram>/#<issue>/<desc> or <trigram>/ghsa-<id>/<desc>")
+    target = target_of(root, branch)
+    if not target.repo:
+        sys.exit(f"no GitHub remote named {target.remote!r}: run advisory.py fork first")
+    if not git(root, "ls-remote", "--heads", target.remote, branch):
         sys.exit("branch not pushed: run ci_local.py, then push it")
     if args.ready:
-        print(f"pr ready: {mark_ready(branch)['url']}")
+        print(f"pr ready: {mark_ready(branch, target.repo)['url']}")
         return
     title = args.title or git(root, "log", "-1", "--format=%s")
-    body = Path(args.body_file).read_text() if args.body_file else f"Closes #{issue}\n"
+    body = Path(args.body_file).read_text() if args.body_file else fallback_body
     problem = check_pr(["--title", title, "--body", body])
     if problem:
         sys.exit(f"{problem[0]}. {problem[1]}")
@@ -113,8 +126,11 @@ def main():
     if problem:
         sys.exit(f"{problem[0]}. {problem[1]}")
     print(f"base: {base}")
-    pr, action = open_or_update(branch, title, body, args.body_file, base)
+    pr, action = open_or_update(branch, title, body, args.body_file, base, target.repo)
     print(f"pr {action}: {pr['url']}")
+    if not target.waits_for_checks:
+        print("no CI in a private fork, local CI is the gate")
+        return
     if args.no_wait:
         return
     passed, failed, pending = wait_checks(pr["number"], args.timeout)

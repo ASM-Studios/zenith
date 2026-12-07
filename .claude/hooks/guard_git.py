@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import advisory_rules  # noqa: E402
 import ci_stamp  # noqa: E402
 import review_stamp  # noqa: E402
 import stack_rules  # noqa: E402
@@ -38,6 +39,10 @@ def check_push(args, cwd):
         return ("force-push", "Hand the force-push to the user in your report.")
     if any(t in PROTECTED for t in targets) or (not targets and current_branch(cwd) in PROTECTED):
         return ("push to a protected branch", "Push your own branch and open a PR.")
+    names = [name.lstrip("+") for ref in refs[1:] for name in ref.split(":")] or [current_branch(cwd)]
+    leak = advisory_rules.check_push_remote(refs[0] if refs else None, names)
+    if leak:
+        return leak
     behind = stack_rules.check_fresh(cwd)
     if behind:
         return behind

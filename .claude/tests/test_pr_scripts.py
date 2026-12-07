@@ -7,6 +7,7 @@ from unittest import mock
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
+import advisory_branch  # noqa: E402
 import diff_scan  # noqa: E402
 import issue_create  # noqa: E402
 import pr_open  # noqa: E402
@@ -80,6 +81,21 @@ class PrOpen(unittest.TestCase):
         self.assertEqual(pr_open.issue_of("mbo/#120/pr-helper-scripts"), 120)
         self.assertIsNone(pr_open.issue_of("dev"))
         self.assertIsNone(pr_open.issue_of("claude/fix"))
+        self.assertIsNone(pr_open.issue_of("mbo/ghsa-m778-5pfx-j9v3/api-port"))
+
+    def test_links_the_advisory_in_the_default_body_of_an_advisory_branch(self):
+        self.assertEqual(pr_open.default_body("mbo/ghsa-m778-5pfx-j9v3/api-port"), "Advisory GHSA-m778-5pfx-j9v3\n")
+        self.assertEqual(pr_open.default_body("mbo/#12/x"), "Closes #12\n")
+        self.assertIsNone(pr_open.default_body("dev"))
+
+    def test_creates_the_pr_in_the_given_repository(self):
+        pr = {"number": 1, "url": "u"}
+        calls = []
+        with mock.patch.object(pr_open, "find_pr", side_effect=[None, pr]), mock.patch.object(
+            pr_open, "gh", side_effect=lambda *a: calls.append(a) or done()
+        ):
+            pr_open.open_or_update("b", "t", "body", None, "dev", "ASM-Studios/zenith-ghsa-m778")
+        self.assertEqual(calls[0][calls[0].index("-R") + 1], "ASM-Studios/zenith-ghsa-m778")
 
     def test_counts_passed_failed_and_pending_checks(self):
         rollup = [
@@ -190,6 +206,23 @@ class SmokeLogs(unittest.TestCase):
             "redis": {"State": "running", "Health": "healthy"},
         }
         self.assertEqual(smoke.stuck_services(containers), ["db", "worker"])
+
+
+class AdvisoryBranch(unittest.TestCase):
+    def test_targets_origin_and_waits_for_checks_on_an_issue_branch(self):
+        self.assertEqual(advisory_branch.target_of(".", "mbo/#12/x"), ("ASM-Studios/zenith", "origin", True))
+
+    def test_targets_the_fork_remote_named_after_the_advisory_without_waiting(self):
+        url = "git@github.com:ASM-Studios/zenith-ghsa-m778-5pfx-j9v3.git"
+        with mock.patch.object(advisory_branch, "git", return_value=url) as git:
+            target = advisory_branch.target_of(".", "mbo/ghsa-m778-5pfx-j9v3/api-port")
+        self.assertEqual(target, ("ASM-Studios/zenith-ghsa-m778-5pfx-j9v3", "ghsa-m778-5pfx-j9v3", False))
+        self.assertEqual(git.call_args.args[1:], ("remote", "get-url", "ghsa-m778-5pfx-j9v3"))
+
+    def test_reads_the_repository_from_https_and_ssh_urls(self):
+        self.assertEqual(advisory_branch.repo_of_url("https://github.com/o/r.git"), "o/r")
+        self.assertEqual(advisory_branch.repo_of_url("git@github.com:o/r"), "o/r")
+        self.assertIsNone(advisory_branch.repo_of_url(""))
 
 
 if __name__ == "__main__":

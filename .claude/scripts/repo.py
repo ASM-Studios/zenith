@@ -17,8 +17,8 @@ REPO = "ASM-Studios/zenith"
 __all__ = ["REPO", "RULES", "branch_of", "check_base", "check_pr", "forbidden_in", "gh", "git", "main_checkout", "toplevel", "unmerged_ancestor"]
 
 
-def gh(*args):
-    return subprocess.run(["gh", *args], capture_output=True, text=True)
+def gh(*args, input=None):
+    return subprocess.run(["gh", *args], input=input, capture_output=True, text=True)
 
 
 def toplevel(cwd="."):
