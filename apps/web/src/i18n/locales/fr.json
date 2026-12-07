@@ -133,7 +133,7 @@
       "rolling": "24 heures glissantes"
     },
     "chart": {
-      "label": "Hauteur du Soleil et de la Lune au-dessus de l'horizon sur 24 heures"
+      "label": "Hauteur du Soleil, de la Lune et de la planète choisie au-dessus de l'horizon sur 24 heures"
     },
     "timeZone": "Heures en {{zone}}",
     "none": "Aucun ce jour",
@@ -184,6 +184,40 @@
       "title": "Position à {{time}}",
       "sun": "Hauteur du Soleil",
       "moon": "Hauteur de la Lune"
+    },
+    "mercury": {
+      "title": "Mercure"
+    },
+    "venus": {
+      "title": "Vénus"
+    },
+    "mars": {
+      "title": "Mars"
+    },
+    "jupiter": {
+      "title": "Jupiter"
+    },
+    "saturn": {
+      "title": "Saturne"
+    },
+    "uranus": {
+      "title": "Uranus"
+    },
+    "neptune": {
+      "title": "Neptune"
+    },
+    "planet": {
+      "label": "Planète",
+      "rise": "Lever",
+      "set": "Coucher",
+      "culmination": "Culmination",
+      "magnitude": "Magnitude",
+      "elongation": "Élongation",
+      "visibility": "Visibilité",
+      "morning": "Étoile du matin",
+      "evening": "Étoile du soir",
+      "above": "Reste au-dessus de l'horizon toute la journée.",
+      "below": "Reste sous l'horizon toute la journée."
     }
   },
   "weather": {

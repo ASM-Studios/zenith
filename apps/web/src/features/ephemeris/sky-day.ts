@@ -1,5 +1,13 @@
-import { bodyAltitude, moonIllumination, riseSet, twilights, TWILIGHT_ALTITUDE } from '@zenith/core';
-import type { Body, GeoPoint, Twilight } from '@zenith/core';
+import {
+  bodyAltitude,
+  culminations,
+  moonIllumination,
+  planetAppearance,
+  riseSet,
+  twilights,
+  TWILIGHT_ALTITUDE,
+} from '@zenith/core';
+import type { Body, GeoPoint, Planet, PlanetAppearance, Twilight } from '@zenith/core';
 import { moonPhase, type MoonPhase } from './moon-phase.ts';
 import { skyWindow, type SkyWindow } from './sky-window.ts';
 
@@ -11,9 +19,19 @@ export type BodyDay = { rises: Date[]; sets: Date[]; presence: Presence };
 export type TwilightDay = { dawns: Date[]; dusks: Date[]; presence: Presence };
 export type DarkNight = { start: Date; end: Date | null };
 
+export type PlanetDay = {
+  body: Planet;
+  rises: Date[];
+  sets: Date[];
+  culminations: Date[];
+  presence: Presence;
+  appearance: PlanetAppearance;
+};
+
 export type SkyDay = {
   sun: BodyDay;
   moon: BodyDay;
+  planet: PlanetDay;
   twilights: Record<Twilight, TwilightDay>;
   night: DarkNight | null;
   nightPresence: Presence;
@@ -34,6 +52,20 @@ const bodyDay = (body: Body, position: GeoPoint, from: Date, to: Date): BodyDay 
   const middle = new Date((from.getTime() + to.getTime()) / 2);
   const crossing = rises.length + sets.length > 0;
   return { rises, sets, presence: presenceOf(crossing, bodyAltitude(body, position, middle), 0) };
+};
+
+const planetDay = (body: Planet, position: GeoPoint, from: Date, to: Date, reference: Date): PlanetDay => {
+  const { rises, sets } = riseSet(body, position, from, to);
+  const middle = new Date((from.getTime() + to.getTime()) / 2);
+  const crossing = rises.length + sets.length > 0;
+  return {
+    body,
+    rises,
+    sets,
+    culminations: culminations(body, position, from, to),
+    presence: presenceOf(crossing, bodyAltitude(body, position, middle), 0),
+    appearance: planetAppearance(body, reference),
+  };
 };
 
 const twilightDay = (kind: Twilight, position: GeoPoint, from: Date, to: Date): TwilightDay => {
@@ -64,12 +96,13 @@ export function skySnapshot(position: GeoPoint, reference: Date) {
   };
 }
 
-export function skyOver(position: GeoPoint, { from, to, reference }: SkyWindow): SkyDay {
+export function skyOver(position: GeoPoint, { from, to, reference }: SkyWindow, planet: Planet = 'venus'): SkyDay {
   const night = darkNight(position, from, to);
   const astronomical = twilightDay('astronomical', position, from, to);
   return {
     sun: bodyDay('sun', position, from, to),
     moon: bodyDay('moon', position, from, to),
+    planet: planetDay(planet, position, from, to, reference),
     twilights: {
       civil: twilightDay('civil', position, from, to),
       nautical: twilightDay('nautical', position, from, to),
@@ -82,6 +115,6 @@ export function skyOver(position: GeoPoint, { from, to, reference }: SkyWindow):
   };
 }
 
-export function skyDay(position: GeoPoint, day: string, timeZone: string, now: Date): SkyDay {
-  return skyOver(position, skyWindow('fixed', day, timeZone, now));
+export function skyDay(position: GeoPoint, day: string, timeZone: string, now: Date, planet: Planet = 'venus'): SkyDay {
+  return skyOver(position, skyWindow('fixed', day, timeZone, now), planet);
 }
