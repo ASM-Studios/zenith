@@ -3,8 +3,8 @@ import { client } from './db/index.ts';
 import { buildApp } from './app.ts';
 import { createLogger } from './lib/logger.ts';
 import { createRedis } from './lib/redis.ts';
+import { createWeatherProviders } from './modules/weather/weather.providers.ts';
 import { createCache } from '@zenith/cache';
-import { createMetNorwayProvider, createOpenMeteoProvider } from '@zenith/weather';
 
 const logger = createLogger({ level: config.server.logLevel });
 const redis = createRedis(config.redis.url, logger);
@@ -12,7 +12,7 @@ const redis = createRedis(config.redis.url, logger);
 const app = buildApp({
   logger,
   cache: createCache(redis, { logger: logger.child({ module: 'cache' }) }),
-  weatherProviders: [createOpenMeteoProvider(), createMetNorwayProvider({ contact: config.weather.metNorwayContact })],
+  weatherProviders: createWeatherProviders(config.weather),
 });
 
 app.addHook('onClose', async () => {
