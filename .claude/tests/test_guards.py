@@ -54,6 +54,15 @@ class GitGuard(unittest.TestCase):
         self.blocked("git push -u origin mbo/ghsa-m778-5pfx-j9v3/api-port")
         self.blocked("git push origin HEAD:mbo/ghsa-m778-5pfx-j9v3/api-port")
         self.blocked("git push ghsa-xjr4-qfgx-5v55 mbo/ghsa-m778-5pfx-j9v3/api-port")
+        self.blocked("git push origin refs/heads/mbo/ghsa-m778-5pfx-j9v3/api-port")
+
+    def test_advisory_branch_pushed_as_head_is_kept_off_origin(self):
+        branch = "mbo/ghsa-m778-5pfx-j9v3/api-port"
+        with mock.patch.object(guard_git, "current_branch", return_value=branch):
+            self.blocked("git push -u origin HEAD")
+            self.blocked("git push origin @")
+            self.blocked("git push origin")
+            self.allowed("git push -u ghsa-m778-5pfx-j9v3 HEAD")
 
     def test_no_verify_is_blocked(self):
         self.blocked("git commit -s --no-verify -m 'fix(api): b'")
