@@ -57,6 +57,8 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Source: Dominic Ford, constellation stick figures, https://github.com/dcf21/constellation-stick-figures
 - Attribution: `Constellation lines: Dominic Ford (dcf21), CC BY 4.0`, with a note when the lines are modified
+- Licence note: the README grants CC BY 4.0 and the data file header carries GPL-3; both are compatible with Zenith.
+- Modifications: `scripts/sky_catalog.py` maps the Hipparcos numbers to BSC5 HR numbers through the HD-DM-GC-HR-HIP-Bayer-Flamsteed cross index (VizieR IV/27A), merges Serpens Caput and Cauda, and drops the segments whose endpoints are not in BSC5. The result is `packages/core/src/constellations/data/constellation-lines.json`.
 
 ## Light pollution
 

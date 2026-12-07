@@ -9,3 +9,4 @@ docs/.obsidian/
 coverage/
 .expo/
 .android/
+packages/core/src/constellations/data/
