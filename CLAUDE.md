@@ -20,7 +20,7 @@ These guidelines replace the `lucy-guidelines` plugin, which is disabled for thi
 
 ## Naming
 
-- Branch: `<trigram>/#<issue>/<desc>`, e.g. `mbo/#11/ci-pipeline`.
+- Branch: `<trigram>/#<issue>/<desc>`, e.g. `mbo/#11/ci-pipeline`; an advisory fix uses `<trigram>/ghsa-<id>/<desc>` in its private fork.
 - Commit: `type(scope): desc`, one line, signed off. Types `feat fix docs evol test chore`; scopes `core api web mobile infra ci data docs`.
 - PR: into `dev`, title in the commit form, built from `.github/pull_request_template.md` with `Closes #<issue>`.
 
@@ -38,6 +38,7 @@ Run from the repo root or a worktree. Each prints a short report; prefer them to
 - `python3 .claude/scripts/pr_open.py [--body-file <file>]`: open the PR of the current branch into `dev`, or update its body when it already exists, then wait for the checks and print the result.
 - `python3 .claude/scripts/review_pr.py <n>...`: mechanical review pass over PRs (stat, commit and title format, forbidden text, merge conflicts between the PRs).
 - `python3 .claude/hooks/ci_local.py`: CI on the committed work, required before `git push`.
+- `python3 .claude/scripts/advisory.py list|show|fork|fill`: security advisories, their private fork and git remote, and filling a draft after the fix.
 - Hook `.claude/hooks/lint_ts.py` lints every `.ts` file after an edit and reports errors at once.
 
 ## Skills, agents, tools (all in `.claude/`)
@@ -45,6 +46,7 @@ Run from the repo root or a worktree. Each prints a short report; prefer them to
 - `zenith-pr`: plan, delegate, simplify, review, commit, open and merge a PR. Command `/pr-ready` lists the gaps on the current branch; `/pr-status` lists your open PRs.
 - `zenith-review`: review a PR or diff; `zenith-reviewer` agent for one area of a big PR.
 - `zenith-dev-fix`: fix a break on `dev` with a test that is red before and green after.
+- `zenith-advisory`: patch a draft security advisory in its private fork, then fill it in and keep it draft.
 - `zenith-guidelines`: record a correction as a lasting rule. Use it whenever someone states a rule or repeats a request.
 - Agents `zenith-pr-scout` and `zenith-ci-triage` do read-only PR and CI lookups; `/ci-triage` runs the second.
 - Hook `.claude/hooks/guard_git.py` enforces the git and PR rules above. MCP server `zenith-gh` (`.mcp.json`) gives `zenith_pr_board` and `zenith_ci_failure`.
