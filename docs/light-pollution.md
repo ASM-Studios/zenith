@@ -2,6 +2,10 @@
 
 The all-sky light-pollution ratio (ALR) of [night_sky_index.md](night_sky_index.md) is computed once, by `scripts/light_pollution/`, into a grid the application only has to look up.
 
+## Committed grid
+
+`data/light-pollution/alr.bin.gz` is built from `VNL_npp_2025_global_vcmslcfg_v2_c202604011200.average_masked` with the default options. `packages/core` decodes it and `GET /api/sky/light-pollution?latitude=&longitude=` serves it. A new year replaces the file, and git keeps every version.
+
 ## Inputs
 
 | Input | Where | Licence |

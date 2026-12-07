@@ -32,4 +32,5 @@ __pycache__/
 local.properties
 
 # Downloaded datasets
-data/
+data/*
+!data/light-pollution/

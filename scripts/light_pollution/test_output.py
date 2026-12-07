@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 
 from build import build_codes
+from core_fixture import CODES, GRID, PATH
 from encode import DARK, HEADER, MAGIC, NO_DATA, encode, quantize
 from grid import Grid
 from land_mask import land_mask
@@ -55,6 +56,9 @@ class EncodeTest(unittest.TestCase):
         self.assertEqual(header[:7], (MAGIC, 1, 30, 3, 2, 75.0, -180.0))
         self.assertAlmostEqual(header[7], 0.001, places=9)
         self.assertEqual(content[HEADER.size :], bytes(range(6)))
+
+    def test_the_fixture_of_the_core_reader_matches_the_encoder(self):
+        self.assertEqual(gzip.decompress(PATH.read_bytes()), gzip.decompress(encode(GRID, CODES)))
 
 
 class BuildTest(unittest.TestCase):

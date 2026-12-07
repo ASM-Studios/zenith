@@ -1,0 +1,24 @@
+info:
+  name: "Light pollution in Paris"
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/sky/light-pollution?latitude=48.8566&longitude=2.3522"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns the ratio and the source notice", function () {
+          expect(res.body.allSkyRatio).to.be.above(30);
+          expect(res.body.attribution).to.include("Earth Observation Group");
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true

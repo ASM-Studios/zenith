@@ -1,4 +1,4 @@
-import type { WeatherProvider } from '@zenith/core';
+import type { LightPollutionGrid, WeatherProvider } from '@zenith/core';
 import Fastify from 'fastify';
 import type { Logger } from 'pino';
 import { accountExportRoutes } from './modules/account/account-export.routes.ts';
@@ -8,6 +8,7 @@ import { authRoutes } from './modules/auth/auth.routes.ts';
 import { cityRoutes } from './modules/cities/cities.routes.ts';
 import { locationRoutes } from './modules/favorites/locations.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
+import { skyRoutes } from './modules/sky/sky.routes.ts';
 import { spaceWeatherRoutes } from './modules/space/space.routes.ts';
 import { spaceWeatherSource } from './modules/space/source.ts';
 import { sessionSourcePreferences } from './modules/weather/weather.source-preferences.ts';
@@ -19,9 +20,10 @@ export interface AppDependencies {
   logger: Logger;
   cache: Cache;
   weatherProviders?: readonly WeatherProvider[];
+  lightPollutionGrid?: LightPollutionGrid;
 }
 
-export function buildApp({ logger, cache, weatherProviders = [] }: AppDependencies) {
+export function buildApp({ logger, cache, weatherProviders = [], lightPollutionGrid }: AppDependencies) {
   const app = Fastify({ loggerInstance: logger });
   const weatherService = createWeatherService({
     cache,
@@ -40,6 +42,9 @@ export function buildApp({ logger, cache, weatherProviders = [] }: AppDependenci
   app.register(accountExportRoutes);
   app.register(weatherRoutes, { service: weatherService, sourcePreferences: sessionSourcePreferences });
   app.register(spaceWeatherRoutes, { cache, source: spaceWeatherSource });
+  if (lightPollutionGrid) {
+    app.register(skyRoutes, { lightPollutionGrid });
+  }
 
   return app;
 }
