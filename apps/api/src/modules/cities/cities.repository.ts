@@ -32,3 +32,19 @@ export function searchCities(query: string, limit: number, country?: string) {
     .orderBy(desc(similarity), desc(city.population), asc(city.geonameId))
     .limit(limit);
 }
+
+export function citiesOfCountry(country: string) {
+  return db
+    .select({
+      id: city.geonameId,
+      name: city.name,
+      asciiName: city.asciiName,
+      region: city.region,
+      latitude: city.latitude,
+      longitude: city.longitude,
+      population: city.population,
+    })
+    .from(city)
+    .where(eq(city.countryCode, country))
+    .orderBy(desc(city.population), asc(city.geonameId));
+}

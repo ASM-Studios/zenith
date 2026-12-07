@@ -97,6 +97,8 @@ The import upserts on `geoname_id`, so it is idempotent: running it again change
 
 Invalid input returns `400` with `{ "error": "invalid_query", "issues": [...] }`.
 
+`GET /api/cities/pack/<ISO code>` is public and returns every city of one country, so the mobile app can download it once and search offline: `{ country, regions, cities }`. Each city is `[id, name, asciiName (empty when equal to name), region index or -1, latitude, longitude, population]`, with `regions` the list of region names the index points into and coordinates rounded to 4 decimals. Cities are ordered by population, the response is cached one day, and an unknown country code returns `400` with `{ "error": "invalid_country" }`.
+
 ### Attribution
 
 City data comes from GeoNames (https://www.geonames.org/), licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
