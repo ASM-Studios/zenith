@@ -76,7 +76,7 @@ export function searchCityIndex(index: CityIndex, query: string, limit: number):
     }
   }
   return matches
-    .toSorted(byRelevance)
+    .sort(byRelevance)
     .slice(0, limit)
     .map((match) => match.city);
 }

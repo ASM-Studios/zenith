@@ -29,7 +29,7 @@ export function defaultCountry(locale: string | undefined): CountryCode {
 export function sortedCountries(language: string): Country[] {
   const key = languageOf(language);
   const collator = new Intl.Collator(key);
-  return countries.toSorted((first, second) => collator.compare(first.names[key], second.names[key]));
+  return [...countries].sort((first, second) => collator.compare(first.names[key], second.names[key]));
 }
 
 export function preferredCountry(stored: string | null, locale: string | undefined): CountryCode {

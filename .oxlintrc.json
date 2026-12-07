@@ -44,6 +44,12 @@
       }
     },
     {
+      "files": ["packages/core/src/**", "apps/mobile/src/**"],
+      "rules": {
+        "unicorn/no-array-sort": "off"
+      }
+    },
+    {
       "files": ["packages/weather/src/domain/**"],
       "rules": {
         "no-restricted-imports": [
