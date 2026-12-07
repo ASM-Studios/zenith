@@ -69,7 +69,7 @@ Rules:
 
 ## City index (GeoNames)
 
-The `city` table (`apps/api/src/db/schema/cities.ts`) holds the GeoNames `cities500` dump: cities of 500 inhabitants and more, worldwide. Columns: `geoname_id` (primary key), `name`, `ascii_name`, `country_code`, `admin1`, `latitude`, `longitude`, `population` and `timezone`.
+The `city` table (`apps/api/src/db/schema/cities.ts`) holds the GeoNames `cities500` dump: cities of 500 inhabitants and more, worldwide. Columns: `geoname_id` (primary key), `name`, `ascii_name`, `country_code`, `admin1` (the GeoNames admin1 code), `region` (its name, such as `Île-de-France`), `latitude`, `longitude`, `population` and `timezone`.
 
 The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created by the migrate role), defines the immutable wrapper `immutable_unaccent(text)` and creates two GIN trigram indexes, on `immutable_unaccent(lower(name))` and on `lower(ascii_name)`. These expression indexes are written in the migration SQL.
 
@@ -81,9 +81,9 @@ The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created 
 docker compose run --rm --build seed-cities
 ```
 
-It downloads `cities500.zip` from https://download.geonames.org/export/dump/ into a temporary folder of the container, unzips it and imports it. Running it again downloads again and changes nothing.
+It downloads `cities500.zip` and `admin1CodesASCII.txt` from https://download.geonames.org/export/dump/ into a temporary folder of the container, unzips the dump and imports it with the region names. Running it again downloads again and changes nothing.
 
-Outside Docker, `npm run db:seed:cities` does the same with `DATABASE_URL` set. It keeps the unzipped dump in `data/geonames/cities500.txt` (ignored by git) and reuses it; delete it to fetch a newer one. To import another file, pass its path (`npm run db:seed:cities -- <path>`) or set `CITIES_FILE`. `GEONAMES_DIR` changes the download folder.
+Outside Docker, `npm run db:seed:cities` does the same with `DATABASE_URL` set. It keeps the unzipped dump in `data/geonames/cities500.txt` and the regions in `data/geonames/admin1CodesASCII.txt` (ignored by git) and reuses them; delete them to fetch newer ones. To import other files, pass their paths (`npm run db:seed:cities -- <cities> <regions>`) or set `CITIES_FILE` and `ADMIN1_FILE`. `GEONAMES_DIR` changes the download folder.
 
 The import upserts on `geoname_id`, so it is idempotent: running it again changes nothing.
 

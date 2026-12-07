@@ -6,7 +6,8 @@ import { eq } from 'drizzle-orm';
 import { client, db } from '../../src/db/index.ts';
 import { city } from '../../src/db/schema/index.ts';
 import { importCities } from '../../src/modules/cities/cities.import.ts';
-import { citiesFixture, cityLine, resetCities } from '../helpers/cities.ts';
+import { loadRegions } from '../../src/modules/cities/cities.regions.ts';
+import { admin1Fixture, citiesFixture, cityLine, resetCities } from '../helpers/cities.ts';
 
 beforeEach(resetCities);
 
@@ -18,11 +19,38 @@ describe('importCities', () => {
     expect(await db.$count(city)).toBe(6);
   });
 
+  it('stores the region name of the admin1 code', async () => {
+    await importCities(citiesFixture, await loadRegions(admin1Fixture));
+
+    const [munich] = await db.select().from(city).where(eq(city.geonameId, 2867714));
+    expect(munich?.region).toBe('Bavaria');
+  });
+
+  it('stores a null region when the admin1 code is unknown', async () => {
+    await importCities(citiesFixture, new Map([['FR.11', 'Île-de-France']]));
+
+    const [munich] = await db.select().from(city).where(eq(city.geonameId, 2867714));
+    const [paris] = await db.select().from(city).where(eq(city.geonameId, 2988507));
+    expect(munich?.region).toBeNull();
+    expect(paris?.region).toBe('Île-de-France');
+  });
+
+  it('stores a null region when the city has no admin1 code', async () => {
+    const file = join(await mkdtemp(join(tmpdir(), 'cities-')), 'cities500.txt');
+    await writeFile(file, cityLine({ admin1: '' }));
+
+    await importCities(file, await loadRegions(admin1Fixture));
+
+    const [munich] = await db.select().from(city).where(eq(city.geonameId, 2867714));
+    expect(munich?.region).toBeNull();
+  });
+
   it('changes nothing when run a second time', async () => {
-    await importCities(citiesFixture);
+    const regions = await loadRegions(admin1Fixture);
+    await importCities(citiesFixture, regions);
     const before = await db.select().from(city).orderBy(city.geonameId);
 
-    expect(await importCities(citiesFixture)).toEqual({ changed: 0, skipped: 1 });
+    expect(await importCities(citiesFixture, regions)).toEqual({ changed: 0, skipped: 1 });
     expect(await db.select().from(city).orderBy(city.geonameId)).toEqual(before);
   });
 

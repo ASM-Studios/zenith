@@ -22,6 +22,13 @@
       "when": 1796216818882,
       "tag": "0002_cities",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796633564649,
+      "tag": "0003_city_region",
+      "breakpoints": true
     }
   ]
 }

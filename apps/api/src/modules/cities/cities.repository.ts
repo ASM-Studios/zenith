@@ -17,7 +17,7 @@ export function searchCities(query: string, limit: number) {
       id: city.geonameId,
       name: city.name,
       country: city.countryCode,
-      region: city.admin1,
+      region: city.region,
       latitude: city.latitude,
       longitude: city.longitude,
       timezone: city.timezone,

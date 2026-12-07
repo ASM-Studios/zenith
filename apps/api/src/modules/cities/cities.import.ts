@@ -1,11 +1,16 @@
-import { createReadStream } from 'node:fs';
-import { createInterface } from 'node:readline';
 import { getTableColumns, sql } from 'drizzle-orm';
 import { db } from '../../db/index.ts';
 import { city } from '../../db/schema/index.ts';
+import { fileLines } from '../../lib/file-lines.ts';
+import { admin1Key } from './cities.admin1.ts';
 import { parseCityLine, type CityRow } from './cities.parse.ts';
 
 const batchSize = 1000;
+
+function withRegion(row: CityRow, regions: ReadonlyMap<string, string>): CityRow {
+  const region = row.admin1 ? regions.get(admin1Key(row.countryCode, row.admin1)) : undefined;
+  return { ...row, region: region ?? null };
+}
 
 const { geonameId, ...mutable } = getTableColumns(city);
 const columns = Object.values(mutable);
@@ -25,8 +30,8 @@ async function upsertBatch(rows: CityRow[]) {
   return changed.length;
 }
 
-export async function importCities(file: string) {
-  const lines = createInterface({ input: createReadStream(file, 'utf8'), crlfDelay: Infinity });
+export async function importCities(file: string, regions: ReadonlyMap<string, string> = new Map()) {
+  const lines = fileLines(file);
   let batch: CityRow[] = [];
   const totals = { changed: 0, skipped: 0 };
 
@@ -37,12 +42,12 @@ export async function importCities(file: string) {
   };
 
   for await (const line of lines) {
-    const row = parseCityLine(line);
-    if (!row) {
+    const parsed = parseCityLine(line);
+    if (!parsed) {
       totals.skipped += 1;
       continue;
     }
-    batch.push(row);
+    batch.push(withRegion(parsed, regions));
     if (batch.length === batchSize) await flush();
   }
   await flush();

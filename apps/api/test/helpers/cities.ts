@@ -3,6 +3,8 @@ import { db } from '../../src/db/index.ts';
 
 export const citiesFixture = new URL('../fixtures/geonames/cities-sample.txt', import.meta.url).pathname;
 
+export const admin1Fixture = new URL('../fixtures/geonames/admin1-sample.txt', import.meta.url).pathname;
+
 export const resetCities = () => db.execute(sql`TRUNCATE "city"`);
 
 const columnIndex = {

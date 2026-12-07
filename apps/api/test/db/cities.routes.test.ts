@@ -1,8 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { client } from '../../src/db/index.ts';
 import { importCities } from '../../src/modules/cities/cities.import.ts';
+import { loadRegions } from '../../src/modules/cities/cities.regions.ts';
 import { buildTestApp } from '../helpers/build-test-app.ts';
-import { citiesFixture, resetCities } from '../helpers/cities.ts';
+import { admin1Fixture, citiesFixture, resetCities } from '../helpers/cities.ts';
 
 const app = buildTestApp();
 
@@ -27,7 +28,7 @@ const names = async (query: string) => (await found(query)).map((city) => city.n
 
 beforeAll(async () => {
   await resetCities();
-  await importCities(citiesFixture);
+  await importCities(citiesFixture, await loadRegions(admin1Fixture));
 });
 
 afterAll(async () => {
@@ -56,7 +57,7 @@ describe('GET /api/cities', () => {
       id: 2988507,
       name: 'Paris',
       country: 'FR',
-      region: '11',
+      region: 'Île-de-France',
       latitude: 48.85341,
       longitude: 2.3488,
       timezone: 'Europe/Paris',
@@ -66,7 +67,7 @@ describe('GET /api/cities', () => {
   it('ranks cities of the same name by population', async () => {
     const regions = (await found('q=springfield')).map((city) => city.region);
 
-    expect(regions).toEqual(['MO', 'MA']);
+    expect(regions).toEqual(['Missouri', 'Massachusetts']);
   });
 
   it('honours the limit', async () => {

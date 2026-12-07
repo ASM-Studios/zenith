@@ -9,6 +9,7 @@ export const city = pgTable(
     asciiName: text('ascii_name').notNull(),
     countryCode: char('country_code', { length: 2 }).notNull(),
     admin1: text('admin1'),
+    region: text('region'),
     latitude: doublePrecision('latitude').notNull(),
     longitude: doublePrecision('longitude').notNull(),
     population: bigint('population', { mode: 'number' }).notNull(),
