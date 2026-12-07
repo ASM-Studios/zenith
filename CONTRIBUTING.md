@@ -40,7 +40,8 @@ Issue titles follow the same `type(scope): desc` convention.
 - Every PR must be reviewed and approved by another team member before merge.
 - Authors do not merge their own PR without approval.
 - CI must be green.
-- A PR too big to review is split: open one sub-issue of the original issue per sub-PR, name each branch after its sub-issue and close it with `Closes #<sub-issue>`. The parent issue is only mentioned (`Part of #<issue>`). Too big means more than 1000 changed lines (added plus removed, lockfiles and Drizzle output excluded) or a created or grown code file above 200 lines.
+- Each file has one reason to change, whatever its line count.
+- A PR is one topic a reviewer can judge as a whole, about 200 to 500 changed lines. One PR closes one issue, sized like the PR. Group small related changes under it; split unrelated topics or larger work: open one sub-issue of the original issue per sub-PR, name each branch after its sub-issue and close it with `Closes #<sub-issue>`. The parent issue is only mentioned (`Part of #<issue>`).
 
 ### Review before commit (Claude Code)
 

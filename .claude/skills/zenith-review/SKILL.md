@@ -15,13 +15,13 @@ A review finds the defects a merge would ship: wrong behaviour, leaked secrets, 
 3. **Read the whole diff, then the code around it.** Use `git diff <merge-base>..HEAD`, file by file. For each changed function, open its callers and callees. Done when every changed file has been read and every changed public name (export, route, config key, env var, DB column) has been traced to all its users with `git grep`.
 4. **Hunt by category** (see Checklist). Write each suspicion down with its file and line.
 5. **Verify each suspicion.** Prove it with the code path, a quick test (`python3 .claude/scripts/check_summary.py` in the worktree prints only failures and coverage gaps), a runtime run (`python3 .claude/scripts/smoke.py`) or `python3 .claude/hooks/ci_local.py` (Docker or Node 24, any platform; see `zenith-pr`, Where to run). Mark each finding **Confirmed** (reproduced or follows from the code without assumptions) or **Plausible** (depends on an assumption you name). Drop the ones you disproved, and consult the advisor on a finding whose severity (Blocker or Major) stays unclear. Done when every remaining finding has a concrete failure scenario.
-6. **Check the conventions** against `zenith-pr` (Naming, Descriptions, Style, Attribution, file size and SRP). A PR whose work depends on an unmerged branch must target that branch, not `dev`, and the stack must be rebased onto `dev`: a PR into `dev` that repeats the commits of another open PR, or a branch behind `origin/dev`, is a Major finding. A broken convention is a finding of its own, ranked below the bugs.
+6. **Check the conventions** against `zenith-pr` (Naming, Descriptions, Style, Attribution, Splitting). A file the PR creates or gives a new responsibility that has more than one reason to change is a **Major** finding naming the pieces. A PR is a **Major** finding only when it mixes unrelated topics or passes 500 changed lines with a clean split available; never ask to split related small changes. A PR whose work depends on an unmerged branch must target that branch, not `dev`, and the stack must be rebased onto `dev`: a PR into `dev` that repeats the commits of another open PR, or a branch behind `origin/dev`, is a Major finding. A broken convention is a finding of its own, ranked below the bugs.
 7. **Report** (see Report). Post comments on GitHub only when the user says go.
 8. **Summarize for the PR comment** (see Summary). Always the last step: hand the user something short enough to paste as a review comment, not the full report.
 
 ## Self-review before a commit
 
-`zenith-pr` runs this skill on your own staged work, so steps 1 and 2 change: review `git diff --cached` in the current checkout (no worktree), and read the issue instead of a PR body. The staged diff is the one left after the simplify pass of `zenith-pr`, so review it as it will be committed. Steps 3 to 6 and the Report stay. Fix each Blocker and Major finding, restage and review again. When none is left, write the report and record it:
+`zenith-pr` runs this skill on your own staged work, so steps 1 and 2 change: review `git diff --cached` in the current checkout (no worktree), and read the issue instead of a PR body. The staged diff is the one left after the simplify pass of `zenith-pr`, so review it as it will be committed. Judge Splitting on the whole PR: the staged diff plus the branch's commits above its base. Steps 3 to 6 and the Report stay. Fix each Blocker and Major finding, restage and review again. When none is left, write the report and record it:
 
 1. `python3 .claude/hooks/review_stamp.py template` prints the header for the staged tree: its `Tree:` hash, a `Verdict:` line and every staged file under `Files reviewed:`.
 2. Save it to a scratch file, set the verdict to `merge`, and list the remaining Minor findings after `Findings:`, one per line in the Report format.
@@ -50,7 +50,7 @@ Lead with the verdict: **merge**, **merge after fixes** or **needs rework**, in 
   Fix: the smallest change that removes it
 ```
 
-Severity: **Blocker** (leaked secret, data loss, crash, broken contract), **Major** (wrong behaviour on a realistic path), **Minor** (edge case, missing test, convention). End with one line on what you did not check (no Docker run, a client not built). No em dash anywhere in the report or summary (see `zenith-pr` Style), template line included.
+Severity: **Blocker** (leaked secret, data loss, crash, broken contract), **Major** (wrong behaviour on a realistic path, a missed split), **Minor** (edge case, missing test, convention). End with one line on what you did not check (no Docker run, a client not built). No em dash anywhere in the report or summary (see `zenith-pr` Style), template line included.
 
 ## Summary
 

@@ -29,7 +29,7 @@ The lead fills this brief for each part of a delegated PR and gives it to one su
 ## Rules
 
 - No comments or docstrings.
-- Files stay at most 200 lines, one responsibility per file.
+- One responsibility per file: one reason to change.
 - Tests never reach the network; external APIs are mocked.
 - No em dash in anything you write.
 - No commits.
