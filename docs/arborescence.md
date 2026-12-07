@@ -54,7 +54,7 @@ zenith/
 │       ├── src/
 │       │   ├── ephemeris/                # Sun, Moon, twilights (Astronomy Engine)
 │       │   ├── indicator/                # stargazing indicator
-│       │   ├── constellations/           # visibility, sky map projection
+│       │   ├── constellations/           # visibility, sky map projection, data/ (star catalog, constellation lines)
 │       │   ├── types/                    # shared types (HourlyForecast…)
 │       │   └── index.ts
 │       ├── package.json
@@ -79,8 +79,8 @@ zenith/
 │       ├── package.json
 │       └── tsconfig.json
 │
-├── data/                                 # star catalog, constellation lines, light pollution extract, demo data
-├── scripts/                              # light pollution atlas preprocessing (Python)
+├── data/                                 # light pollution extract, demo data
+├── scripts/                              # light pollution atlas and sky catalog preprocessing (Python)
 ├── docs/                                 # technical and user documentation
 │
 ├── .github/
