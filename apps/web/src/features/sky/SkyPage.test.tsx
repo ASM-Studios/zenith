@@ -3,9 +3,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { renderRoute } from '../../test/render-route.tsx';
 import { json, stubApi } from '../../test/stub-api.ts';
 import { i18nFor } from '../../i18n/i18n.ts';
-import { formatDateTime } from '../ephemeris/ephemeris-format.ts';
+import { formatClock, formatDateTime } from '../ephemeris/ephemeris-format.ts';
 import { writeStoredFavorites } from '../locations/favorites-storage.ts';
 import { constellationName } from './constellation-name.ts';
+import { fromLocalInputValue } from './sky-instant.ts';
 
 const paris = { latitude: 48.85, longitude: 2.35 };
 const evening = new Date('2026-03-20T20:00:00Z');
@@ -81,6 +82,27 @@ describe('sky page', () => {
     expect(document.querySelector('.sky-map__label')?.textContent).toBe('Orion');
     fireEvent.click(orion);
     expect(document.querySelector('.sky-map__label')).toBeNull();
+  });
+
+  test('moves the time input to the best time of a constellation not on the map', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('region', { name: 'Visible constellations' });
+    const before = timeInput().value;
+    const [button] = screen.getAllByRole('button', { name: /^Show / });
+    const row = button?.closest('tr') ?? null;
+    const bestTimeCell = row?.querySelectorAll('td')[1];
+    if (button === undefined || row === null || bestTimeCell === undefined) {
+      throw new Error('No constellation row off the map');
+    }
+
+    fireEvent.click(button);
+
+    const shown = fromLocalInputValue(timeInput().value, 'Europe/Paris');
+    if (shown === null) throw new Error('The time input holds no valid instant');
+    expect(timeInput().value).not.toBe(before);
+    expect(formatClock(shown, 'en', 'Europe/Paris')).toBe(bestTimeCell.textContent);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(row.textContent).toContain('Visible now');
   });
 
   test('names the constellation under the pointer', async () => {

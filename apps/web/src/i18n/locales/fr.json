@@ -300,7 +300,9 @@
       "altitude": "Hauteur",
       "range": "{{from}} à {{to}}",
       "highlight": "Mettre en évidence {{name}}",
-      "highlighted": "{{name}} est mise en évidence."
+      "highlighted": "{{name}} est mise en évidence.",
+      "visibleNow": "Visible maintenant",
+      "jumpTo": "Afficher {{name}} à {{time}}"
     }
   }
 }

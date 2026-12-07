@@ -2,6 +2,8 @@ import { type GeoPoint, observingNight, skyMap, visibleConstellations } from '@z
 import { useMemo, useState } from 'react';
 import { placeTimeZone } from '../ephemeris/place-time-zone.ts';
 import { ConstellationList } from './ConstellationList.tsx';
+import { linesByConstellation } from './constellation-lines.ts';
+import { selectConstellation } from './constellation-selection.ts';
 import { SkyMap } from './SkyMap.tsx';
 import { SkyMapLegend } from './SkyMapLegend.tsx';
 import { SkyTimeControl } from './SkyTimeControl.tsx';
@@ -33,7 +35,12 @@ export function SkyView({ location, now }: Props) {
     [latitude, longitude, nightFrom, nightTo],
   );
   const shown = visibilities.some(({ constellation }) => constellation === highlighted) ? highlighted : null;
-  const toggle = (constellation: string) => setHighlighted(shown === constellation ? null : constellation);
+  const onMap = useMemo(() => new Set(linesByConstellation(map).keys()), [map]);
+  const select = (constellation: string) => {
+    const selection = selectConstellation({ constellation, highlighted: shown, onMap, visibilities });
+    setHighlighted(selection.highlighted);
+    if (selection.instant !== undefined) setChosen(selection.instant);
+  };
   return (
     <>
       <SkyTimeControl instant={instant} timeZone={timeZone} onChange={setChosen} onNow={() => setChosen(null)} />
@@ -44,7 +51,7 @@ export function SkyView({ location, now }: Props) {
         highlighted={shown}
         hovered={hovered}
         onHover={setHovered}
-        onSelect={toggle}
+        onSelect={select}
       />
       <SkyMapLegend map={map} magnitudeLimit={MAGNITUDE_LIMIT} />
       <ConstellationList
@@ -52,7 +59,8 @@ export function SkyView({ location, now }: Props) {
         visibilities={visibilities}
         timeZone={timeZone}
         highlighted={shown}
-        onToggle={toggle}
+        onMap={onMap}
+        onSelect={select}
         hovered={hovered}
         onHover={setHovered}
       />

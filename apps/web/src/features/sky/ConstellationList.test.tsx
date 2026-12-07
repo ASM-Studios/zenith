@@ -21,7 +21,7 @@ const orion: ConstellationVisibility = {
 const cygnus: ConstellationVisibility = { ...orion, constellation: 'Cyg', altitude: 30, direction: 'NW' };
 
 function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}) {
-  const onToggle = vi.fn<(constellation: string) => void>();
+  const onSelect = vi.fn<(constellation: string) => void>();
   const onHover = vi.fn<(constellation: string | null) => void>();
   render(
     <I18nextProvider i18n={i18nFor('en')}>
@@ -30,14 +30,15 @@ function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}
         visibilities={[orion, cygnus]}
         timeZone="Europe/Paris"
         highlighted={null}
-        onToggle={onToggle}
         hovered={null}
+        onMap={new Set<string>()}
+        onSelect={onSelect}
         onHover={onHover}
         {...props}
       />
     </I18nextProvider>,
   );
-  return { onToggle, onHover };
+  return { onSelect, onHover };
 }
 
 describe('constellation list', () => {
@@ -61,26 +62,24 @@ describe('constellation list', () => {
   });
 
   test('asks to highlight a constellation with a toggle button', () => {
-    const { onToggle } = renderList({ highlighted: 'Cyg' });
+    const { onSelect } = renderList({ highlighted: 'Cyg', onMap: new Set(['Ori', 'Cyg']) });
 
     const orionToggle = screen.getByRole('button', { name: 'Highlight Orion' });
     expect(orionToggle.getAttribute('aria-pressed')).toBe('false');
     expect(screen.getByRole('button', { name: 'Highlight Cygnus' }).getAttribute('aria-pressed')).toBe('true');
 
     fireEvent.click(orionToggle);
-    expect(onToggle).toHaveBeenCalledWith('Ori');
+    expect(onSelect).toHaveBeenCalledWith('Ori');
   });
 
-  test('reports the hovered row', () => {
-    const { onHover } = renderList();
+  test('badges only the constellations drawn on the map', () => {
+    renderList({ onMap: new Set(['Cyg']) });
 
-    const [, orionRow] = screen.getAllByRole('row');
-    if (orionRow === undefined) throw new Error('Orion has no row');
-    fireEvent.pointerEnter(orionRow);
-    expect(onHover).toHaveBeenLastCalledWith('Ori');
-
-    fireEvent.pointerLeave(orionRow);
-    expect(onHover).toHaveBeenLastCalledWith(null);
+    const badged = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) => row.querySelector('.sky-constellations__now')?.textContent ?? null);
+    expect(badged).toEqual([null, 'Visible now']);
   });
 
   test('marks the hovered row', () => {
