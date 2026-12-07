@@ -7,7 +7,6 @@ type Props = {
   lines: readonly SkyMapLine[];
   highlighted: boolean;
   hovered: boolean;
-  dimmed: boolean;
   onHover: (constellation: string | null) => void;
   onSelect: (constellation: string) => void;
 };
@@ -15,17 +14,12 @@ type Props = {
 const lineKey = (line: SkyMapLine): string =>
   `${line.constellation} ${line.from.x} ${line.from.y} ${line.to.x} ${line.to.y}`;
 
-const figureClassName = (highlighted: boolean, hovered: boolean, dimmed: boolean): string =>
-  [
-    'sky-map__figure',
-    highlighted ? 'sky-map__figure--highlighted' : null,
-    hovered ? 'sky-map__figure--hovered' : null,
-    dimmed ? 'sky-map__figure--dimmed' : null,
-  ]
+const figureClassName = (highlighted: boolean, hovered: boolean): string =>
+  ['sky-map__figure', highlighted ? 'sky-map__figure--highlighted' : null, hovered ? 'sky-map__figure--hovered' : null]
     .filter((name) => name !== null)
     .join(' ');
 
-export function ConstellationFigure({ constellation, lines, highlighted, hovered, dimmed, onHover, onSelect }: Props) {
+export function ConstellationFigure({ constellation, lines, highlighted, hovered, onHover, onSelect }: Props) {
   const segments = lines.map((line) => ({
     key: lineKey(line),
     from: svgCoordinates(line.from),
@@ -33,7 +27,7 @@ export function ConstellationFigure({ constellation, lines, highlighted, hovered
   }));
   return (
     <g
-      className={figureClassName(highlighted, hovered, dimmed)}
+      className={figureClassName(highlighted, hovered)}
       data-constellation={constellation}
       onPointerEnter={() => onHover(constellation)}
       onPointerLeave={() => onHover(null)}

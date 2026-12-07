@@ -96,10 +96,6 @@
   stroke-width: 2;
 }
 
-.sky-map__figure--dimmed {
-  opacity: 0.2;
-}
-
 .sky-map__hit {
   stroke: transparent;
   stroke-width: 20;

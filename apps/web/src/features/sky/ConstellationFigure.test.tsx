@@ -10,7 +10,7 @@ const orionLines: readonly SkyMapLine[] = [
   { constellation: 'Ori', from: { x: 0.5, y: 0.25 }, to: { x: -0.25, y: 0.5 } },
 ];
 
-type FigureState = { highlighted?: boolean; hovered?: boolean; dimmed?: boolean };
+type FigureState = { highlighted?: boolean; hovered?: boolean };
 
 function renderFigure(state: FigureState = {}) {
   const onHover = vi.fn<(constellation: string | null) => void>();
@@ -22,7 +22,6 @@ function renderFigure(state: FigureState = {}) {
         lines={orionLines}
         highlighted={state.highlighted ?? false}
         hovered={state.hovered ?? false}
-        dimmed={state.dimmed ?? false}
         onHover={onHover}
         onSelect={onSelect}
       />
@@ -65,14 +64,13 @@ describe('constellation figure', () => {
     expect(onSelect).toHaveBeenCalledExactlyOnceWith('Ori');
   });
 
-  test('marks the figure highlighted, hovered and dimmed', () => {
+  test('marks the figure highlighted and hovered', () => {
     const plain = renderFigure().figure;
     expect(plain.getAttribute('class')).toBe('sky-map__figure');
     cleanup();
 
-    const marked = renderFigure({ highlighted: true, hovered: true, dimmed: true }).figure;
+    const marked = renderFigure({ highlighted: true, hovered: true }).figure;
     expect(marked.classList).toContain('sky-map__figure--highlighted');
     expect(marked.classList).toContain('sky-map__figure--hovered');
-    expect(marked.classList).toContain('sky-map__figure--dimmed');
   });
 });

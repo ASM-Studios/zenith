@@ -14,18 +14,19 @@ type Props = {
   timeZone: string;
   highlighted: string | null;
   hovered: string | null;
-  dimmed: ReadonlySet<string>;
+  hidden: ReadonlySet<string>;
   onHover: (constellation: string | null) => void;
   onSelect: (constellation: string) => void;
 };
 
-export function SkyMap({ map, figures, instant, timeZone, highlighted, hovered, dimmed, onHover, onSelect }: Props) {
+export function SkyMap({ map, figures, instant, timeZone, highlighted, hovered, hidden, onHover, onSelect }: Props) {
   const { t, i18n } = useTranslation();
   const titleId = useId();
   const descId = useId();
   const moon = map.moon ? svgCoordinates(map.moon) : null;
   const highlightedName = highlighted === null ? null : constellationName(t, highlighted);
-  const labelled = hovered ?? highlighted;
+  const shown = hovered ?? highlighted;
+  const labelled = shown !== null && hidden.has(shown) ? null : shown;
   const labelledName = labelled === null ? null : constellationName(t, labelled);
   const labelPoint = labelled === null ? null : constellationLabelPoint(map, labelled);
   const label = labelPoint === null ? null : svgCoordinates(labelPoint);
@@ -46,18 +47,19 @@ export function SkyMap({ map, figures, instant, timeZone, highlighted, hovered, 
         </desc>
         <circle className="sky-map__sky" cx={SKY_MAP_VIEW.center} cy={SKY_MAP_VIEW.center} r={SKY_MAP_VIEW.radius} />
         <g className="sky-map__lines">
-          {[...figures].map(([constellation, lines]) => (
-            <ConstellationFigure
-              key={constellation}
-              constellation={constellation}
-              lines={lines}
-              highlighted={constellation === highlighted}
-              hovered={constellation === hovered}
-              dimmed={dimmed.has(constellation)}
-              onHover={onHover}
-              onSelect={onSelect}
-            />
-          ))}
+          {[...figures]
+            .filter(([constellation]) => !hidden.has(constellation))
+            .map(([constellation, lines]) => (
+              <ConstellationFigure
+                key={constellation}
+                constellation={constellation}
+                lines={lines}
+                highlighted={constellation === highlighted}
+                hovered={constellation === hovered}
+                onHover={onHover}
+                onSelect={onSelect}
+              />
+            ))}
         </g>
         <g className="sky-map__stars">
           {map.stars.map((star) => {

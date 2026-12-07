@@ -54,7 +54,7 @@ export function SkyView({ location, now }: Props) {
         timeZone={timeZone}
         highlighted={shown}
         hovered={hovered}
-        dimmed={hidden}
+        hidden={hidden}
         onHover={setHovered}
         onSelect={select}
       />

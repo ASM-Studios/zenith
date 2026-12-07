@@ -9,9 +9,9 @@ import { skyMapFixture, skyMapWithoutMoon } from './sky-map-fixture.ts';
 
 afterEach(cleanup);
 
-type Options = { highlighted?: string | null; hovered?: string | null; dimmed?: ReadonlySet<string> };
+type Options = { highlighted?: string | null; hovered?: string | null; hidden?: ReadonlySet<string> };
 
-function renderMap(map: SkyMapData, { highlighted = null, hovered = null, dimmed = new Set<string>() }: Options = {}) {
+function renderMap(map: SkyMapData, { highlighted = null, hovered = null, hidden = new Set<string>() }: Options = {}) {
   const onHover = vi.fn<(constellation: string | null) => void>();
   const onSelect = vi.fn<(constellation: string) => void>();
   const view = render(
@@ -23,7 +23,7 @@ function renderMap(map: SkyMapData, { highlighted = null, hovered = null, dimmed
         timeZone="Europe/Paris"
         highlighted={highlighted}
         hovered={hovered}
-        dimmed={dimmed}
+        hidden={hidden}
         onHover={onHover}
         onSelect={onSelect}
       />
@@ -87,12 +87,17 @@ describe('sky map', () => {
     expect(container.querySelector('desc')?.textContent).toContain('Orion is highlighted.');
   });
 
-  test('dims the hidden constellations', () => {
-    const { container } = renderMap(skyMapFixture, { dimmed: new Set(['Cyg']) });
+  test('leaves out the hidden constellations', () => {
+    const { container } = renderMap(skyMapFixture, { hidden: new Set(['Cyg']) });
 
-    const dimmedClass = 'sky-map__figure--dimmed';
-    expect(container.querySelector('[data-constellation="Cyg"]')?.classList.contains(dimmedClass)).toBe(true);
-    expect(container.querySelector('[data-constellation="Ori"]')?.classList.contains(dimmedClass)).toBe(false);
+    expect(container.querySelector('[data-constellation="Cyg"]')).toBeNull();
+    expect(container.querySelector('[data-constellation="Ori"]')).not.toBeNull();
+  });
+
+  test('does not name a hidden constellation', () => {
+    const { container } = renderMap(skyMapFixture, { hovered: 'Cyg', hidden: new Set(['Cyg']) });
+
+    expect(container.querySelector('.sky-map__label')).toBeNull();
   });
 
   test('reports the constellation under the pointer', () => {

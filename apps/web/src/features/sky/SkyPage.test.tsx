@@ -33,7 +33,7 @@ const firstFigure = () => {
   return figure;
 };
 const mapLabel = () => document.querySelector('.sky-map__label');
-const dimmedFigures = () => document.querySelectorAll('.sky-map__figure--dimmed');
+const drawnFigures = () => document.querySelectorAll('.sky-map__figure');
 const mapDescription = () => document.querySelector('.sky-map desc')?.textContent ?? '';
 
 describe('sky page', () => {
@@ -106,7 +106,7 @@ describe('sky page', () => {
     expect(row.textContent).toContain('Visible now');
   });
 
-  test('dims a constellation unchecked in the list', async () => {
+  test('removes a constellation unchecked in the list from the map', async () => {
     renderRoute('/en/sky');
     await screen.findByRole('region', { name: 'Visible constellations' });
     const [badge] = screen.getAllByText('Visible now');
@@ -116,24 +116,26 @@ describe('sky page', () => {
       .find((constellation) => constellationName(i18nFor('en').t, constellation) === name);
     if (name === null || code === undefined) throw new Error('No listed constellation on the map');
 
-    fireEvent.click(screen.getByRole('checkbox', { name: `Show ${name} on the map` }));
+    const checkbox = screen.getByRole('checkbox', { name: `Show ${name} on the map` });
 
-    const figure = document.querySelector(`[data-constellation="${code}"]`);
-    expect(figure?.classList.contains('sky-map__figure--dimmed')).toBe(true);
-    expect(dimmedFigures()).toHaveLength(1);
+    fireEvent.click(checkbox);
+    expect(document.querySelector(`[data-constellation="${code}"]`)).toBeNull();
+
+    fireEvent.click(checkbox);
+    expect(document.querySelector(`[data-constellation="${code}"]`)).not.toBeNull();
   });
 
   test('hides and shows every constellation on the map', async () => {
     renderRoute('/en/sky');
     await screen.findByRole('region', { name: 'Visible constellations' });
-    const figures = document.querySelectorAll('.sky-map__figure');
-    expect(figures.length).toBeGreaterThan(0);
+    const count = drawnFigures().length;
+    expect(count).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole('button', { name: 'Hide all' }));
-    expect(dimmedFigures()).toHaveLength(figures.length);
+    expect(drawnFigures()).toHaveLength(0);
 
     fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
-    expect(dimmedFigures()).toHaveLength(0);
+    expect(drawnFigures()).toHaveLength(count);
   });
 
   test('names the constellation under the pointer', async () => {
