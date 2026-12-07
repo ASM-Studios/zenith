@@ -123,6 +123,10 @@
       "loading": "Searching...",
       "empty": "No city found.",
       "error": "The city search failed, try again."
+    },
+    "picker": {
+      "label": "Place",
+      "other": "Other place"
     }
   },
   "ephemeris": {

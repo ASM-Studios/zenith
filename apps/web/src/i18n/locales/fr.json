@@ -123,6 +123,10 @@
       "loading": "Recherche...",
       "empty": "Aucune ville trouvée.",
       "error": "La recherche de ville a échoué, réessayez."
+    },
+    "picker": {
+      "label": "Lieu",
+      "other": "Autre lieu"
     }
   },
   "ephemeris": {

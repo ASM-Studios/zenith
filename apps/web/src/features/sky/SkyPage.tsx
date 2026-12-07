@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { useCurrentTime } from '../ephemeris/useCurrentTime.ts';
+import { FavoritePicker } from '../locations/FavoritePicker.tsx';
 import { useFavorites } from '../locations/useFavorites.ts';
 import { weatherLocation } from '../weather/weather-location.ts';
 import { SkyView } from './SkyView.tsx';
@@ -27,6 +28,7 @@ export function SkyPage() {
   return (
     <div className="weather-page">
       <h1>{t('sky.title', { name })}</h1>
+      <FavoritePicker favorites={favorites} location={location} />
       <SkyView location={location} now={now} />
     </div>
   );

@@ -62,6 +62,19 @@ describe('sky page', () => {
     expect(mapDescription()).toContain(formatDateTime(evening, 'en', 'Europe/Paris'));
   });
 
+  test('switches the sky to another favorite place', async () => {
+    writeStoredFavorites([
+      { id: 'f1', name: 'Paris', ...paris },
+      { id: 'f2', name: 'Lyon', latitude: 45.76, longitude: 4.84 },
+    ]);
+    renderRoute('/en/sky');
+    await screen.findByRole('heading', { level: 1, name: 'Sky over Paris' });
+
+    fireEvent.change(screen.getByLabelText('Place'), { target: { value: 'f2' } });
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Sky over Lyon' })).toBeTruthy();
+  });
+
   test('names an unnamed place by its coordinates', async () => {
     renderRoute('/en/sky?lat=48.85&lon=2.35');
 
