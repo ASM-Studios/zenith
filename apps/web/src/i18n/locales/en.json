@@ -287,6 +287,20 @@
       "moonUp": "The Moon is up, {{illumination}} lit.",
       "moonDown": "The Moon is below the horizon."
     },
-    "noLocation": "Choose a place to see its sky."
+    "noLocation": "Choose a place to see its sky.",
+    "constellations": {
+      "title": "Visible constellations",
+      "night": "Night from {{from}} to {{to}}, constellations at least 15° up.",
+      "noNight": "The sky does not get dark enough tonight.",
+      "none": "No constellation rises high enough tonight.",
+      "name": "Constellation",
+      "window": "Visible",
+      "bestTime": "Best time",
+      "direction": "Direction",
+      "altitude": "Altitude",
+      "range": "{{from}} to {{to}}",
+      "highlight": "Highlight {{name}}",
+      "highlighted": "{{name}} is highlighted."
+    }
   }
 }

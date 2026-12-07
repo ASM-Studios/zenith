@@ -62,6 +62,42 @@ describe('sky page', () => {
     expect(mapDescription()).toContain(formatDateTime(evening, 'en', 'Europe/Paris'));
   });
 
+  test('lists the constellations of the night and highlights one on the map', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('region', { name: 'Visible constellations' });
+
+    const orion = screen.getByRole('button', { name: 'Highlight Orion' });
+    fireEvent.click(orion);
+
+    expect(orion.getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelector('.sky-map__label')?.textContent).toBe('Orion');
+    fireEvent.click(orion);
+    expect(document.querySelector('.sky-map__label')).toBeNull();
+  });
+
+  test('drops the highlight of a constellation the new place does not list', async () => {
+    writeStoredFavorites([
+      { id: 'f1', name: 'Paris', ...paris },
+      { id: 'f2', name: 'Sydney', latitude: -33.87, longitude: 151.21 },
+    ]);
+    renderRoute('/en/sky');
+    await screen.findByRole('heading', { level: 1, name: 'Sky over Paris' });
+    fireEvent.click(screen.getByRole('button', { name: 'Highlight Cassiopeia' }));
+
+    fireEvent.change(screen.getByLabelText('Place'), { target: { value: 'f2' } });
+    await screen.findByRole('heading', { level: 1, name: 'Sky over Sydney' });
+
+    expect(screen.queryByRole('button', { name: 'Highlight Cassiopeia' })).toBeNull();
+    expect(mapDescription()).not.toContain('Cassiopeia');
+  });
+
+  test('says the sky does not get dark at a place in its midnight sun', async () => {
+    vi.setSystemTime(new Date('2026-06-21T22:00:00Z'));
+    renderRoute('/en/sky?lat=78.22&lon=15.65');
+
+    expect(await screen.findByText('The sky does not get dark enough tonight.')).toBeTruthy();
+  });
+
   test('switches the sky to another favorite place', async () => {
     writeStoredFavorites([
       { id: 'f1', name: 'Paris', ...paris },

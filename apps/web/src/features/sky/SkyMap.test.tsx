@@ -8,10 +8,10 @@ import { skyMapFixture, skyMapWithoutMoon } from './sky-map-fixture.ts';
 
 afterEach(cleanup);
 
-function renderMap(map: SkyMapData) {
+function renderMap(map: SkyMapData, highlighted: string | null = null) {
   return render(
     <I18nextProvider i18n={i18nFor('en')}>
-      <SkyMap map={map} instant={new Date('2026-12-07T21:00:00Z')} timeZone="Europe/Paris" />
+      <SkyMap map={map} instant={new Date('2026-12-07T21:00:00Z')} timeZone="Europe/Paris" highlighted={highlighted} />
     </I18nextProvider>,
   );
 }
@@ -45,5 +45,20 @@ describe('sky map', () => {
     const starCount = `with ${skyMapFixture.stars.length} stars`;
     const image = screen.getByRole('img', { name: new RegExp(`^Sky map Sky at .+ ${starCount}`) });
     expect(image.querySelector('desc')?.textContent).toContain(starCount);
+  });
+
+  test('thickens and names the highlighted constellation on the map', () => {
+    const { container } = renderMap(skyMapFixture, 'Ori');
+
+    expect(container.querySelectorAll('.sky-map__line--highlighted')).toHaveLength(1);
+    expect(container.querySelector('.sky-map__label')?.textContent).toBe('Orion');
+    expect(container.querySelector('desc')?.textContent).toContain('Orion is highlighted.');
+  });
+
+  test('marks no line and draws no label without a highlight', () => {
+    const { container } = renderMap(skyMapFixture);
+
+    expect(container.querySelector('.sky-map__line--highlighted')).toBeNull();
+    expect(container.querySelector('.sky-map__label')).toBeNull();
   });
 });
