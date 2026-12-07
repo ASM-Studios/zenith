@@ -4,3 +4,7 @@ export * from './city-detail.ts';
 export * from './countries.ts';
 export * from './country-names.ts';
 export * from './query.ts';
+export * from './city-pack-decode.ts';
+export * from './normalize.ts';
+export * from './trigram.ts';
+export * from './rank.ts';

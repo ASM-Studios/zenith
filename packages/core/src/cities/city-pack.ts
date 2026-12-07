@@ -10,6 +10,8 @@ export type PackCity = {
   population: number;
 };
 
+export type LocalCity = PackCity & { country: CountryCode };
+
 export type PackedCity = [
   id: number,
   name: string,

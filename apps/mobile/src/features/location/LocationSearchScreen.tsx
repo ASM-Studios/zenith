@@ -9,6 +9,7 @@ import { PrimaryButton } from '../../components/PrimaryButton.tsx';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import { locateDevice } from './device-location.ts';
 import { searchCities } from './city-search.ts';
+import { createLocalCities } from './local-cities.ts';
 import { CountryPicker } from './CountryPicker.tsx';
 import type { Place, PlaceResult } from './place.ts';
 import { usePlace } from './PlaceProvider.tsx';
@@ -16,6 +17,7 @@ import { createSelectedCountryStore } from './selected-country.ts';
 
 const locale = Intl.DateTimeFormat().resolvedOptions().locale;
 const countryStore = createSelectedCountryStore(AsyncStorage, locale);
+const localCities = createLocalCities(AsyncStorage, api);
 const fallbackCountry = defaultCountry(locale);
 const searchDebounceMs = 300;
 
@@ -60,12 +62,16 @@ export function LocationSearchScreen() {
   }, []);
 
   useEffect(() => {
+    void localCities.keep(country).catch(() => undefined);
+  }, [country]);
+
+  useEffect(() => {
     if (!searching) {
       return undefined;
     }
     let current = true;
     const timer = setTimeout(() => {
-      searchCities(api, query, country)
+      searchCities(api, query, country, localCities)
         .then((results) => current && setOutcome({ query, country, results, failed: false }))
         .catch(() => current && setOutcome({ query, country, results: [], failed: true }));
     }, searchDebounceMs);

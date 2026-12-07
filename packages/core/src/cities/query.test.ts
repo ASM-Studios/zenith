@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { citySearchPath, isCityQuery } from './query.ts';
+import { cityPackPath, citySearchPath, isCityQuery } from './query.ts';
 
 describe('citySearchPath', () => {
   it('encodes the trimmed query alone', () => {
@@ -15,5 +15,12 @@ describe('isCityQuery', () => {
   it('needs two characters after trimming', () => {
     expect(isCityQuery(' a ')).toBe(false);
     expect(isCityQuery('ab')).toBe(true);
+  });
+});
+
+describe('cityPackPath', () => {
+  it('points to the pack of the encoded country', () => {
+    expect(cityPackPath('FR')).toBe('/api/cities/pack/FR');
+    expect(cityPackPath('a/b')).toBe('/api/cities/pack/a%2Fb');
   });
 });

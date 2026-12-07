@@ -11,3 +11,7 @@ export function citySearchPath(query: string, country?: CountryCode): string {
   if (country) params.push(`country=${encodeURIComponent(country)}`);
   return `/api/cities?${params.join('&')}`;
 }
+
+export function cityPackPath(country: CountryCode): string {
+  return `/api/cities/pack/${encodeURIComponent(country)}`;
+}
