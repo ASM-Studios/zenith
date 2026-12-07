@@ -1,4 +1,5 @@
 export const paris = { latitude: 48.8566, longitude: 2.3522 };
+export const sydney = { latitude: -33.8688, longitude: 151.2093 };
 export const tromso = { latitude: 69.65, longitude: 18.96 };
 export const equatorOrigin = { latitude: 0, longitude: 0 };
 
