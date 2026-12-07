@@ -110,6 +110,12 @@
   dominant-baseline: central;
 }
 
+.sky-constellations__filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
 .sky-constellations table {
   width: 100%;
   border-collapse: collapse;

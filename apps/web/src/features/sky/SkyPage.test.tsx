@@ -33,6 +33,7 @@ const firstFigure = () => {
   return figure;
 };
 const mapLabel = () => document.querySelector('.sky-map__label');
+const dimmedFigures = () => document.querySelectorAll('.sky-map__figure--dimmed');
 const mapDescription = () => document.querySelector('.sky-map desc')?.textContent ?? '';
 
 describe('sky page', () => {
@@ -88,9 +89,9 @@ describe('sky page', () => {
     renderRoute('/en/sky');
     await screen.findByRole('region', { name: 'Visible constellations' });
     const before = timeInput().value;
-    const [button] = screen.getAllByRole('button', { name: /^Show / });
+    const [button] = screen.getAllByRole('button', { name: /^Show .+ at / });
     const row = button?.closest('tr') ?? null;
-    const bestTimeCell = row?.querySelectorAll('td')[1];
+    const bestTimeCell = row?.querySelectorAll('td')[2];
     if (button === undefined || row === null || bestTimeCell === undefined) {
       throw new Error('No constellation row off the map');
     }
@@ -103,6 +104,36 @@ describe('sky page', () => {
     expect(formatClock(shown, 'en', 'Europe/Paris')).toBe(bestTimeCell.textContent);
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(row.textContent).toContain('Visible now');
+  });
+
+  test('dims a constellation unchecked in the list', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('region', { name: 'Visible constellations' });
+    const [badge] = screen.getAllByText('Visible now');
+    const name = badge?.closest('th')?.querySelector('button')?.textContent ?? null;
+    const code = [...document.querySelectorAll('.sky-map__figure')]
+      .map((figure) => figure.getAttribute('data-constellation') ?? '')
+      .find((constellation) => constellationName(i18nFor('en').t, constellation) === name);
+    if (name === null || code === undefined) throw new Error('No listed constellation on the map');
+
+    fireEvent.click(screen.getByRole('checkbox', { name: `Show ${name} on the map` }));
+
+    const figure = document.querySelector(`[data-constellation="${code}"]`);
+    expect(figure?.classList.contains('sky-map__figure--dimmed')).toBe(true);
+    expect(dimmedFigures()).toHaveLength(1);
+  });
+
+  test('hides and shows every constellation on the map', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('region', { name: 'Visible constellations' });
+    const figures = document.querySelectorAll('.sky-map__figure');
+    expect(figures.length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hide all' }));
+    expect(dimmedFigures()).toHaveLength(figures.length);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+    expect(dimmedFigures()).toHaveLength(0);
   });
 
   test('names the constellation under the pointer', async () => {

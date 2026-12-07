@@ -9,11 +9,23 @@ type Props = {
   highlighted: boolean;
   hovered: boolean;
   onMap: boolean;
+  drawn: boolean;
+  onToggleHidden: (constellation: string) => void;
   onSelect: (constellation: string) => void;
   onHover: (constellation: string | null) => void;
 };
 
-export function ConstellationRow({ visibility, timeZone, highlighted, hovered, onMap, onSelect, onHover }: Props) {
+export function ConstellationRow({
+  visibility,
+  timeZone,
+  highlighted,
+  hovered,
+  onMap,
+  drawn,
+  onToggleHidden,
+  onSelect,
+  onHover,
+}: Props) {
   const { t, i18n } = useTranslation();
   const { constellation, window, bestTime, direction, altitude } = visibility;
   const clock = (instant: Date) => formatClock(instant, i18n.language, timeZone);
@@ -28,6 +40,14 @@ export function ConstellationRow({ visibility, timeZone, highlighted, hovered, o
       onPointerEnter={() => onHover(constellation)}
       onPointerLeave={() => onHover(null)}
     >
+      <td>
+        <input
+          type="checkbox"
+          checked={drawn}
+          aria-label={t('sky.constellations.showOnMap', { name })}
+          onChange={() => onToggleHidden(constellation)}
+        />
+      </td>
       <th scope="row">
         <button type="button" aria-pressed={highlighted} aria-label={label} onClick={() => onSelect(constellation)}>
           {name}

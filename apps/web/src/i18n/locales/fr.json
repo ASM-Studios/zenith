@@ -302,7 +302,11 @@
       "highlight": "Mettre en évidence {{name}}",
       "highlighted": "{{name}} est mise en évidence.",
       "visibleNow": "Visible maintenant",
-      "jumpTo": "Afficher {{name}} à {{time}}"
+      "jumpTo": "Afficher {{name}} à {{time}}",
+      "showAll": "Tout afficher",
+      "hideAll": "Tout masquer",
+      "onMap": "Carte",
+      "showOnMap": "Afficher {{name}} sur la carte"
     }
   }
 }

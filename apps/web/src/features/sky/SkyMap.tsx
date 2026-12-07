@@ -14,6 +14,7 @@ type Props = {
   timeZone: string;
   highlighted: string | null;
   hovered: string | null;
+  dimmed: ReadonlySet<string>;
   onHover: (constellation: string | null) => void;
   onSelect: (constellation: string) => void;
 };
@@ -23,7 +24,7 @@ const coordinates = (point: SkyPoint, scale = 1): { x: string; y: string } => {
   return { x: x.toFixed(1), y: y.toFixed(1) };
 };
 
-export function SkyMap({ map, instant, timeZone, highlighted, hovered, onHover, onSelect }: Props) {
+export function SkyMap({ map, instant, timeZone, highlighted, hovered, dimmed, onHover, onSelect }: Props) {
   const { t, i18n } = useTranslation();
   const titleId = useId();
   const descId = useId();
@@ -58,7 +59,7 @@ export function SkyMap({ map, instant, timeZone, highlighted, hovered, onHover, 
               lines={lines}
               highlighted={constellation === highlighted}
               hovered={constellation === hovered}
-              dimmed={false}
+              dimmed={dimmed.has(constellation)}
               onHover={onHover}
               onSelect={onSelect}
             />

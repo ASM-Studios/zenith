@@ -19,6 +19,7 @@ const orion: ConstellationVisibility = {
 function renderRow(props: Partial<Parameters<typeof ConstellationRow>[0]> = {}) {
   const onSelect = vi.fn<(constellation: string) => void>();
   const onHover = vi.fn<(constellation: string | null) => void>();
+  const onToggleHidden = vi.fn<(constellation: string) => void>();
   render(
     <I18nextProvider i18n={i18nFor('en')}>
       <table>
@@ -29,6 +30,8 @@ function renderRow(props: Partial<Parameters<typeof ConstellationRow>[0]> = {}) 
             highlighted={false}
             hovered={false}
             onMap={true}
+            drawn={true}
+            onToggleHidden={onToggleHidden}
             onSelect={onSelect}
             onHover={onHover}
             {...props}
@@ -37,7 +40,7 @@ function renderRow(props: Partial<Parameters<typeof ConstellationRow>[0]> = {}) 
       </table>
     </I18nextProvider>,
   );
-  return { onSelect, onHover };
+  return { onSelect, onHover, onToggleHidden };
 }
 
 describe('constellation row', () => {
@@ -64,6 +67,19 @@ describe('constellation row', () => {
     expect(button.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(button);
     expect(onSelect).toHaveBeenCalledWith('Ori');
+  });
+
+  test('unchecks a constellation to hide it', () => {
+    const { onToggleHidden } = renderRow({ drawn: true });
+
+    const checkbox = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Show Orion on the map' });
+    expect(checkbox.checked).toBe(true);
+    fireEvent.click(checkbox);
+    expect(onToggleHidden).toHaveBeenCalledWith('Ori');
+
+    cleanup();
+    renderRow({ drawn: false });
+    expect(screen.getByRole<HTMLInputElement>('checkbox', { name: 'Show Orion on the map' }).checked).toBe(false);
   });
 
   test('reports the hovered row', () => {

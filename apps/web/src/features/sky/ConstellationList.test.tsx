@@ -23,6 +23,9 @@ const cygnus: ConstellationVisibility = { ...orion, constellation: 'Cyg', altitu
 function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}) {
   const onSelect = vi.fn<(constellation: string) => void>();
   const onHover = vi.fn<(constellation: string | null) => void>();
+  const onToggleHidden = vi.fn<(constellation: string) => void>();
+  const onShowAll = vi.fn<() => void>();
+  const onHideAll = vi.fn<() => void>();
   render(
     <I18nextProvider i18n={i18nFor('en')}>
       <ConstellationList
@@ -32,13 +35,17 @@ function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}
         highlighted={null}
         hovered={null}
         onMap={new Set<string>()}
+        hidden={new Set<string>()}
+        onToggleHidden={onToggleHidden}
+        onShowAll={onShowAll}
+        onHideAll={onHideAll}
         onSelect={onSelect}
         onHover={onHover}
         {...props}
       />
     </I18nextProvider>,
   );
-  return { onSelect, onHover };
+  return { onSelect, onHover, onToggleHidden, onShowAll, onHideAll };
 }
 
 describe('constellation list', () => {
@@ -50,8 +57,8 @@ describe('constellation list', () => {
       .slice(1)
       .map((row) => [...row.children].map((cell) => cell.textContent));
     expect(cells).toEqual([
-      ['Orion', '08:00 PM to 05:00 AM', '01:10 AM', 'S', '41.6°'],
-      ['Cygnus', '08:00 PM to 05:00 AM', '01:10 AM', 'NW', '30°'],
+      ['', 'Orion', '08:00 PM to 05:00 AM', '01:10 AM', 'S', '41.6°'],
+      ['', 'Cygnus', '08:00 PM to 05:00 AM', '01:10 AM', 'NW', '30°'],
     ]);
   });
 
@@ -82,6 +89,26 @@ describe('constellation list', () => {
     expect(badged).toEqual([null, 'Visible now']);
   });
 
+  test('shows and hides every constellation', () => {
+    const { onShowAll, onHideAll } = renderList();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+    expect(onShowAll).toHaveBeenCalledOnce();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hide all' }));
+    expect(onHideAll).toHaveBeenCalledOnce();
+  });
+
+  test('checks only the constellations not hidden', () => {
+    const { onToggleHidden } = renderList({ hidden: new Set(['Cyg']) });
+
+    const checked = screen.getAllByRole<HTMLInputElement>('checkbox').map((checkbox) => checkbox.checked);
+    expect(checked).toEqual([true, false]);
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Show Cygnus on the map' }));
+    expect(onToggleHidden).toHaveBeenCalledWith('Cyg');
+  });
+
   test('marks the hovered row', () => {
     renderList({ hovered: 'Cyg' });
 
@@ -94,6 +121,7 @@ describe('constellation list', () => {
 
     expect(screen.getByText('No constellation rises high enough tonight.')).toBeTruthy();
     expect(screen.queryByRole('table')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
   });
 
   test('says so when the sky never gets dark', () => {
