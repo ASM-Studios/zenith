@@ -1,0 +1,7 @@
+CA.10	Quebec	Quebec	6115047
+DE.02	Bavaria	Bavaria	2951839
+ES.56	Catalonia	Catalonia	3336901
+FR.11	Île-de-France	Ile-de-France	3012874
+US.MA	Massachusetts	Massachusetts	6254926
+US.MO	Missouri	Missouri	4398678
+malformed line without tabs

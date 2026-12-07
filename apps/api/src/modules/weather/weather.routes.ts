@@ -3,7 +3,8 @@ import type { FastifyPluginAsync } from 'fastify';
 import { preferredProviderIds } from './weather.preferences.ts';
 import type { SourcePreferencesLookup } from './weather.source-preferences.ts';
 import { readingBody, sendWeatherError } from './weather.replies.ts';
-import { describeIssues, weatherQuery } from './weather.schema.ts';
+import { describeIssues } from '../../lib/zod-issues.ts';
+import { weatherQuery } from './weather.schema.ts';
 import { WEATHER_ROUTE_PATHS, type WeatherService } from '@zenith/weather';
 
 export interface WeatherRoutesOptions {

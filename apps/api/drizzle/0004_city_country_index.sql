@@ -1,0 +1,1 @@
+CREATE INDEX "city_country_code_idx" ON "city" USING btree ("country_code");

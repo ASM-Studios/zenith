@@ -1,5 +1,7 @@
 import { type SubmitEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { FavoriteInput } from '../../api/locations.ts';
+import { CitySearch } from './CitySearch.tsx';
 import { LocationField } from './LocationField.tsx';
 import { getDevicePosition, PositionError } from './device-position.ts';
 import { parseLocationFields } from './location-input.ts';
@@ -43,6 +45,17 @@ export function AddLocationForm() {
     }
   }
 
+  async function save(input: FavoriteInput) {
+    try {
+      await add(input);
+      setError(null);
+      return true;
+    } catch {
+      setError('generic');
+      return false;
+    }
+  }
+
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const parsed = parseLocationFields(fields);
@@ -50,18 +63,17 @@ export function AddLocationForm() {
       setError(parsed.error);
       return;
     }
-    try {
-      await add(parsed.value);
+    if (await save(parsed.value)) {
       setFields(emptyFields);
-      setError(null);
-    } catch {
-      setError('generic');
     }
   }
 
   return (
     <form className="locations-form" onSubmit={(event) => void submit(event)} noValidate>
       <h2>{t('locations.form.title')}</h2>
+      <CitySearch
+        onPick={(city) => void save({ name: city.name, latitude: city.latitude, longitude: city.longitude })}
+      />
       <LocationField label={t('locations.form.name')} value={fields.name} onChange={change('name')} />
       <div className="locations-form__row">
         <LocationField

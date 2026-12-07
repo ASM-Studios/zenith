@@ -15,6 +15,27 @@
       "when": 1795526987691,
       "tag": "0001_locations_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796216818882,
+      "tag": "0002_cities",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796633564649,
+      "tag": "0003_city_region",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796633740669,
+      "tag": "0004_city_country_index",
+      "breakpoints": true
     }
   ]
 }

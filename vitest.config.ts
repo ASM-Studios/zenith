@@ -43,6 +43,7 @@ export default defineConfig({
         'apps/api/src/server.ts',
         'apps/api/src/worker.ts',
         'apps/api/src/db/migrate.ts',
+        'apps/api/src/db/seed-*.ts',
         'apps/api/src/db/schema/**',
         'apps/web/src/main.tsx',
         'apps/mobile/src/**/*.tsx',
