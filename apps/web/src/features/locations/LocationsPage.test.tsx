@@ -17,6 +17,10 @@ afterEach(() => {
   clearGeolocation();
 });
 
+function brokenGetCurrentPosition(): never {
+  throw new Error('broken geolocation');
+}
+
 function inputValue(label: string) {
   const field = screen.getByLabelText(label);
   return field instanceof HTMLInputElement ? field.value : undefined;
@@ -124,13 +128,25 @@ describe('use my position', () => {
 
     expect((await screen.findByRole('alert')).textContent).toBe('Position access was refused.');
   });
+
+  test('it shows the generic error when reading the position throws', async () => {
+    Object.defineProperty(navigator, 'geolocation', {
+      value: { getCurrentPosition: brokenGetCurrentPosition },
+      configurable: true,
+    });
+    renderRoute('/en/locations');
+    await screen.findByRole('heading', { level: 1 });
+    fireEvent.click(screen.getByRole('button', { name: 'Use my position' }));
+
+    expect((await screen.findByRole('alert')).textContent).toBe('Something went wrong, try again.');
+  });
 });
 
 describe('adding a location from a city search', () => {
   test('it saves the picked city as a favorite', async () => {
     stubApi({
       '/api/auth/get-session': json(200, null),
-      '/api/cities?q=montreal': json(200, { cities: [montreal] }),
+      '/api/cities?q=montreal&country=US': json(200, { cities: [montreal] }),
     });
     renderRoute('/en/locations');
     await screen.findByRole('heading', { level: 1 });

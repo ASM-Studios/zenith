@@ -1,17 +1,17 @@
+import { type CountryCode, isCityQuery } from '@zenith/core';
 import { useEffect, useState } from 'react';
 import { type City, searchCities } from '../../api/cities.ts';
 
 export const debounceMs = 300;
-const minQueryLength = 2;
 
-export type CitySearchState = { status: 'idle' | 'loading' | 'error' | 'ready'; cities: City[] };
+type CitySearchState = { status: 'idle' | 'loading' | 'error' | 'ready'; cities: City[] };
 
-type Answer = { query: string; cities: City[] | null };
+type Answer = { query: string; country: CountryCode; cities: City[] | null };
 
-export function useCitySearch(input: string): CitySearchState {
+export function useCitySearch(input: string, country: CountryCode): CitySearchState {
   const query = input.trim();
-  const [answer, setAnswer] = useState<Answer>({ query: '', cities: [] });
-  const searching = query.length >= minQueryLength;
+  const [answer, setAnswer] = useState<Answer>({ query: '', country, cities: [] });
+  const searching = isCityQuery(query);
 
   useEffect(() => {
     if (!searching) {
@@ -19,21 +19,21 @@ export function useCitySearch(input: string): CitySearchState {
     }
     let current = true;
     const timer = setTimeout(() => {
-      searchCities(query).then(
-        (cities) => current && setAnswer({ query, cities }),
-        () => current && setAnswer({ query, cities: null }),
+      searchCities(query, country).then(
+        (cities) => current && setAnswer({ query, country, cities }),
+        () => current && setAnswer({ query, country, cities: null }),
       );
     }, debounceMs);
     return () => {
       current = false;
       clearTimeout(timer);
     };
-  }, [query, searching]);
+  }, [query, country, searching]);
 
   if (!searching) {
     return { status: 'idle', cities: [] };
   }
-  if (answer.query !== query) {
+  if (answer.query !== query || answer.country !== country) {
     return { status: 'loading', cities: [] };
   }
   return answer.cities === null ? { status: 'error', cities: [] } : { status: 'ready', cities: answer.cities };

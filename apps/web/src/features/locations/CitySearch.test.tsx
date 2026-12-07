@@ -11,8 +11,11 @@ import { debounceMs } from './useCitySearch.ts';
 
 beforeEach(() => vi.useFakeTimers());
 
+const countryLabel = 'Country';
+
 afterEach(() => {
   cleanup();
+  window.localStorage.clear();
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -33,14 +36,14 @@ async function search(query: string) {
 
 describe('city search', () => {
   test('it waits for the debounce and sends one request for the last query', async () => {
-    const fetch = stubApi({ '/api/cities?q=montreal': json(200, { cities: [montreal] }) });
+    const fetch = stubApi({ '/api/cities?q=montreal&country=US': json(200, { cities: [montreal] }) });
     renderSearch();
     fill('Search a city', 'mon');
     fill('Search a city', 'montreal');
     await act(() => vi.advanceTimersByTimeAsync(debounceMs));
 
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(screen.getByText('Quebec, CA')).toBeTruthy();
+    expect(screen.getByText('Quebec, Canada')).toBeTruthy();
   });
 
   test('it does not search below two characters', async () => {
@@ -52,7 +55,7 @@ describe('city search', () => {
   });
 
   test('it hands the picked city over and clears the search', async () => {
-    stubApi({ '/api/cities?q=montreal': json(200, { cities: [montreal] }) });
+    stubApi({ '/api/cities?q=montreal&country=US': json(200, { cities: [montreal] }) });
     const onPick = renderSearch();
     await search('montreal');
     fireEvent.click(screen.getByRole('button', { name: /Montréal/ }));
@@ -62,7 +65,7 @@ describe('city search', () => {
   });
 
   test('it says when no city matches', async () => {
-    stubApi({ '/api/cities?q=zzzz': json(200, { cities: [] }) });
+    stubApi({ '/api/cities?q=zzzz&country=US': json(200, { cities: [] }) });
     renderSearch();
     await search('zzzz');
 
@@ -70,7 +73,7 @@ describe('city search', () => {
   });
 
   test('it shows an error when the request fails', async () => {
-    stubApi({ '/api/cities?q=montreal': json(500, {}) });
+    stubApi({ '/api/cities?q=montreal&country=US': json(500, {}) });
     renderSearch();
     await search('montreal');
 
@@ -83,5 +86,40 @@ describe('city search', () => {
     fill('Search a city', 'montreal');
 
     expect(screen.getByText('Searching...')).toBeTruthy();
+  });
+
+  test('it scopes the request to the country chosen by default from the browser language', async () => {
+    const fetch = stubApi({ '/api/cities?q=montreal&country=US': json(200, { cities: [] }) });
+    renderSearch();
+    await search('montreal');
+
+    expect(fetch).toHaveBeenCalledWith('/api/cities?q=montreal&country=US', expect.anything());
+  });
+
+  test('it searches again with the new country when the select changes', async () => {
+    const fetch = stubApi({
+      '/api/cities?q=montreal&country=US': json(200, { cities: [] }),
+      '/api/cities?q=montreal&country=CA': json(200, { cities: [montreal] }),
+    });
+    renderSearch();
+    await search('montreal');
+    fireEvent.change(screen.getByLabelText(countryLabel), { target: { value: 'CA' } });
+
+    expect(screen.getByText('Searching...')).toBeTruthy();
+    await act(() => vi.advanceTimersByTimeAsync(debounceMs));
+
+    expect(fetch).toHaveBeenLastCalledWith('/api/cities?q=montreal&country=CA', expect.anything());
+    expect(screen.getByText('Quebec, Canada')).toBeTruthy();
+  });
+
+  test('it restores the stored country and stores a new choice', () => {
+    window.localStorage.setItem('zenith.cityCountry', 'IT');
+    stubApi({});
+    renderSearch();
+
+    expect(screen.getByLabelText<HTMLSelectElement>(countryLabel).value).toBe('IT');
+    fireEvent.change(screen.getByLabelText(countryLabel), { target: { value: 'CA' } });
+
+    expect(window.localStorage.getItem('zenith.cityCountry')).toBe('CA');
   });
 });

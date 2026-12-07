@@ -18,6 +18,10 @@ export const countries: readonly Country[] = countryTable.split('|').map(parseEn
 
 const countriesByCode = new Map(countries.map((country) => [country.code, country]));
 
+export function findCountry(code: string): Country | undefined {
+  return countriesByCode.get(code);
+}
+
 export function isCountryCode(code: string): code is CountryCode {
   return countriesByCode.has(code);
 }

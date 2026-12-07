@@ -117,6 +117,7 @@
     },
     "citySearch": {
       "label": "Search a city",
+      "country": "Country",
       "results": "Cities found",
       "loading": "Searching...",
       "empty": "No city found.",

@@ -1,3 +1,4 @@
+import { type CountryCode, citySearchPath } from '@zenith/core';
 import { api } from './api.ts';
 
 export type City = {
@@ -43,6 +44,6 @@ function parseCities(data: unknown): City[] {
   throw new TypeError('the cities must be a list of cities');
 }
 
-export function searchCities(query: string): Promise<City[]> {
-  return api.get(`/api/cities?q=${encodeURIComponent(query)}`, parseCities);
+export function searchCities(query: string, country: CountryCode): Promise<City[]> {
+  return api.get(citySearchPath(query, country), parseCities);
 }

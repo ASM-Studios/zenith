@@ -117,6 +117,7 @@
     },
     "citySearch": {
       "label": "Rechercher une ville",
+      "country": "Pays",
       "results": "Villes trouvées",
       "loading": "Recherche...",
       "empty": "Aucune ville trouvée.",

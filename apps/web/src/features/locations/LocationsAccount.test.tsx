@@ -108,7 +108,7 @@ describe('favorite locations page with an account', () => {
       const fetch = stubApi({
         '/api/auth/get-session': signedIn,
         'GET /api/me/locations': json(200, { locations: [] }),
-        '/api/cities?q=rome': json(200, { cities: [rome] }),
+        '/api/cities?q=rome&country=US': json(200, { cities: [rome] }),
         'POST /api/me/locations': json(200, {
           locations: [{ id: 'r1', name: 'Rome', latitude: 41.9, longitude: 12.5 }],
         }),
@@ -125,7 +125,7 @@ describe('favorite locations page with an account', () => {
       stubApi({
         '/api/auth/get-session': signedIn,
         'GET /api/me/locations': json(200, { locations: [] }),
-        '/api/cities?q=rome': json(200, { cities: [rome] }),
+        '/api/cities?q=rome&country=US': json(200, { cities: [rome] }),
         'POST /api/me/locations': json(500, {}),
       });
       await pickRome();
