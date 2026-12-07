@@ -33,6 +33,14 @@ describe('loadConfig', () => {
     expect(config.weather.metNorwayContact).toBe('ops@example.org');
   });
 
+  it('reads the Meteo-France API key from METEO_FRANCE_API_KEY', () => {
+    expect(loadConfig({ ...validEnv, METEO_FRANCE_API_KEY: ' key ' }).weather.meteoFranceApiKey).toBe('key');
+  });
+
+  it.each([undefined, '', '  '])('leaves the Meteo-France API key unset for %o', (apiKey) => {
+    expect(loadConfig({ ...validEnv, METEO_FRANCE_API_KEY: apiKey }).weather.meteoFranceApiKey).toBeUndefined();
+  });
+
   it.each(['http://mail:1025', 'not a url', ''])('rejects SMTP_URL=%s', (smtpUrl) => {
     expect(() => loadConfig({ ...validEnv, SMTP_URL: smtpUrl })).toThrow(/SMTP_URL/);
   });

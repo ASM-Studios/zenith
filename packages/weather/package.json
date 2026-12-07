@@ -14,6 +14,11 @@
       "@zenith/source": "./src/testing/index.ts",
       "types": "./dist/testing/index.d.ts",
       "default": "./dist/testing/index.js"
+    },
+    "./meteo-france-vigilance": {
+      "@zenith/source": "./src/adapters/providers/meteo-france-vigilance/provider.ts",
+      "types": "./dist/adapters/providers/meteo-france-vigilance/provider.d.ts",
+      "default": "./dist/adapters/providers/meteo-france-vigilance/provider.js"
     }
   },
   "files": [

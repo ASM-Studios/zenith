@@ -35,7 +35,7 @@ Every type has a Zod schema next to it (`CurrentConditionsSchema`, `HourlyForeca
 - Instants are ISO 8601 strings with a timezone (`2026-01-15T22:00:00Z`). Daily entries use the local calendar date of the location (`2026-01-15`).
 - `condition` is one of `WEATHER_CONDITIONS`. Each provider maps its own codes (WMO codes, MET Norway symbol codes...) to that list.
 - Hourly entries carry the cloud cover per layer (low, mid, high) needed by the night-sky and aurora indices.
-- Alert severity follows the CAP scale `minor`, `moderate`, `severe`, `extreme`. Meteo-France vigilance colours map to it (yellow to moderate, orange to severe, red to extreme).
+- Alert severity follows the CAP scale `minor`, `moderate`, `severe`, `extreme`. Meteo-France vigilance colours map to it (yellow to moderate, orange to severe, red to extreme). Green is no alert.
 
 ## Errors
 
@@ -55,7 +55,7 @@ Every error extends `ProviderError` and carries the `providerId`. The API reads 
 
 `packages/weather` holds the providers and the stale logic, `packages/cache` the cache they store into, and `apps/api/src/modules/weather` serves them to the clients. It depends only on `WeatherProvider`, so a new source needs no change there.
 
-- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway.
+- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway, then Meteo-France vigilance when `METEO_FRANCE_API_KEY` is set (built in `apps/api/src/modules/weather/weather.providers.ts`).
 - **Selection.** For each request, the first provider for which `offersDataType` holds wins, trying first the `provider` query parameter, then the signed-in user's source preference for the data type (`sourcePreferences.current`, `sourcePreferences.airQuality`...), then their `sourcePreferences.weather`, then the registration order. An unknown or unfit preference is skipped.
 - **Cache.** Entries live in the Redis cache under `weather:<provider id>:<data type>:<latitude>:<longitude>`, the location rounded to 2 decimals (about 1 km); the provider is queried at that rounded location. A second request in the same cell inside the freshness TTL does not call the provider.
 - **Freshness.** `current` 10 min, `hourly` 30 min, `daily` 3 h, `airQuality` 1 h, `pollen` 3 h, `alerts` 5 min. Redis keeps each entry 24 h longer so it can be served stale.
@@ -152,3 +152,15 @@ export function createExampleProvider(baseUrl: string): WeatherProvider {
 - Wind speeds are converted from m/s to km/h. `apparentTemperatureCelsius` and `visibilityMeters` are `null`, and `uvIndex` is the clear-sky index.
 - `symbol_code` maps to `WEATHER_CONDITIONS` without its `_day`, `_night` or `_polartwilight` suffix, which gives `isDay` (`null` for polar twilight). An unknown code is an `invalid-response`.
 - `daily` groups the 6-hour blocks (00, 06, 12 and 18 UTC) by UTC date, and takes the condition of the 12 UTC block. The first and the last day can be partial.
+
+## Meteo-France vigilance
+
+`createMeteoFranceVigilanceProvider({ apiKey })` (`packages/weather/src/adapters/providers/meteo-france-vigilance`) reads the vigilance map of the Meteo-France portal (`DPVigilance`, `cartevigilance/encours`), with the portal API key sent in the `apikey` header. Its data is under Licence Ouverte 2.0.
+
+- Server only: it is exported from `@zenith/weather/meteo-france-vigilance`, not from the package root, so neither the key nor the department outlines reach the web bundle. The API registers it only when `METEO_FRANCE_API_KEY` is set; without it, `/api/weather/alerts` answers `no_provider` in France.
+- Data type `alerts` only. Coverage is the bounding boxes of the 96 metropolitan departments, widened by 0.05 degree; overseas departments are not covered.
+- A point is placed in the department whose outline contains it, else in the nearest one within 3 km (simplified coastlines), else the answer is `not_supported`. Alerts of the department (`dd`) and of its coast (`dd10`, waves and submersion) are both returned.
+- Colours map to the CAP scale through `severityOfAwarenessLevel` in `@zenith/core`: yellow `moderate`, orange `severe`, red `extreme`; green is no alert.
+- Phenomena map to `ALERT_TYPES`: wind `wind`, rain `rain`, thunderstorms `thunderstorm`, floods `flood`, snow and ice `snow-ice`, heat wave `heat`, extreme cold `cold`, avalanches `avalanche`, waves and submersion `coastal`, anything else `other`.
+- Each colour range of the map becomes one alert, with `startsAt` and `endsAt` from the range. Ranges of the same domain, phenomenon and colour that touch or overlap are merged. A phenomenon with no range, such as floods, spans its whole period. Ranges already over are left out.
+- The outlines come from france-geojson (IGN Admin Express COG 2018, Licence Ouverte), rounded to 3 decimals by `scripts/department_outlines.py <input.geojson> <output.json>` from `departements-version-simplifiee.geojson`.
