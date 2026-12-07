@@ -18,5 +18,6 @@ export const city = pgTable(
   (table) => [
     index('city_name_trgm_idx').using('gin', sql`immutable_unaccent(lower(${table.name})) gin_trgm_ops`),
     index('city_ascii_name_trgm_idx').using('gin', sql`lower(${table.asciiName}) gin_trgm_ops`),
+    index('city_country_code_idx').on(table.countryCode),
   ],
 );

@@ -71,7 +71,7 @@ Rules:
 
 The `city` table (`apps/api/src/db/schema/cities.ts`) holds the GeoNames `cities500` dump: cities of 500 inhabitants and more, worldwide. Columns: `geoname_id` (primary key), `name`, `ascii_name`, `country_code`, `admin1` (the GeoNames admin1 code), `region` (its name, such as `Île-de-France`), `latitude`, `longitude`, `population` and `timezone`.
 
-The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created by the migrate role), defines the immutable wrapper `immutable_unaccent(text)` and creates two GIN trigram indexes, on `immutable_unaccent(lower(name))` and on `lower(ascii_name)`. These expression indexes are written in the migration SQL.
+The migration enables the `pg_trgm` and `unaccent` extensions (trusted, created by the migrate role), defines the immutable wrapper `immutable_unaccent(text)` and creates two GIN trigram indexes, on `immutable_unaccent(lower(name))` and on `lower(ascii_name)`. These expression indexes are written in the migration SQL. A B-tree index on `country_code` serves the country filter.
 
 ### Import
 
@@ -89,7 +89,7 @@ The import upserts on `geoname_id`, so it is idempotent: running it again change
 
 ### Search
 
-`GET /api/cities?q=<text>&limit=<1..20, default 10>` is public. The search is accent-insensitive and typo-tolerant, and ranks results by trigram similarity, then by population.
+`GET /api/cities?q=<text>&country=<ISO code>&limit=<1..20, default 10>` is public. `country` is optional, case-insensitive, checked against the `packages/core` country list, and keeps only the cities of that country. The search is accent-insensitive and typo-tolerant, and ranks results by trigram similarity, then by population.
 
 ```json
 { "cities": [{ "id", "name", "country", "region", "latitude", "longitude", "timezone" }] }

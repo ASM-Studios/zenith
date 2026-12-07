@@ -14,7 +14,7 @@ export const cityRoutes: FastifyPluginAsync = async (app) => {
           .status(400)
           .send({ error: 'invalid_query', message: describeIssues(query.error.issues), issues: query.error.issues });
       }
-      return { cities: await searchCities(query.data.q, query.data.limit) };
+      return { cities: await searchCities(query.data.q, query.data.limit, query.data.country) };
     },
   });
 };

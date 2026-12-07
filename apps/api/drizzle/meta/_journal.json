@@ -29,6 +29,13 @@
       "when": 1796633564649,
       "tag": "0003_city_region",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796633740669,
+      "tag": "0004_city_country_index",
+      "breakpoints": true
     }
   ]
 }

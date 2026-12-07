@@ -74,6 +74,11 @@ describe('GET /api/cities', () => {
     expect(await names('q=springfield&limit=1')).toEqual(['Springfield']);
   });
 
+  it('keeps only the cities of the requested country', async () => {
+    expect(await names('q=paris&country=FR')).toEqual(['Paris']);
+    expect(await names('q=paris&country=ca')).toEqual([]);
+  });
+
   it('returns an empty list when nothing matches', async () => {
     const response = await search('q=zzzzzz');
 
@@ -92,6 +97,7 @@ describe('GET /api/cities', () => {
     ['a limit of zero', 'q=paris&limit=0'],
     ['a limit over 20', 'q=paris&limit=21'],
     ['a limit that is not a number', 'q=paris&limit=many'],
+    ['an unknown country', 'q=paris&country=ZZ'],
   ])('rejects %s with 400', async (_label, query) => {
     const response = await search(query);
 
