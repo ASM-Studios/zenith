@@ -77,10 +77,26 @@
   flex: none;
 }
 
-.sky-map__line--highlighted {
+.sky-map__figure--highlighted .sky-map__line {
   stroke: var(--watch);
   stroke-width: 3;
   stroke-dasharray: 6 3;
+}
+
+.sky-map__figure--hovered .sky-map__line {
+  stroke: var(--text-primary);
+  stroke-width: 2;
+}
+
+.sky-map__figure--dimmed {
+  opacity: 0.2;
+}
+
+.sky-map__hit {
+  stroke: transparent;
+  stroke-width: 10;
+  pointer-events: stroke;
+  cursor: pointer;
 }
 
 .sky-map__label {
@@ -106,6 +122,10 @@
   padding: 4px 8px;
   text-align: left;
   border-bottom: 1px solid var(--border);
+}
+
+.sky-constellations__row--hovered {
+  background: var(--subtle);
 }
 
 .sky-constellations tbody button {

@@ -22,6 +22,7 @@ const cygnus: ConstellationVisibility = { ...orion, constellation: 'Cyg', altitu
 
 function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}) {
   const onToggle = vi.fn<(constellation: string) => void>();
+  const onHover = vi.fn<(constellation: string | null) => void>();
   render(
     <I18nextProvider i18n={i18nFor('en')}>
       <ConstellationList
@@ -30,11 +31,13 @@ function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}
         timeZone="Europe/Paris"
         highlighted={null}
         onToggle={onToggle}
+        hovered={null}
+        onHover={onHover}
         {...props}
       />
     </I18nextProvider>,
   );
-  return onToggle;
+  return { onToggle, onHover };
 }
 
 describe('constellation list', () => {
@@ -58,7 +61,7 @@ describe('constellation list', () => {
   });
 
   test('asks to highlight a constellation with a toggle button', () => {
-    const onToggle = renderList({ highlighted: 'Cyg' });
+    const { onToggle } = renderList({ highlighted: 'Cyg' });
 
     const orionToggle = screen.getByRole('button', { name: 'Highlight Orion' });
     expect(orionToggle.getAttribute('aria-pressed')).toBe('false');
@@ -66,6 +69,25 @@ describe('constellation list', () => {
 
     fireEvent.click(orionToggle);
     expect(onToggle).toHaveBeenCalledWith('Ori');
+  });
+
+  test('reports the hovered row', () => {
+    const { onHover } = renderList();
+
+    const [, orionRow] = screen.getAllByRole('row');
+    if (orionRow === undefined) throw new Error('Orion has no row');
+    fireEvent.pointerEnter(orionRow);
+    expect(onHover).toHaveBeenLastCalledWith('Ori');
+
+    fireEvent.pointerLeave(orionRow);
+    expect(onHover).toHaveBeenLastCalledWith(null);
+  });
+
+  test('marks the hovered row', () => {
+    renderList({ hovered: 'Cyg' });
+
+    const marked = screen.getAllByRole('row').map((row) => row.classList.contains('sky-constellations__row--hovered'));
+    expect(marked).toEqual([false, false, true]);
   });
 
   test('says so when no constellation rises high enough', () => {

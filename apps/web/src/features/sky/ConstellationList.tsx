@@ -10,9 +10,11 @@ type Props = {
   timeZone: string;
   highlighted: string | null;
   onToggle: (constellation: string) => void;
+  hovered: string | null;
+  onHover: (constellation: string | null) => void;
 };
 
-export function ConstellationList({ night, visibilities, timeZone, highlighted, onToggle }: Props) {
+export function ConstellationList({ night, visibilities, timeZone, highlighted, onToggle, hovered, onHover }: Props) {
   const { t, i18n } = useTranslation();
   const titleId = useId();
   const clock = (instant: Date) => formatClock(instant, i18n.language, timeZone);
@@ -42,7 +44,12 @@ export function ConstellationList({ night, visibilities, timeZone, highlighted, 
                 {visibilities.map(({ constellation, window, bestTime, direction, altitude }) => {
                   const name = constellationName(t, constellation);
                   return (
-                    <tr key={constellation}>
+                    <tr
+                      key={constellation}
+                      className={hovered === constellation ? 'sky-constellations__row--hovered' : undefined}
+                      onPointerEnter={() => onHover(constellation)}
+                      onPointerLeave={() => onHover(null)}
+                    >
                       <th scope="row">
                         <button
                           type="button"

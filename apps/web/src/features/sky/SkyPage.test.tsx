@@ -2,8 +2,10 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { renderRoute } from '../../test/render-route.tsx';
 import { json, stubApi } from '../../test/stub-api.ts';
+import { i18nFor } from '../../i18n/i18n.ts';
 import { formatDateTime } from '../ephemeris/ephemeris-format.ts';
 import { writeStoredFavorites } from '../locations/favorites-storage.ts';
+import { constellationName } from './constellation-name.ts';
 
 const paris = { latitude: 48.85, longitude: 2.35 };
 const evening = new Date('2026-03-20T20:00:00Z');
@@ -24,6 +26,12 @@ afterEach(() => {
 });
 
 const timeInput = () => screen.getByLabelText<HTMLInputElement>('Date and time (Europe/Paris)');
+const firstFigure = () => {
+  const figure = document.querySelector('.sky-map [data-constellation]');
+  if (figure === null) throw new Error('The map draws no constellation');
+  return figure;
+};
+const mapLabel = () => document.querySelector('.sky-map__label');
 const mapDescription = () => document.querySelector('.sky-map desc')?.textContent ?? '';
 
 describe('sky page', () => {
@@ -73,6 +81,29 @@ describe('sky page', () => {
     expect(document.querySelector('.sky-map__label')?.textContent).toBe('Orion');
     fireEvent.click(orion);
     expect(document.querySelector('.sky-map__label')).toBeNull();
+  });
+
+  test('names the constellation under the pointer', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('heading', { level: 1, name: 'Sky over Paris' });
+    expect(mapLabel()).toBeNull();
+
+    const figure = firstFigure();
+    const code = figure.getAttribute('data-constellation') ?? '';
+    fireEvent.pointerEnter(figure);
+
+    expect(mapLabel()?.textContent).toBe(constellationName(i18nFor('en').t, code));
+  });
+
+  test('removes the name when the pointer leaves', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('heading', { level: 1, name: 'Sky over Paris' });
+    const figure = firstFigure();
+    fireEvent.pointerEnter(figure);
+
+    fireEvent.pointerLeave(figure);
+
+    expect(mapLabel()).toBeNull();
   });
 
   test('drops the highlight of a constellation the new place does not list', async () => {

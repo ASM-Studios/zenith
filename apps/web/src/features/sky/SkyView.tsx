@@ -13,6 +13,7 @@ type Props = { location: GeoPoint; now: Date };
 export function SkyView({ location, now }: Props) {
   const [chosen, setChosen] = useState<Date | null>(null);
   const [highlighted, setHighlighted] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
   const { latitude, longitude } = location;
   const timeZone = useMemo(() => placeTimeZone({ latitude, longitude }), [latitude, longitude]);
   const time = (chosen ?? now).getTime();
@@ -36,7 +37,15 @@ export function SkyView({ location, now }: Props) {
   return (
     <>
       <SkyTimeControl instant={instant} timeZone={timeZone} onChange={setChosen} onNow={() => setChosen(null)} />
-      <SkyMap map={map} instant={instant} timeZone={timeZone} highlighted={shown} />
+      <SkyMap
+        map={map}
+        instant={instant}
+        timeZone={timeZone}
+        highlighted={shown}
+        hovered={hovered}
+        onHover={setHovered}
+        onSelect={toggle}
+      />
       <SkyMapLegend map={map} magnitudeLimit={MAGNITUDE_LIMIT} />
       <ConstellationList
         night={night}
@@ -44,6 +53,8 @@ export function SkyView({ location, now }: Props) {
         timeZone={timeZone}
         highlighted={shown}
         onToggle={toggle}
+        hovered={hovered}
+        onHover={setHovered}
       />
     </>
   );

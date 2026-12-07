@@ -1,8 +1,10 @@
 import type { SkyMap as SkyMapData, SkyPoint } from '@zenith/core';
-import { useId } from 'react';
+import { useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '../ephemeris/ephemeris-format.ts';
+import { ConstellationFigure } from './ConstellationFigure.tsx';
 import { constellationLabelPoint } from './constellation-label.ts';
+import { linesByConstellation } from './constellation-lines.ts';
 import { constellationName } from './constellation-name.ts';
 import { CARDINAL_LABEL_SCALE, SKY_MAP_VIEW, starRadius, toSvgPoint } from './sky-map-scale.ts';
 
@@ -11,6 +13,9 @@ type Props = {
   instant: Date;
   timeZone: string;
   highlighted: string | null;
+  hovered: string | null;
+  onHover: (constellation: string | null) => void;
+  onSelect: (constellation: string) => void;
 };
 
 const coordinates = (point: SkyPoint, scale = 1): { x: string; y: string } => {
@@ -18,13 +23,16 @@ const coordinates = (point: SkyPoint, scale = 1): { x: string; y: string } => {
   return { x: x.toFixed(1), y: y.toFixed(1) };
 };
 
-export function SkyMap({ map, instant, timeZone, highlighted }: Props) {
+export function SkyMap({ map, instant, timeZone, highlighted, hovered, onHover, onSelect }: Props) {
   const { t, i18n } = useTranslation();
   const titleId = useId();
   const descId = useId();
   const moon = map.moon ? coordinates(map.moon) : null;
   const highlightedName = highlighted === null ? null : constellationName(t, highlighted);
-  const labelPoint = highlighted === null ? null : constellationLabelPoint(map, highlighted);
+  const figures = useMemo(() => [...linesByConstellation(map)], [map]);
+  const labelled = hovered ?? highlighted;
+  const labelledName = labelled === null ? null : constellationName(t, labelled);
+  const labelPoint = labelled === null ? null : constellationLabelPoint(map, labelled);
   const label = labelPoint === null ? null : coordinates(labelPoint);
   return (
     <div className="sky-map">
@@ -43,22 +51,18 @@ export function SkyMap({ map, instant, timeZone, highlighted }: Props) {
         </desc>
         <circle className="sky-map__sky" cx={SKY_MAP_VIEW.center} cy={SKY_MAP_VIEW.center} r={SKY_MAP_VIEW.radius} />
         <g className="sky-map__lines">
-          {map.lines.map((line) => {
-            const from = coordinates(line.from);
-            const to = coordinates(line.to);
-            return (
-              <line
-                key={`${line.constellation} ${line.from.x} ${line.from.y} ${line.to.x} ${line.to.y}`}
-                className={
-                  line.constellation === highlighted ? 'sky-map__line sky-map__line--highlighted' : 'sky-map__line'
-                }
-                x1={from.x}
-                y1={from.y}
-                x2={to.x}
-                y2={to.y}
-              />
-            );
-          })}
+          {figures.map(([constellation, lines]) => (
+            <ConstellationFigure
+              key={constellation}
+              constellation={constellation}
+              lines={lines}
+              highlighted={constellation === highlighted}
+              hovered={constellation === hovered}
+              dimmed={false}
+              onHover={onHover}
+              onSelect={onSelect}
+            />
+          ))}
         </g>
         <g className="sky-map__stars">
           {map.stars.map((star) => {
@@ -70,7 +74,7 @@ export function SkyMap({ map, instant, timeZone, highlighted }: Props) {
         </g>
         {label ? (
           <text className="sky-map__label" x={label.x} y={label.y}>
-            {highlightedName}
+            {labelledName}
           </text>
         ) : null}
         {moon ? <circle className="sky-map__moon" cx={moon.x} cy={moon.y} r={6} /> : null}
