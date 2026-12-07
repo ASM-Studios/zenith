@@ -27,7 +27,7 @@ On NixOS, where the pip wheels do not load, run the last command inside:
 nix-shell -p 'python3.withPackages (p: with p; [ numpy scipy rasterio ])'
 ```
 
-The output is `data/light-pollution/alr.bin.gz`. A worldwide run uses about 2 GB of memory and takes some tens of minutes.
+The output is `data/light-pollution/alr.bin.gz`. A worldwide run uses about 2 GB of memory, takes about 6 minutes on 16 cores and writes about 6 MB.
 
 Options: `--factor` is the number of native pixels per cell side (8 gives 2 arc-minutes, 12 gives 3), `--coast-cells` is the width of the sea margin kept around land, `--output` is the destination.
 
@@ -47,6 +47,10 @@ ALR = (1 / 562.72) * Σ r_i * (A_i / A_ref) * d_i^(-α_LP(d_i))
 - Negative, missing and infinite radiance counts as zero.
 - The sum is an FFT convolution on native pixels, in bands of one degree of latitude, each band using the east-west distance of its middle latitude. Longitude wraps at 180°.
 - Land cells are chosen after the sum, so lights at sea still brighten the coast.
+
+## Check against measurements
+
+The grid built from the 2025 VNL file was compared at the 24 field sites of Table 1 of Duriscoe et al. (2018). Grid value over measured ALR: median 1.25, half of the sites between 1.15 and 1.45, all between 1.03 and 1.75 except San Joaquin Ridge, the darkest site (0.43 for 0.15 measured). The measurements date from 2013 to 2017 and the lights from 2025, and the sites are all in the south-western and central United States.
 
 ## File format
 
