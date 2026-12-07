@@ -16,7 +16,8 @@
   "nav": {
     "label": "Principale",
     "locations": "Lieux",
-    "weather": "Météo"
+    "weather": "Météo",
+    "sky": "Ciel"
   },
   "auth": {
     "nav": {
@@ -257,5 +258,31 @@
     "privacy": "Confidentialité",
     "sources": "Sources et licences",
     "attribution": "Données météo : Open-Meteo.com, MET Norway et Météo-France. Météo spatiale : NOAA SWPC."
+  },
+  "sky": {
+    "title": "Ciel au-dessus de {{name}}",
+    "time": {
+      "legend": "Heure",
+      "input": "Date et heure ({{zone}})",
+      "back": "1 heure plus tôt",
+      "forward": "1 heure plus tard",
+      "now": "Maintenant"
+    },
+    "map": {
+      "title": "Carte du ciel",
+      "description": "Ciel à {{time}} avec {{count}} étoiles, le nord en haut et l'est à gauche."
+    },
+    "legend": {
+      "title": "Légende",
+      "horizon": "Cercle : l'horizon, le zénith est au centre",
+      "lines": "Traits fins : figures des constellations",
+      "stars": "Points : étoiles, plus grands quand plus brillantes",
+      "moon": "Anneau : la Lune",
+      "cardinals": "Lettres : points cardinaux",
+      "count": "{{count}} étoiles jusqu'à la magnitude {{limit}}",
+      "moonUp": "La Lune est levée, éclairée à {{illumination}}.",
+      "moonDown": "La Lune est sous l'horizon."
+    },
+    "noLocation": "Choisissez un lieu pour voir son ciel."
   }
 }

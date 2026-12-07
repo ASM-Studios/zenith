@@ -16,7 +16,8 @@
   "nav": {
     "label": "Main",
     "locations": "Locations",
-    "weather": "Weather"
+    "weather": "Weather",
+    "sky": "Sky"
   },
   "auth": {
     "nav": {
@@ -257,5 +258,31 @@
     "privacy": "Privacy",
     "sources": "Sources and licenses",
     "attribution": "Weather data by Open-Meteo.com, MET Norway and Météo-France. Space weather by NOAA SWPC."
+  },
+  "sky": {
+    "title": "Sky over {{name}}",
+    "time": {
+      "legend": "Time",
+      "input": "Date and time ({{zone}})",
+      "back": "1 hour earlier",
+      "forward": "1 hour later",
+      "now": "Now"
+    },
+    "map": {
+      "title": "Sky map",
+      "description": "Sky at {{time}} with {{count}} stars, north at the top and east on the left."
+    },
+    "legend": {
+      "title": "Legend",
+      "horizon": "Circle: the horizon, the zenith is at the centre",
+      "lines": "Thin lines: constellation figures",
+      "stars": "Dots: stars, larger when brighter",
+      "moon": "Ring: the Moon",
+      "cardinals": "Letters: cardinal points",
+      "count": "{{count}} stars down to magnitude {{limit}}",
+      "moonUp": "The Moon is up, {{illumination}} lit.",
+      "moonDown": "The Moon is below the horizon."
+    },
+    "noLocation": "Choose a place to see its sky."
   }
 }

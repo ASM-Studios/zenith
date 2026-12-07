@@ -23,3 +23,7 @@ export function formatAltitude(degrees: number, language: string): string {
 export function formatIllumination(fraction: number, language: string): string {
   return new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 0 }).format(fraction);
 }
+
+export function formatDateTime(instant: Date, language: string, timeZone: string): string {
+  return new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(instant);
+}

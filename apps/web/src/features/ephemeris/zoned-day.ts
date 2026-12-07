@@ -33,10 +33,18 @@ export function localDay(instant: Date, timeZone: string): string {
   return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
 }
 
-export function localMidnight(day: string, timeZone: string): Date {
-  const wallClock = Date.parse(`${day}T00:00:00Z`);
+export function localTime(instant: Date, timeZone: string): string {
+  const p = partsOf(instant, timeZone);
+  return `${String(p.hour).padStart(2, '0')}:${String(p.minute).padStart(2, '0')}`;
+}
+
+export function zonedInstant(wallClock: number, timeZone: string): Date {
   const first = wallClock - offsetMs(new Date(wallClock), timeZone);
   return new Date(wallClock - offsetMs(new Date(first), timeZone));
+}
+
+export function localMidnight(day: string, timeZone: string): Date {
+  return zonedInstant(Date.parse(`${day}T00:00:00Z`), timeZone);
 }
 
 export function nextDay(day: string): string {

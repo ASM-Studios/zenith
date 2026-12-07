@@ -40,6 +40,7 @@ export const screenshotTargets: ScreenshotTarget[] = [
   routeTarget('verify-email', 'guest'),
   routeTarget('locations', 'member'),
   routeTarget('weather', 'member'),
+  routeTarget('sky', 'member'),
   routeTarget('legal', 'guest'),
   routeTarget('privacy', 'guest'),
   routeTarget('sources', 'guest'),

@@ -1,0 +1,78 @@
+.sky-time {
+  margin: 0;
+}
+
+.sky-time legend {
+  padding: 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sky-time input,
+.sky-time button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.sky-map svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.sky-map__sky {
+  fill: var(--subtle);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.sky-map__line {
+  fill: none;
+  stroke: var(--text-muted);
+}
+
+.sky-map__star {
+  fill: var(--text-primary);
+}
+
+.sky-map__moon {
+  fill: none;
+  stroke: var(--watch);
+  stroke-width: 3;
+}
+
+.sky-map__cardinal {
+  fill: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.sky-legend ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.sky-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sky-legend__symbol {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
