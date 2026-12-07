@@ -30,6 +30,10 @@ export const routes: RouteObject[] = [
           { path: 'verify-email', element: <VerifyEmailPage /> },
           { path: 'locations', element: <LocationsPage /> },
           { path: 'weather', element: <WeatherPage /> },
+          {
+            path: 'sky',
+            lazy: () => import('./features/sky/SkyPage.tsx').then(({ SkyPage }) => ({ Component: SkyPage })),
+          },
           { path: 'legal', element: <LegalPage /> },
           { path: 'privacy', element: <PrivacyPage /> },
           { path: 'sources', element: <SourcesPage /> },

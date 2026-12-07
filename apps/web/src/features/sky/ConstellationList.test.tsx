@@ -1,0 +1,84 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ConstellationVisibility, ObservingNight } from '@zenith/core';
+import { I18nextProvider } from 'react-i18next';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { i18nFor } from '../../i18n/i18n.ts';
+import { ConstellationList } from './ConstellationList.tsx';
+
+afterEach(cleanup);
+
+const night: ObservingNight = { from: new Date('2026-12-07T17:30:00Z'), to: new Date('2026-12-08T06:30:00Z') };
+
+const orion: ConstellationVisibility = {
+  constellation: 'Ori',
+  window: { from: new Date('2026-12-07T19:00:00Z'), to: new Date('2026-12-08T04:00:00Z') },
+  bestTime: new Date('2026-12-08T00:10:00Z'),
+  altitude: 41.6,
+  azimuth: 180,
+  direction: 'S',
+};
+
+const cygnus: ConstellationVisibility = { ...orion, constellation: 'Cyg', altitude: 30, direction: 'NW' };
+
+function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}) {
+  const onToggle = vi.fn<(constellation: string) => void>();
+  render(
+    <I18nextProvider i18n={i18nFor('en')}>
+      <ConstellationList
+        night={night}
+        visibilities={[orion, cygnus]}
+        timeZone="Europe/Paris"
+        highlighted={null}
+        onToggle={onToggle}
+        {...props}
+      />
+    </I18nextProvider>,
+  );
+  return onToggle;
+}
+
+describe('constellation list', () => {
+  test('gives one row per constellation with its window, best time, direction and altitude', () => {
+    renderList();
+
+    const cells = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) => [...row.children].map((cell) => cell.textContent));
+    expect(cells).toEqual([
+      ['Orion', '08:00 PM to 05:00 AM', '01:10 AM', 'S', '41.6°'],
+      ['Cygnus', '08:00 PM to 05:00 AM', '01:10 AM', 'NW', '30°'],
+    ]);
+  });
+
+  test('states the observing night in local time', () => {
+    renderList();
+
+    expect(screen.getByText(/Night from 06:30 PM to 07:30 AM/)).toBeTruthy();
+  });
+
+  test('asks to highlight a constellation with a toggle button', () => {
+    const onToggle = renderList({ highlighted: 'Cyg' });
+
+    const orionToggle = screen.getByRole('button', { name: 'Highlight Orion' });
+    expect(orionToggle.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('button', { name: 'Highlight Cygnus' }).getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(orionToggle);
+    expect(onToggle).toHaveBeenCalledWith('Ori');
+  });
+
+  test('says so when no constellation rises high enough', () => {
+    renderList({ visibilities: [] });
+
+    expect(screen.getByText('No constellation rises high enough tonight.')).toBeTruthy();
+    expect(screen.queryByRole('table')).toBeNull();
+  });
+
+  test('says so when the sky never gets dark', () => {
+    renderList({ night: null, visibilities: [] });
+
+    expect(screen.getByText('The sky does not get dark enough tonight.')).toBeTruthy();
+    expect(screen.queryByText('No constellation rises high enough tonight.')).toBeNull();
+  });
+});

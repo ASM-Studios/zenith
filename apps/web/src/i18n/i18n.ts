@@ -1,14 +1,16 @@
 import { createInstance, type i18n } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { fallbackLanguage, type Language } from './languages.ts';
+import constellationsEn from './locales/constellations.en.json';
+import constellationsFr from './locales/constellations.fr.json';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
 import legalEn from './locales/legal.en.json';
 import legalFr from './locales/legal.fr.json';
 
 export const resources = {
-  en: { translation: { ...en, ...legalEn } },
-  fr: { translation: { ...fr, ...legalFr } },
+  en: { translation: { ...en, ...legalEn, ...constellationsEn } },
+  fr: { translation: { ...fr, ...legalFr, ...constellationsFr } },
 } as const;
 
 export function createI18n(language: Language) {

@@ -1,0 +1,125 @@
+.sky-time {
+  margin: 0;
+}
+
+.sky-time legend {
+  padding: 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sky-time input,
+.sky-time button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.sky-map svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.sky-map__sky {
+  fill: var(--subtle);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.sky-map__line {
+  fill: none;
+  stroke: var(--text-muted);
+}
+
+.sky-map__star {
+  fill: var(--text-primary);
+}
+
+.sky-map__moon {
+  fill: none;
+  stroke: var(--watch);
+  stroke-width: 3;
+}
+
+.sky-map__cardinal {
+  fill: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.sky-legend ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.sky-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sky-legend__symbol {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+.sky-map__line--highlighted {
+  stroke: var(--watch);
+  stroke-width: 3;
+  stroke-dasharray: 6 3;
+}
+
+.sky-map__label {
+  fill: var(--text-primary);
+  stroke: var(--subtle);
+  stroke-width: 3;
+  paint-order: stroke;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.sky-constellations table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.sky-constellations th,
+.sky-constellations td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.sky-constellations tbody button {
+  font: inherit;
+  color: var(--text-primary);
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.sky-constellations tbody button[aria-pressed='true'] {
+  font-weight: 700;
+  border-color: var(--watch);
+  border-style: dashed;
+}
