@@ -14,8 +14,8 @@
     "@zenith/cache": "^1.0.0",
     "@zenith/core": "^1.0.0",
     "@zenith/weather": "^1.0.0",
-    "i18next": "^27.2.10",
-    "lucide-react": "^1.84.0",
+    "i18next": "^27.2.11",
+    "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
@@ -28,9 +28,9 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/tz-lookup": "^6.1.2",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "vite": "^8.4.0"
   }
 }
