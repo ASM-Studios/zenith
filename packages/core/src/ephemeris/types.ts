@@ -16,3 +16,8 @@ export interface MoonIllumination {
   phaseAngle: number;
   fraction: number;
 }
+
+export interface HorizontalPosition {
+  altitude: number;
+  azimuth: number;
+}
