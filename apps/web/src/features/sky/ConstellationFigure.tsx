@@ -1,5 +1,6 @@
-import type { SkyMapLine, SkyPoint } from '@zenith/core';
-import { toSvgPoint } from './sky-map-scale.ts';
+import type { SkyMapLine } from '@zenith/core';
+import { Fragment } from 'react';
+import { svgCoordinates } from './sky-map-scale.ts';
 
 type Props = {
   constellation: string;
@@ -9,11 +10,6 @@ type Props = {
   dimmed: boolean;
   onHover: (constellation: string | null) => void;
   onSelect: (constellation: string) => void;
-};
-
-const coordinates = (point: SkyPoint): { x: string; y: string } => {
-  const { x, y } = toSvgPoint(point);
-  return { x: x.toFixed(1), y: y.toFixed(1) };
 };
 
 const lineKey = (line: SkyMapLine): string =>
@@ -32,8 +28,8 @@ const figureClassName = (highlighted: boolean, hovered: boolean, dimmed: boolean
 export function ConstellationFigure({ constellation, lines, highlighted, hovered, dimmed, onHover, onSelect }: Props) {
   const segments = lines.map((line) => ({
     key: lineKey(line),
-    from: coordinates(line.from),
-    to: coordinates(line.to),
+    from: svgCoordinates(line.from),
+    to: svgCoordinates(line.to),
   }));
   return (
     <g
@@ -44,10 +40,10 @@ export function ConstellationFigure({ constellation, lines, highlighted, hovered
       onClick={() => onSelect(constellation)}
     >
       {segments.map(({ key, from, to }) => (
-        <line key={key} className="sky-map__line" x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
-      ))}
-      {segments.map(({ key, from, to }) => (
-        <line key={`hit ${key}`} className="sky-map__hit" x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
+        <Fragment key={key}>
+          <line className="sky-map__line" x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
+          <line className="sky-map__hit" x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
+        </Fragment>
       ))}
     </g>
   );

@@ -37,7 +37,8 @@ export function SkyView({ location, now }: Props) {
     [latitude, longitude, nightFrom, nightTo],
   );
   const shown = visibilities.some(({ constellation }) => constellation === highlighted) ? highlighted : null;
-  const onMap = useMemo(() => new Set(linesByConstellation(map).keys()), [map]);
+  const figures = useMemo(() => linesByConstellation(map), [map]);
+  const onMap = useMemo(() => new Set(figures.keys()), [figures]);
   const select = (constellation: string) => {
     const selection = selectConstellation({ constellation, highlighted: shown, onMap, visibilities });
     setHighlighted(selection.highlighted);
@@ -48,6 +49,7 @@ export function SkyView({ location, now }: Props) {
       <SkyTimeControl instant={instant} timeZone={timeZone} onChange={setChosen} onNow={() => setChosen(null)} />
       <SkyMap
         map={map}
+        figures={figures}
         instant={instant}
         timeZone={timeZone}
         highlighted={shown}

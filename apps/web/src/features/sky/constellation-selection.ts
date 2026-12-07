@@ -10,12 +10,7 @@ export function selectConstellation(input: {
 }): Selection {
   const { constellation, highlighted, onMap, visibilities } = input;
   const toggled = { highlighted: highlighted === constellation ? null : constellation };
-  if (onMap.has(constellation)) {
-    return toggled;
-  }
   const visibility = visibilities.find((entry) => entry.constellation === constellation);
-  if (visibility === undefined) {
-    return toggled;
-  }
+  if (onMap.has(constellation) || visibility === undefined) return toggled;
   return { highlighted: constellation, instant: visibility.bestTime };
 }

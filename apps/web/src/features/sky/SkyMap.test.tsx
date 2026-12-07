@@ -3,6 +3,7 @@ import type { SkyMap as SkyMapData } from '@zenith/core';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
+import { linesByConstellation } from './constellation-lines.ts';
 import { SkyMap } from './SkyMap.tsx';
 import { skyMapFixture, skyMapWithoutMoon } from './sky-map-fixture.ts';
 
@@ -17,6 +18,7 @@ function renderMap(map: SkyMapData, { highlighted = null, hovered = null, dimmed
     <I18nextProvider i18n={i18nFor('en')}>
       <SkyMap
         map={map}
+        figures={linesByConstellation(map)}
         instant={new Date('2026-12-07T21:00:00Z')}
         timeZone="Europe/Paris"
         highlighted={highlighted}

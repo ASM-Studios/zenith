@@ -1,20 +1,11 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ConstellationVisibility } from '@zenith/core';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { ConstellationRow } from './ConstellationRow.tsx';
+import { orionVisibility } from './constellation-visibility-fixture.ts';
 
 afterEach(cleanup);
-
-const orion: ConstellationVisibility = {
-  constellation: 'Ori',
-  window: { from: new Date('2026-12-07T19:00:00Z'), to: new Date('2026-12-08T04:00:00Z') },
-  bestTime: new Date('2026-12-08T00:10:00Z'),
-  altitude: 41.6,
-  azimuth: 180,
-  direction: 'S',
-};
 
 function renderRow(props: Partial<Parameters<typeof ConstellationRow>[0]> = {}) {
   const onSelect = vi.fn<(constellation: string) => void>();
@@ -25,7 +16,7 @@ function renderRow(props: Partial<Parameters<typeof ConstellationRow>[0]> = {}) 
       <table>
         <tbody>
           <ConstellationRow
-            visibility={orion}
+            visibility={orionVisibility}
             timeZone="Europe/Paris"
             highlighted={false}
             hovered={false}

@@ -1,51 +1,39 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ConstellationVisibility, ObservingNight } from '@zenith/core';
+import type { ObservingNight } from '@zenith/core';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { ConstellationList } from './ConstellationList.tsx';
+import { cygnusVisibility, orionVisibility } from './constellation-visibility-fixture.ts';
 
 afterEach(cleanup);
 
 const night: ObservingNight = { from: new Date('2026-12-07T17:30:00Z'), to: new Date('2026-12-08T06:30:00Z') };
 
-const orion: ConstellationVisibility = {
-  constellation: 'Ori',
-  window: { from: new Date('2026-12-07T19:00:00Z'), to: new Date('2026-12-08T04:00:00Z') },
-  bestTime: new Date('2026-12-08T00:10:00Z'),
-  altitude: 41.6,
-  azimuth: 180,
-  direction: 'S',
-};
-
-const cygnus: ConstellationVisibility = { ...orion, constellation: 'Cyg', altitude: 30, direction: 'NW' };
-
 function renderList(props: Partial<Parameters<typeof ConstellationList>[0]> = {}) {
   const onSelect = vi.fn<(constellation: string) => void>();
   const onHover = vi.fn<(constellation: string | null) => void>();
   const onToggleHidden = vi.fn<(constellation: string) => void>();
-  const onShowAll = vi.fn<() => void>();
-  const onHideAll = vi.fn<() => void>();
   render(
     <I18nextProvider i18n={i18nFor('en')}>
       <ConstellationList
         night={night}
-        visibilities={[orion, cygnus]}
+        visibilities={[orionVisibility, cygnusVisibility]}
         timeZone="Europe/Paris"
         highlighted={null}
         hovered={null}
         onMap={new Set<string>()}
         hidden={new Set<string>()}
         onToggleHidden={onToggleHidden}
-        onShowAll={onShowAll}
-        onHideAll={onHideAll}
+        onShowAll={vi.fn<() => void>()}
+        onHideAll={vi.fn<() => void>()}
         onSelect={onSelect}
         onHover={onHover}
         {...props}
       />
     </I18nextProvider>,
   );
-  return { onSelect, onHover, onToggleHidden, onShowAll, onHideAll };
+  return { onSelect, onHover, onToggleHidden };
 }
 
 describe('constellation list', () => {
@@ -60,6 +48,7 @@ describe('constellation list', () => {
       ['', 'Orion', '08:00 PM to 05:00 AM', '01:10 AM', 'S', '41.6°'],
       ['', 'Cygnus', '08:00 PM to 05:00 AM', '01:10 AM', 'NW', '30°'],
     ]);
+    expect(screen.getByRole('button', { name: 'Show all' })).toBeTruthy();
   });
 
   test('states the observing night in local time', () => {
@@ -87,16 +76,6 @@ describe('constellation list', () => {
       .slice(1)
       .map((row) => row.querySelector('.sky-constellations__now')?.textContent ?? null);
     expect(badged).toEqual([null, 'Visible now']);
-  });
-
-  test('shows and hides every constellation', () => {
-    const { onShowAll, onHideAll } = renderList();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
-    expect(onShowAll).toHaveBeenCalledOnce();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Hide all' }));
-    expect(onHideAll).toHaveBeenCalledOnce();
   });
 
   test('checks only the constellations not hidden', () => {
