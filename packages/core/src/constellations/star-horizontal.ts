@@ -6,12 +6,15 @@ import {
   Spherical,
   VectorFromSphere,
 } from 'astronomy-engine';
-import type { HorizontalPosition } from '../ephemeris/types.ts';
+import type { EquatorialPosition, HorizontalPosition } from '../ephemeris/types.ts';
 import { toObserver } from '../ephemeris/astronomy-input.ts';
 import type { GeoPoint } from '../weather/geo-point.ts';
-import type { Star } from './catalog.ts';
 
-export const starsHorizontal = (stars: readonly Star[], position: GeoPoint, date: Date): HorizontalPosition[] => {
+export const starsHorizontal = (
+  stars: readonly EquatorialPosition[],
+  position: GeoPoint,
+  date: Date,
+): HorizontalPosition[] => {
   const time = MakeTime(date);
   const rotation = Rotation_EQJ_HOR(time, toObserver(position));
   return stars.map((star) => {

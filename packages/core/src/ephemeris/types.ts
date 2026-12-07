@@ -21,3 +21,8 @@ export interface HorizontalPosition {
   altitude: number;
   azimuth: number;
 }
+
+export interface EquatorialPosition {
+  raDeg: number;
+  decDeg: number;
+}

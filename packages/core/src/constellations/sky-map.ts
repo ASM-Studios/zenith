@@ -3,6 +3,7 @@ import { moonIllumination } from '../ephemeris/moon-illumination.ts';
 import type { HorizontalPosition } from '../ephemeris/types.ts';
 import type { GeoPoint } from '../weather/geo-point.ts';
 import { loadSkyCatalog } from './catalog.ts';
+import type { CompassPoint } from './compass.ts';
 import { starsHorizontal } from './star-horizontal.ts';
 import { projectStereographic } from './stereographic.ts';
 import type { SkyPoint } from './stereographic.ts';
@@ -22,7 +23,7 @@ export interface SkyMapMoon extends SkyPoint {
   fraction: number;
 }
 
-export type Cardinal = 'N' | 'E' | 'S' | 'W';
+export type Cardinal = Extract<CompassPoint, 'N' | 'E' | 'S' | 'W'>;
 
 export interface SkyMapCardinal extends SkyPoint {
   label: Cardinal;
