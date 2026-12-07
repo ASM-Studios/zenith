@@ -1,20 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { createSelectedPlaceStore, selectedPlaceKey, type KeyValueStorage } from './selected-place.ts';
-
-function memoryStorage(initial: Record<string, string> = {}): KeyValueStorage {
-  const items = new Map(Object.entries(initial));
-  return {
-    async getItem(key) {
-      return items.get(key) ?? null;
-    },
-    async setItem(key, value) {
-      items.set(key, value);
-    },
-    async removeItem(key) {
-      items.delete(key);
-    },
-  };
-}
+import { memoryStorage } from './memory-key-value-storage.fake.ts';
+import { createSelectedPlaceStore, selectedPlaceKey } from './selected-place.ts';
 
 const abisko = { name: 'Abisko', latitude: 68.35, longitude: 18.82 };
 

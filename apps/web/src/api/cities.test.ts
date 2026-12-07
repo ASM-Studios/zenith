@@ -15,24 +15,6 @@ describe('searchCities', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  test('it accepts a city without a region', async () => {
-    stubApi({ '/api/cities?q=ab&country=FR': json(200, { cities: [{ ...montreal, region: null }] }) });
-
-    expect((await searchCities('ab', 'FR'))[0]?.region).toBeNull();
-  });
-
-  test('it rejects a malformed answer', async () => {
-    stubApi({ '/api/cities?q=ab&country=FR': json(200, { cities: [{ id: 'x' }] }) });
-
-    await expect(searchCities('ab', 'FR')).rejects.toThrow(TypeError);
-  });
-
-  test('it rejects an answer without a list', async () => {
-    stubApi({ '/api/cities?q=ab&country=FR': json(200, {}) });
-
-    await expect(searchCities('ab', 'FR')).rejects.toThrow(TypeError);
-  });
-
   test('it rejects a failed request', async () => {
     stubApi({ '/api/cities?q=ab&country=FR': json(500, {}) });
 

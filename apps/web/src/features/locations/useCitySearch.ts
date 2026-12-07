@@ -1,6 +1,6 @@
-import { type CountryCode, isCityQuery } from '@zenith/core';
+import { type City, type CountryCode, isCityQuery } from '@zenith/core';
 import { useEffect, useState } from 'react';
-import { type City, searchCities } from '../../api/cities.ts';
+import { searchCities } from '../../api/cities.ts';
 
 export const debounceMs = 300;
 

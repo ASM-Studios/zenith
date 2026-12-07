@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { countries } from './countries.ts';
-import { countryName, defaultCountry, sortedCountries } from './country-names.ts';
+import { countryName, defaultCountry, preferredCountry, sortedCountries } from './country-names.ts';
 
 describe('countryName', () => {
   it('returns the English name for en', () => {
@@ -56,5 +56,15 @@ describe('sortedCountries', () => {
     const before = countries.map((country) => country.code);
     sortedCountries('en');
     expect(countries.map((country) => country.code)).toEqual(before);
+  });
+});
+
+describe('preferredCountry', () => {
+  it('keeps a known stored code', () => {
+    expect(preferredCountry('SE', 'fr-FR')).toBe('SE');
+  });
+
+  it.each([null, 'ZZ'])('falls back to the locale region when the stored value is %s', (stored) => {
+    expect(preferredCountry(stored, 'en-GB')).toBe('GB');
   });
 });

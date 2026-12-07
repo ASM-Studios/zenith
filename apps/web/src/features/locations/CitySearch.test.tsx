@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import type { City } from '../../api/cities.ts';
+import type { City } from '@zenith/core';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { montreal } from '../../test/cities.ts';
 import { fill } from '../../test/fill-field.ts';

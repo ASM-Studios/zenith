@@ -1,7 +1,7 @@
-import { countryName } from '@zenith/core';
+import { cityDetail } from '@zenith/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { City } from '../../api/cities.ts';
+import type { City } from '@zenith/core';
 import { readStoredCountry, writeStoredCountry } from './country-storage.ts';
 import { CountrySelect } from './CountrySelect.tsx';
 import { LocationField } from './LocationField.tsx';
@@ -44,9 +44,7 @@ export function CitySearch({ onPick }: Props) {
               <li key={city.id}>
                 <button className="city-search__result" type="button" onClick={() => pick(city)}>
                   <span>{city.name}</span>
-                  <span className="city-search__place">
-                    {[city.region, countryName(city.country, i18n.language)].filter(Boolean).join(', ')}
-                  </span>
+                  <span className="city-search__place">{cityDetail(city, i18n.language)}</span>
                 </button>
               </li>
             ))}

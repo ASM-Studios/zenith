@@ -1,4 +1,4 @@
-import { type CountryCode, defaultCountry, isCountryCode } from '@zenith/core';
+import { type CountryCode, preferredCountry } from '@zenith/core';
 
 export const countryStorageKey = 'zenith.cityCountry';
 
@@ -11,8 +11,7 @@ function storedValue(): string | null {
 }
 
 export function readStoredCountry(): CountryCode {
-  const raw = storedValue();
-  return raw !== null && isCountryCode(raw) ? raw : defaultCountry(navigator.language);
+  return preferredCountry(storedValue(), navigator.language);
 }
 
 export function writeStoredCountry(code: CountryCode): void {

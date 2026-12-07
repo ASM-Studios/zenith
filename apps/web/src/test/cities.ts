@@ -1,4 +1,4 @@
-import type { City } from '../api/cities.ts';
+import type { City } from '@zenith/core';
 
 export const montreal: City = {
   id: 1,
