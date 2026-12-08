@@ -26,6 +26,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+async function hourlyOptions() {
+  const hourly = await screen.findByRole('region', { name: 'Next 48 hours' });
+  return within(hourly)
+    .getAllByRole('option')
+    .map((option) => option.textContent);
+}
+
 async function chooseHourlySource(value: string) {
   const hourly = await screen.findByRole('region', { name: 'Next 48 hours' });
   fireEvent.change(within(hourly).getByRole('combobox', { name: 'Source for Next 48 hours' }), { target: { value } });
@@ -47,14 +54,26 @@ describe('weather source choice', () => {
     );
   });
 
-  test('offers automatic and every browser source', async () => {
+  test('falls back to the browser sources when the server does not list them', async () => {
     renderWeather(parisPath, clientWith(memoryStorage(), working, apiStopped, savedAt));
 
-    const hourly = await screen.findByRole('region', { name: 'Next 48 hours' });
-    const options = within(hourly)
-      .getAllByRole('option')
-      .map((option) => option.textContent);
-    expect(options).toEqual(['Automatic', 'Open-Meteo', 'MET Norway']);
+    expect(await hourlyOptions()).toEqual(['Automatic', 'Open-Meteo', 'MET Norway']);
+  });
+
+  test('offers the sources the server lists for the location', async () => {
+    stubApi({
+      '/api/auth/get-session': json(200, null),
+      '/api/weather/sources?dataType=hourly&latitude=48.85&longitude=2.35': json(200, {
+        dataType: 'hourly',
+        sources: [
+          { id: 'open-meteo', attribution: { ...stubAttribution, name: 'Open-Meteo' } },
+          { id: 'meteo-france', attribution: { ...stubAttribution, name: 'Meteo-France' } },
+        ],
+      }),
+    });
+    renderWeather(parisPath, clientWith(memoryStorage(), working, apiStopped, savedAt));
+
+    await vi.waitFor(async () => expect(await hourlyOptions()).toEqual(['Automatic', 'Open-Meteo', 'Meteo-France']));
   });
 
   test('keeps the choice after a reload while signed out', async () => {
