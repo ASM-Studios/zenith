@@ -1,5 +1,6 @@
 import type { Page } from 'playwright';
 import type { Session } from '../src/dev/screenshot-plan.ts';
+import { auroraOvalPath, auroraOvalReading } from './screenshot-aurora.ts';
 import { weatherReading } from './screenshot-weather.ts';
 
 const apiPattern = /\/(api|ping)(\/|$)/;
@@ -19,6 +20,9 @@ function bodyFor(url: URL, method: string, session: Session): unknown {
   }
   if (url.pathname === '/api/me/locations' && method === 'GET') {
     return sampleLocations;
+  }
+  if (url.pathname === auroraOvalPath) {
+    return auroraOvalReading();
   }
   return weatherReading(url.pathname) ?? {};
 }

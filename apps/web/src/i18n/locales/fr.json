@@ -309,7 +309,24 @@
     "globe": {
       "label": "Globe terrestre",
       "hint": "Faites glisser pour tourner le globe, faites défiler ou pincez pour zoomer. Quand le globe a le focus, les flèches le tournent et les touches + et - zooment.",
-      "unsupported": "Ce navigateur ne peut pas dessiner le globe 3D car WebGL n’est pas disponible."
+      "unsupported": "Ce navigateur ne peut pas dessiner le globe 3D car WebGL n’est pas disponible.",
+      "labelWithAurora": "Globe terrestre avec la prévision d’aurores pour {{time}}"
+    },
+    "aurora": {
+      "title": "Prévision d’aurores",
+      "forecast": "Prévision pour {{time}}, d’après le modèle OVATION.",
+      "scale": "Probabilité d’une aurore au zénith",
+      "stops": {
+        "noActivity": "Moins de 2 % : aucune activité, non dessiné",
+        "2": "2 % : faible, rarement visible",
+        "18": "18 % : seuil de visibilité",
+        "50": "50 % : probable",
+        "90": "90 % et plus : très probable"
+      },
+      "peakNorth": "Hémisphère nord : jusqu’à {{probabilityPercent}} % vers la latitude {{latitude}}°, longitude {{longitude}}°.",
+      "peakSouth": "Hémisphère sud : jusqu’à {{probabilityPercent}} % vers la latitude {{latitude}}°, longitude {{longitude}}°.",
+      "noPeakNorth": "Hémisphère nord : aucune activité.",
+      "noPeakSouth": "Hémisphère sud : aucune activité."
     }
   }
 }

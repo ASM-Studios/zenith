@@ -3,8 +3,9 @@ import { StrictMode } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
+import type { EarthGlobeProps } from './EarthGlobe.tsx';
 import { EarthGlobe } from './EarthGlobe.tsx';
-import { fakeRenderer, stubColorScheme, stubResizeObserver } from './globe-test-doubles.ts';
+import { fakeRenderer, overlayImage, overlayMesh, stubColorScheme, stubResizeObserver } from './globe-test-doubles.ts';
 import { createWebGlRenderer } from './webgl-renderer.ts';
 import { supportsWebGl } from './webgl-support.ts';
 
@@ -14,13 +15,23 @@ vi.mock('./webgl-renderer.ts');
 const hint =
   'Drag to turn the globe, scroll or pinch to zoom. When the globe has focus, the arrow keys turn it and the + and - keys zoom.';
 
-function renderGlobe({ strict = false } = {}) {
-  const globe = (
+function globeElement(props: EarthGlobeProps) {
+  return (
     <I18nextProvider i18n={i18nFor('en')}>
-      <EarthGlobe />
+      <EarthGlobe {...props} />
     </I18nextProvider>
   );
+}
+
+function renderGlobe({ strict = false, ...props }: EarthGlobeProps & { strict?: boolean } = {}) {
+  const globe = globeElement(props);
   return render(strict ? <StrictMode>{globe}</StrictMode> : globe);
+}
+
+function lastOverlayVisibility(renderer: ReturnType<typeof fakeRenderer>): boolean {
+  const scene = renderer.render.mock.lastCall?.[0];
+  if (scene === undefined) throw new Error('the globe was not rendered');
+  return overlayMesh(scene).material.visible;
 }
 
 let created: Array<ReturnType<typeof fakeRenderer>>;
@@ -83,5 +94,30 @@ describe('earth globe', () => {
 
     expect(second.dispose).toHaveBeenCalledTimes(1);
     expect(document.querySelector('canvas')).toBeNull();
+  });
+
+  test('shows the overlay when it is given and hides it when it is cleared', () => {
+    const { rerender } = renderGlobe();
+    const renderer = createdRenderer(0);
+
+    rerender(globeElement({ overlay: overlayImage() }));
+
+    expect(lastOverlayVisibility(renderer)).toBe(true);
+
+    rerender(globeElement({ overlay: null }));
+
+    expect(lastOverlayVisibility(renderer)).toBe(false);
+  });
+
+  test('draws an overlay given at first render', () => {
+    renderGlobe({ overlay: overlayImage() });
+
+    expect(lastOverlayVisibility(createdRenderer(0))).toBe(true);
+  });
+
+  test('names the globe with the given label', () => {
+    renderGlobe({ label: 'Earth globe with the aurora' });
+
+    expect(screen.getByRole('group', { name: 'Earth globe with the aurora' })).toBeTruthy();
   });
 });
