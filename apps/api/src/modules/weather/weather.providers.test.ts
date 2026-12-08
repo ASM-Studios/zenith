@@ -10,15 +10,16 @@ function alertsSourceAt(location: GeoPoint, meteoFranceApiKey?: string) {
 }
 
 describe('createWeatherProviders', () => {
-  it('registers Open-Meteo, MET Norway and MET Norway alerts without a Meteo-France key', () => {
+  it('registers the forecast sources, then MET Norway alerts and MeteoAlarm, without a Meteo-France key', () => {
     expect(createWeatherProviders({ metNorwayContact }).map(({ id }) => id)).toEqual([
       'open-meteo',
       'met-norway',
       'met-norway-alerts',
+      'meteoalarm',
     ]);
   });
 
-  it('puts Meteo-France vigilance before MET Norway alerts when its key is set', () => {
+  it('puts Meteo-France vigilance before the other alert sources when its key is set', () => {
     const providers = createWeatherProviders({ metNorwayContact, meteoFranceApiKey: 'key' });
 
     expect(providers.map(({ id }) => id)).toEqual([
@@ -26,12 +27,14 @@ describe('createWeatherProviders', () => {
       'met-norway',
       'meteo-france-vigilance',
       'met-norway-alerts',
+      'meteoalarm',
     ]);
   });
 
   it('answers alerts with the national source of the point by default', () => {
     expect(alertsSourceAt({ latitude: 69.65, longitude: 18.96 }, 'key')).toBe('met-norway-alerts');
     expect(alertsSourceAt({ latitude: 48.85, longitude: 2.35 }, 'key')).toBe('meteo-france-vigilance');
+    expect(alertsSourceAt({ latitude: 59.33, longitude: 18.07 }, 'key')).toBe('meteoalarm');
     expect(alertsSourceAt({ latitude: 48.85, longitude: 2.35 })).toBeUndefined();
   });
 });

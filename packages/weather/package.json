@@ -20,6 +20,11 @@
       "types": "./dist/adapters/providers/met-norway-alerts/provider.d.ts",
       "default": "./dist/adapters/providers/met-norway-alerts/provider.js"
     },
+    "./meteoalarm": {
+      "@zenith/source": "./src/adapters/providers/meteoalarm/provider.ts",
+      "types": "./dist/adapters/providers/meteoalarm/provider.d.ts",
+      "default": "./dist/adapters/providers/meteoalarm/provider.js"
+    },
     "./meteo-france-vigilance": {
       "@zenith/source": "./src/adapters/providers/meteo-france-vigilance/provider.ts",
       "types": "./dist/adapters/providers/meteo-france-vigilance/provider.d.ts",
