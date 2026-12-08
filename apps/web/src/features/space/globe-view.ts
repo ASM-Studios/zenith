@@ -5,6 +5,7 @@ import { lonLatToPoint } from './geo-uv.ts';
 import { readGlobeColors, watchColorScheme } from './globe-colors.ts';
 import type { OrbitLimits } from './globe-orbit.ts';
 import { orbitByKey } from './globe-orbit.ts';
+import type { OverlayImage } from './globe-scene.ts';
 import { createGlobeScene } from './globe-scene.ts';
 
 export interface GlobeRenderer {
@@ -17,6 +18,7 @@ export interface GlobeRenderer {
 export type RendererFactory = () => GlobeRenderer;
 
 export interface GlobeView {
+  setOverlay(image: OverlayImage | null): void;
   dispose(): void;
 }
 
@@ -73,6 +75,11 @@ export function mountGlobeView(container: HTMLElement, createRenderer: RendererF
   controls.addEventListener('change', render);
   container.addEventListener('keydown', onKeyDown);
 
+  function setOverlay(image: OverlayImage | null): void {
+    globe.setOverlay(image);
+    render();
+  }
+
   function dispose(): void {
     container.removeEventListener('keydown', onKeyDown);
     controls.removeEventListener('change', render);
@@ -84,5 +91,5 @@ export function mountGlobeView(container: HTMLElement, createRenderer: RendererF
     renderer.domElement.remove();
   }
 
-  return { dispose };
+  return { setOverlay, dispose };
 }

@@ -1,4 +1,8 @@
-import { vi } from 'vitest';
+import { Mesh, MeshBasicMaterial, SphereGeometry } from 'three';
+import type { Object3D, Scene } from 'three';
+import { assert, vi } from 'vitest';
+import { OVERLAY_NAME } from './globe-scene.ts';
+import type { OverlayImage } from './globe-scene.ts';
 import type { GlobeRenderer } from './globe-view.ts';
 
 export function fakeRenderer() {
@@ -65,4 +69,20 @@ export function stubColorScheme() {
     fire: (): void => listeners.forEach((listener) => listener()),
     listenerCount: (): number => listeners.size,
   };
+}
+
+export function overlayImage(width = 4, height = 2): OverlayImage {
+  return { data: new Uint8Array(width * height * 4).fill(128), width, height };
+}
+
+function isOverlayMesh(object: Object3D | undefined): object is Mesh<SphereGeometry, MeshBasicMaterial> {
+  return (
+    object instanceof Mesh && object.geometry instanceof SphereGeometry && object.material instanceof MeshBasicMaterial
+  );
+}
+
+export function overlayMesh(scene: Scene): Mesh<SphereGeometry, MeshBasicMaterial> {
+  const overlay = scene.getObjectByName(OVERLAY_NAME);
+  assert(isOverlayMesh(overlay), 'the globe has no overlay');
+  return overlay;
 }

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { fakeRenderer, stubColorScheme, stubResizeObserver } from './globe-test-doubles.ts';
+import { fakeRenderer, overlayImage, stubColorScheme, stubResizeObserver } from './globe-test-doubles.ts';
 import type { GlobeView } from './globe-view.ts';
 import { mountGlobeView } from './globe-view.ts';
 
@@ -98,6 +98,18 @@ describe('globe view', () => {
     scheme.fire();
 
     expect(renderer.render).toHaveBeenCalledTimes(1);
+  });
+
+  test('renders once when the overlay changes', () => {
+    const { renderer, view: mounted } = mount();
+
+    mounted.setOverlay(overlayImage());
+
+    expect(renderer.render).toHaveBeenCalledTimes(1);
+
+    mounted.setOverlay(null);
+
+    expect(renderer.render).toHaveBeenCalledTimes(2);
   });
 
   test('releases the canvas, renderer, observer and listeners on dispose', () => {
