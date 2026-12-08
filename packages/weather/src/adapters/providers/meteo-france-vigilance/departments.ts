@@ -1,4 +1,4 @@
-import { isInBox, type BoundingBox, type Coverage, type GeoPoint } from '@zenith/core';
+import { isInBox, widenBox, type BoundingBox, type Coverage, type GeoPoint } from '@zenith/core';
 import { z } from 'zod';
 import { distanceToRingsKm, ringsBoundingBox, ringsContain, type Ring } from '../shared/rings.ts';
 import outlines from './department-outlines.json' with { type: 'json' };
@@ -17,18 +17,9 @@ const OutlinesSchema = z.record(
   z.array(z.array(z.array(z.tuple([z.number(), z.number()])).min(3)).min(1)).min(1),
 );
 
-function widened(box: BoundingBox): BoundingBox {
-  return {
-    south: box.south - BOX_MARGIN_DEGREES,
-    west: box.west - BOX_MARGIN_DEGREES,
-    north: box.north + BOX_MARGIN_DEGREES,
-    east: box.east + BOX_MARGIN_DEGREES,
-  };
-}
-
 const departments: Department[] = Object.entries(OutlinesSchema.parse(outlines)).map(([code, polygons]) => {
   const rings = polygons.flat();
-  return { code, rings, box: widened(ringsBoundingBox(rings)) };
+  return { code, rings, box: widenBox(ringsBoundingBox(rings), BOX_MARGIN_DEGREES) };
 });
 
 export const DEPARTMENT_COVERAGE: Coverage = { kind: 'regions', regions: departments.map(({ box }) => box) };
