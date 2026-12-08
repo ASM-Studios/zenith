@@ -35,7 +35,7 @@ Every type has a Zod schema next to it (`CurrentConditionsSchema`, `HourlyForeca
 - Instants are ISO 8601 strings with a timezone (`2026-01-15T22:00:00Z`). Daily entries use the local calendar date of the location (`2026-01-15`).
 - `condition` is one of `WEATHER_CONDITIONS`. Each provider maps its own codes (WMO codes, MET Norway symbol codes...) to that list.
 - Hourly entries carry the cloud cover per layer (low, mid, high) needed by the night-sky and aurora indices.
-- Alert severity follows the CAP scale `minor`, `moderate`, `severe`, `extreme`. Meteo-France vigilance colours map to it (yellow to moderate, orange to severe, red to extreme). Green is no alert.
+- Alert severity follows the CAP scale `minor`, `moderate`, `severe`, `extreme`. Meteo-France vigilance colours and EUMETNET awareness levels (`2; yellow; Moderate`) map to it (yellow to moderate, orange to severe, red to extreme). Green is no alert. Alerts are sorted by start, then by severity, most severe first (`compareAlerts`).
 
 ## Errors
 
@@ -55,7 +55,7 @@ Every error extends `ProviderError` and carries the `providerId`. The API reads 
 
 `packages/weather` holds the providers and the stale logic, `packages/cache` the cache they store into, and `apps/api/src/modules/weather` serves them to the clients. It depends only on `WeatherProvider`, so a new source needs no change there.
 
-- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway, then Meteo-France vigilance when `METEO_FRANCE_API_KEY` is set (built in `apps/api/src/modules/weather/weather.providers.ts`).
+- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway, then Meteo-France vigilance when `METEO_FRANCE_API_KEY` is set, then MET Norway alerts (built in `apps/api/src/modules/weather/weather.providers.ts`). National alert sources come before the European ones.
 - **Selection.** For each request, the first provider for which `offersDataType` holds wins, trying first the `provider` query parameter, then the signed-in user's source preference for the data type (`sourcePreferences.current`, `sourcePreferences.airQuality`...), then their `sourcePreferences.weather`, then the registration order. An unknown or unfit preference is skipped.
 - **Cache.** Entries live in the Redis cache under `weather:<provider id>:<data type>:<latitude>:<longitude>`, the location rounded to 2 decimals (about 1 km); the provider is queried at that rounded location. A second request in the same cell inside the freshness TTL does not call the provider.
 - **Freshness.** `current` 10 min, `hourly` 30 min, `daily` 3 h, `airQuality` 1 h, `pollen` 3 h, `alerts` 5 min. Redis keeps each entry 24 h longer so it can be served stale.
@@ -145,13 +145,24 @@ export function createExampleProvider(baseUrl: string): WeatherProvider {
 
 `createMetNorwayProvider` (`packages/weather/src/adapters/providers/met-norway`) uses Locationforecast 2.0 (`complete`) and needs no API key. Its data is under CC BY 4.0.
 
-- Global coverage, data types `current`, `hourly` (48 hours) and `daily` (7 days). No air quality, pollen or alerts.
+- Global coverage, data types `current`, `hourly` (48 hours) and `daily` (7 days). No air quality or pollen; alerts come from `met-norway-alerts`.
 - Every request carries `User-Agent: zenith/1.0 <contact>`, the contact being `MET_NORWAY_CONTACT` (an email or a URL, the repository URL by default). Coordinates are sent with at most 4 decimals.
 - Without `contact` (the web app), the provider sends no `User-Agent` and no `If-Modified-Since`, so the browser makes a simple CORS request that needs no preflight. The MET Norway terms accept the `Origin` header the browser adds as identification for low-volume sites. The web app only calls it when the API does not answer, and still waits for `Expires`.
 - One forecast document per location feeds the three data types. It is kept in memory (500 locations at most) until its `Expires` time, 1 minute when the header is missing. After that the request carries `If-Modified-Since`, and a `304` keeps the stored document.
 - Wind speeds are converted from m/s to km/h. `apparentTemperatureCelsius` and `visibilityMeters` are `null`, and `uvIndex` is the clear-sky index.
 - `symbol_code` maps to `WEATHER_CONDITIONS` without its `_day`, `_night` or `_polartwilight` suffix, which gives `isDay` (`null` for polar twilight). An unknown code is an `invalid-response`.
 - `daily` groups the 6-hour blocks (00, 06, 12 and 18 UTC) by UTC date, and takes the condition of the 12 UTC block. The first and the last day can be partial.
+
+## MET Norway alerts
+
+`createMetNorwayAlertsProvider({ contact })` (`packages/weather/src/adapters/providers/met-norway-alerts`) reads MetAlerts 2.0 (`current.json?lat=&lon=&lang=en`), the current warnings of MET Norway for a point. It needs no API key, sends the same `User-Agent` as MET Norway and shares its attribution (CC BY 4.0).
+
+- Data type `alerts` only, under its own id `met-norway-alerts`, since the forecast provider `met-norway` covers the whole world and MetAlerts only Norway.
+- Server only: it is exported from `@zenith/weather/met-norway-alerts`, not from the package root, so the country boxes stay out of the web bundle.
+- Coverage is 98 boxes over Norway, Svalbard and Jan Mayen, plus 30 km of sea, from the Natural Earth 1:50m country outlines (public domain): `scripts/country_boxes.py <countries.geojson> packages/weather/src/adapters/providers/shared/country-boxes.json NO` (which adds or replaces the listed countries in the file, read through `countryCoverage`) keeps each 0.25 degree cell whose center is in Norway, or at sea within 30 km of it. A cell whose center is in another country is left out, so Gothenburg, Kiruna or Murmansk are not covered; a few border points are (Stromstad, Kilpisjarvi), and MetAlerts answers them with no alert.
+- Land and marine warnings are both returned. Marine ones only reach points at sea, so within the 30 km margin; the fishing banks further offshore are not covered.
+- `awareness_level` gives the severity and `awareness_type` the type through `parseAwarenessLevel` and `alertTypeOfAwarenessType` in `@zenith/core`: wind `wind`, snow and ice `snow-ice`, thunderstorms `thunderstorm`, fog `fog`, high and low temperature `heat` and `cold`, coastal events `coastal`, forest fires `forest-fire`, avalanches `avalanche`, rain `rain`, floods and rain floods `flood`, anything else `other`.
+- Each warning becomes one alert with its MET id, the title `<event>, <colour> level, <area>` (for example `Gale, yellow level, Roest Bank`), the English description and `when.interval` as `startsAt` and `endsAt`. Green, cancelled and ended warnings are left out.
 
 ## Meteo-France vigilance
 
