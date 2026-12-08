@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { FRESH_TTL_SECONDS } from '../src/domain/cache-policy.ts';
 import { weatherDataSchemas } from '../src/domain/data.ts';
 import { WeatherSourceError } from '../src/domain/errors.ts';
-import { paris, weatherSetup } from '../src/testing/weather-setup.ts';
+import { failure, paris, weatherSetup } from '../src/testing/weather-setup.ts';
 
 const transientErrors: [string, ProviderError][] = [
   ['timeout', new ProviderTimeoutError('stub', 'timed out')],
@@ -27,13 +27,6 @@ async function withExpiredEntry(error: ProviderError) {
   const cachedAt = setup.clock.now();
   setup.clock.advanceSeconds(FRESH_TTL_SECONDS.hourly + 60);
   return { failing: setup.serviceWith([createStubWeatherProvider({ error })]), cachedAt, logger: setup.logger };
-}
-
-function failure(promise: Promise<unknown>) {
-  return promise.then(
-    () => expect.fail('expected the call to fail'),
-    (error: unknown) => error,
-  );
 }
 
 describe('weather service on a provider error', () => {

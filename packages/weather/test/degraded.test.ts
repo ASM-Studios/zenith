@@ -10,7 +10,7 @@ import { createStubWeatherProvider } from '@zenith/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { FRESH_TTL_SECONDS } from '../src/domain/cache-policy.ts';
 import { WeatherSourceError } from '../src/domain/errors.ts';
-import { paris, weatherSetup } from '../src/testing/weather-setup.ts';
+import { failure, paris, weatherSetup } from '../src/testing/weather-setup.ts';
 
 function failingFirst(errors: ProviderError[]) {
   const base = createStubWeatherProvider();
@@ -24,13 +24,6 @@ function failingFirst(errors: ProviderError[]) {
 const timeout = () => new ProviderTimeoutError('stub', 'timed out');
 const unavailable = () => new ProviderUnavailableError('stub', 'HTTP 503');
 const rateLimited = (retryAfterSeconds?: number) => new ProviderQuotaError('stub', 'HTTP 429', { retryAfterSeconds });
-
-function failure(promise: Promise<unknown>) {
-  return promise.then(
-    () => expect.fail('expected the call to fail'),
-    (error: unknown) => error,
-  );
-}
 
 async function withExpiredEntry() {
   const setup = weatherSetup();
