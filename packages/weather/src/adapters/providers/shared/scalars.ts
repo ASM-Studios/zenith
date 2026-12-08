@@ -1,4 +1,7 @@
+import { InstantSchema } from '@zenith/core';
 import { z } from 'zod';
+
+export const UtcInstantSchema = InstantSchema.transform((instant) => new Date(instant).toISOString());
 
 export const optionalNumber = z.number().nullable().default(null);
 
