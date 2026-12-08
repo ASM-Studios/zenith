@@ -9,3 +9,5 @@ export const weatherQuery = z.object({
   longitude: coordinate(-180, 180),
   provider: z.string().min(1).max(64).optional(),
 });
+
+export const pointQuery = weatherQuery.pick({ latitude: true, longitude: true });

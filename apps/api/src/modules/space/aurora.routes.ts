@@ -1,10 +1,8 @@
 import { auroraOvalPoints, AuroraRasterSchema, sampleAuroraProbability } from '@zenith/core';
 import type { FastifyPluginAsync } from 'fastify';
 import { describeIssues } from '../../lib/zod-issues.ts';
-import { weatherQuery } from '../weather/weather.schema.ts';
+import { pointQuery } from '../weather/weather.schema.ts';
 import { noData, readSpaceWeather, type SpaceWeatherReadOptions } from './space.read.ts';
-
-const pointQuery = weatherQuery.pick({ latitude: true, longitude: true });
 
 export const auroraRoutes: FastifyPluginAsync<SpaceWeatherReadOptions> = async (app, read) => {
   app.get('/api/space-weather/aurora/probability', async (request, reply) => {

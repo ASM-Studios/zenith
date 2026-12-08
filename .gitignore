@@ -24,6 +24,7 @@ coverage/
 
 # Python
 __pycache__/
+.venv/
 
 # Expo
 .expo/
@@ -31,4 +32,5 @@ __pycache__/
 local.properties
 
 # Downloaded datasets
-data/
+data/*
+!data/light-pollution/

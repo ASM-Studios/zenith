@@ -32,4 +32,5 @@ COPY --from=build /app/packages/cache/dist packages/cache/dist
 COPY --from=build /app/packages/weather/dist packages/weather/dist
 COPY --from=build /app/apps/api/dist apps/api/dist
 COPY apps/api/drizzle apps/api/drizzle
+COPY data/light-pollution data/light-pollution
 CMD ["apps/api/dist/server.js"]

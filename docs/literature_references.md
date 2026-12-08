@@ -25,13 +25,13 @@ The night-sky index implements equations 20–22, evaluated at the zenith (obser
 
 Duriscoe, D. M., Anderson, S. J., Luginbuhl, C. B., & Baugh, K. E. (2018). A simplified model of all-sky artificial sky glow derived from VIIRS Day/Night band data. *Journal of Quantitative Spectroscopy and Radiative Transfer, 214*, 133–145. https://doi.org/10.1016/j.jqsrt.2018.04.028
 
-Both indices implement equations 9 and 11. The calibration constant 562.72 was fit against 24 NPS field sites in the western United States; absolute values may shift ±30 % in Europe. Attribution required on the Sources screen.
+Both indices implement equations 9 and 11, computed by `scripts/light_pollution` ([light-pollution.md](light-pollution.md)). The calibration constant 562.72 was fit against 24 NPS field sites in the western United States; absolute values may shift ±30 % in Europe. Attribution required on the Sources screen.
 
 ### Elvidge et al. (2021) — VIIRS nighttime-lights grid (CC BY 4.0)
 
 Elvidge, C. D., Zhizhin, M., Ghosh, T., Hsu, F.-C., & Taneja, J. (2021). Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019. *Remote Sensing, 13*(5), 922. https://doi.org/10.3390/rs13050922
 
-Annual masked average radiance (nW/cm²/sr), from the Earth Observation Group (EOG), Colorado School of Mines. License: CC BY 4.0 (https://eogdata.mines.edu/files/EOG_products_CC_License.pdf). Read offline; EOG attribution on the Sources screen. Product page: https://eogdata.mines.edu/products/vnl/
+Annual masked average radiance (nW/cm²/sr), from the Earth Observation Group (EOG), Colorado School of Mines. License: CC BY 4.0 (https://eogdata.mines.edu/files/EOG_products_CC_License.pdf). Preprocessed into a local grid read offline; EOG attribution on the Sources screen. Product page: https://eogdata.mines.edu/products/vnl/
 
 ---
 

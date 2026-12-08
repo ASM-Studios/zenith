@@ -68,12 +68,20 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Source: Elvidge, C. D., Zhizhin, M., Ghosh, T., Hsu, F.-C. & Taneja, J. (2021). Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019. *Remote Sensing, 13*(5), 922. https://doi.org/10.3390/rs13050922
 - Product page: https://eogdata.mines.edu/products/vnl/
 - Attribution: `Nighttime lights: Earth Observation Group, Colorado School of Mines (Elvidge et al., 2021), CC BY 4.0`, shown on the Sources screen
+- Notice required by EOG: `This product was made utilizing VIIRS Nighttime Lights (VNL) data produced by the Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines.` Short form where space is tight: `Source: EOG, Colorado School of Mines.`
+- Changes: the light pollution grid is derived from this data (weighted by pixel area, convolved with the skyglow model, resampled, quantized and masked to land, see [docs/light-pollution.md](docs/light-pollution.md))
 
 ### Skyglow model (Duriscoe et al. 2018)
 
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Source: Duriscoe, D. M., Anderson, S. J., Luginbuhl, C. B. & Baugh, K. E. (2018). A simplified model of all-sky artificial sky glow derived from VIIRS Day/Night band data. *Journal of Quantitative Spectroscopy and Radiative Transfer, 214*, 133-145. https://doi.org/10.1016/j.jqsrt.2018.04.028
-- Attribution: `Skyglow model: Duriscoe et al. (2018), CC BY 4.0`. The equations are reimplemented in `packages/core`, not copied.
+- Attribution: `Skyglow model: Duriscoe et al. (2018), CC BY 4.0`. The equations are reimplemented in `scripts/light_pollution`, not copied.
+
+### Natural Earth land polygons
+
+- Licence: public domain
+- Source: https://www.naturalearthdata.com, used to keep only land and coasts in the light pollution grid
+- Attribution: `Made with Natural Earth`. Courtesy credit, not required.
 
 ## Software
 

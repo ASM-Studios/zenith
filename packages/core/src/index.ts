@@ -7,3 +7,4 @@ export * from './ephemeris/index.ts';
 export * from './constellations/index.ts';
 export * from './space-weather/index.ts';
 export * from './cities/index.ts';
+export * from './light-pollution/index.ts';
