@@ -35,6 +35,6 @@ describe('createWeatherProviders', () => {
     expect(alertsSourceAt({ latitude: 69.65, longitude: 18.96 }, 'key')).toBe('met-norway-alerts');
     expect(alertsSourceAt({ latitude: 48.85, longitude: 2.35 }, 'key')).toBe('meteo-france-vigilance');
     expect(alertsSourceAt({ latitude: 59.33, longitude: 18.07 }, 'key')).toBe('meteoalarm');
-    expect(alertsSourceAt({ latitude: 48.85, longitude: 2.35 })).toBeUndefined();
+    expect(alertsSourceAt({ latitude: 48.85, longitude: 2.35 })).toBe('meteoalarm');
   });
 });

@@ -1,0 +1,44 @@
+{
+  "warnings": [
+    {
+      "alert": {
+        "identifier": "2.49.0.0.276.0.DE.1",
+        "msgType": "Alert",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Frost",
+            "description": "Frost expected in Stadt Muenchen.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T20:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "6; low-temperature"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Stadt Muenchen",
+                "geocode": [
+                  {
+                    "valueName": "EMMA_ID",
+                    "value": "DE056"
+                  },
+                  {
+                    "valueName": "WARNCELLID",
+                    "value": "909184999"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
