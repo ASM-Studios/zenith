@@ -34,6 +34,13 @@ export const routes: RouteObject[] = [
             path: 'sky',
             lazy: () => import('./features/sky/SkyPage.tsx').then(({ SkyPage }) => ({ Component: SkyPage })),
           },
+          {
+            path: 'space-weather',
+            lazy: () =>
+              import('./features/space/SpaceWeatherPage.tsx').then(({ SpaceWeatherPage }) => ({
+                Component: SpaceWeatherPage,
+              })),
+          },
           { path: 'legal', element: <LegalPage /> },
           { path: 'privacy', element: <PrivacyPage /> },
           { path: 'sources', element: <SourcesPage /> },

@@ -1,0 +1,26 @@
+.earth-globe__canvas {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  touch-action: none;
+  cursor: grab;
+}
+
+.earth-globe__canvas:focus-visible {
+  outline: 2px solid var(--watch);
+  outline-offset: 4px;
+}
+
+.earth-globe__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.earth-globe__hint,
+.earth-globe__fallback {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}

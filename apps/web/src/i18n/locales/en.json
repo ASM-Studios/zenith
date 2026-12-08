@@ -17,7 +17,8 @@
     "label": "Main",
     "locations": "Locations",
     "weather": "Weather",
-    "sky": "Sky"
+    "sky": "Sky",
+    "spaceWeather": "Space weather"
   },
   "auth": {
     "nav": {
@@ -301,6 +302,14 @@
       "range": "{{from}} to {{to}}",
       "highlight": "Highlight {{name}}",
       "highlighted": "{{name}} is highlighted."
+    }
+  },
+  "space": {
+    "title": "Space weather",
+    "globe": {
+      "label": "Earth globe",
+      "hint": "Drag to turn the globe, scroll or pinch to zoom. When the globe has focus, the arrow keys turn it and the + and - keys zoom.",
+      "unsupported": "This browser cannot draw the 3D globe because WebGL is not available."
     }
   }
 }

@@ -56,6 +56,13 @@ describe('screenshot plan', () => {
 
   it('signs in only for the pages behind a session', () => {
     const members = screenshotTargets.filter((target) => target.session === 'member');
-    expect(routesOf(members)).toEqual(['locations', 'settings', 'settings/delete-account', 'sky', 'weather']);
+    expect(routesOf(members)).toEqual([
+      'locations',
+      'settings',
+      'settings/delete-account',
+      'sky',
+      'space-weather',
+      'weather',
+    ]);
   });
 });

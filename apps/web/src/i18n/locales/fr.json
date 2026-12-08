@@ -17,7 +17,8 @@
     "label": "Principale",
     "locations": "Lieux",
     "weather": "Météo",
-    "sky": "Ciel"
+    "sky": "Ciel",
+    "spaceWeather": "Météo spatiale"
   },
   "auth": {
     "nav": {
@@ -301,6 +302,14 @@
       "range": "{{from}} à {{to}}",
       "highlight": "Mettre en évidence {{name}}",
       "highlighted": "{{name}} est mise en évidence."
+    }
+  },
+  "space": {
+    "title": "Météo spatiale",
+    "globe": {
+      "label": "Globe terrestre",
+      "hint": "Faites glisser pour tourner le globe, faites défiler ou pincez pour zoomer. Quand le globe a le focus, les flèches le tournent et les touches + et - zooment.",
+      "unsupported": "Ce navigateur ne peut pas dessiner le globe 3D car WebGL n’est pas disponible."
     }
   }
 }
