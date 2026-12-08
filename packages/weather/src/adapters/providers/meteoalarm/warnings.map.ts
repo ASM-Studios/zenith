@@ -8,14 +8,24 @@ import {
   type BoundingBox,
 } from '@zenith/core';
 import { ringsBoundingBox, type Ring } from '../shared/rings.ts';
-import type { FeedInfo, FeedWarning } from './feed.schema.ts';
+import type { FeedArea, FeedInfo, FeedWarning } from './feed.schema.ts';
+import { zoneOfGeocode } from './geocodes.ts';
 import { parseCapPolygon } from './polygon.parse.ts';
 
-export interface WarningArea {
+interface OutlinedArea {
+  kind: 'outline';
   name: string;
   rings: Ring[];
   box: BoundingBox;
 }
+
+interface ZonedArea {
+  kind: 'zones';
+  name: string;
+  zones: string[];
+}
+
+export type WarningArea = OutlinedArea | ZonedArea;
 
 export interface Warning {
   id: string;
@@ -42,11 +52,17 @@ function parameter(info: FeedInfo, name: string): string {
   return info.parameter.find(({ valueName }) => valueName === name)?.value ?? '';
 }
 
+function areaOf({ areaDesc, polygon, geocode }: FeedArea): WarningArea | null {
+  const rings = polygon.map(parseCapPolygon).filter((ring) => ring !== null);
+  if (rings.length > 0) {
+    return { kind: 'outline', name: areaDesc, rings, box: ringsBoundingBox(rings) };
+  }
+  const zones = geocode.map(({ valueName, value }) => zoneOfGeocode(valueName, value)).filter((zone) => zone !== null);
+  return zones.length > 0 ? { kind: 'zones', name: areaDesc, zones } : null;
+}
+
 function areasOf(info: FeedInfo): WarningArea[] {
-  return info.area.flatMap(({ areaDesc, polygon }) => {
-    const rings = polygon.map(parseCapPolygon).filter((ring) => ring !== null);
-    return rings.length > 0 ? [{ name: areaDesc, rings, box: ringsBoundingBox(rings) }] : [];
-  });
+  return info.area.map(areaOf).filter((area) => area !== null);
 }
 
 function warningOf(warning: FeedWarning): Warning | null {
