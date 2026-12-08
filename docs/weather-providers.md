@@ -55,7 +55,7 @@ Every error extends `ProviderError` and carries the `providerId`. The API reads 
 
 `packages/weather` holds the providers and the stale logic, `packages/cache` the cache they store into, and `apps/api/src/modules/weather` serves them to the clients. It depends only on `WeatherProvider`, so a new source needs no change there.
 
-- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway, then Meteo-France vigilance when `METEO_FRANCE_API_KEY` is set, then MET Norway alerts (built in `apps/api/src/modules/weather/weather.providers.ts`). National alert sources come before the European ones.
+- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway, then Meteo-France vigilance when `METEO_FRANCE_API_KEY` is set, then MET Norway alerts, then MeteoAlarm (built in `apps/api/src/modules/weather/weather.providers.ts`). National alert sources come before the European ones.
 - **Selection.** For each request, the first provider for which `offersDataType` holds wins, trying first the `provider` query parameter, then the signed-in user's source preference for the data type (`sourcePreferences.current`, `sourcePreferences.airQuality`...), then their `sourcePreferences.weather`, then the registration order. An unknown or unfit preference is skipped.
 - **Cache.** Entries live in the Redis cache under `weather:<provider id>:<data type>:<latitude>:<longitude>`, the location rounded to 2 decimals (about 1 km); the provider is queried at that rounded location. A second request in the same cell inside the freshness TTL does not call the provider.
 - **Freshness.** `current` 10 min, `hourly` 30 min, `daily` 3 h, `airQuality` 1 h, `pollen` 3 h, `alerts` 5 min. Redis keeps each entry 24 h longer so it can be served stale.
@@ -163,6 +163,18 @@ export function createExampleProvider(baseUrl: string): WeatherProvider {
 - Land and marine warnings are both returned. Marine ones only reach points at sea, so within the 30 km margin; the fishing banks further offshore are not covered.
 - `awareness_level` gives the severity and `awareness_type` the type through `parseAwarenessLevel` and `alertTypeOfAwarenessType` in `@zenith/core`: wind `wind`, snow and ice `snow-ice`, thunderstorms `thunderstorm`, fog `fog`, high and low temperature `heat` and `cold`, coastal events `coastal`, forest fires `forest-fire`, avalanches `avalanche`, rain `rain`, floods and rain floods `flood`, anything else `other`.
 - Each warning becomes one alert with its MET id, the title `<event>, <colour> level, <area>` (for example `Gale, yellow level, Roest Bank`), the English description and `when.interval` as `startsAt` and `endsAt`. Green, cancelled and ended warnings are left out.
+
+## MeteoAlarm
+
+`createMeteoAlarmProvider()` (`packages/weather/src/adapters/providers/meteoalarm`) reads the MeteoAlarm feeds of EUMETNET (`feeds.meteoalarm.org/api/v1/warnings/feeds-<country>`), one JSON feed per country with the warnings of its national weather service. It needs no key. Its data is under CC BY 4.0, credited as `MeteoAlarm, data provided by EUMETNET members`.
+
+- Server only: it is exported from `@zenith/weather/meteoalarm`. The feeds send no CORS header and weigh up to several megabytes.
+- Data type `alerts` only, registered last so the national sources answer first where they cover the point.
+- Countries: those whose warnings describe their areas as CAP polygons, that is Estonia, Iceland, Israel, Latvia, the Netherlands, Norway, Slovenia, Sweden, Switzerland, Ukraine and the United Kingdom (`countries.ts`). Their boxes come from `shared/country-boxes.json`, widened by 0.25 degree so a border town such as Geneva is covered; a point is matched against every country whose widened boxes hold it.
+- Each country feed is kept in memory 5 minutes after it is read, as the current warnings with their parsed polygons, and fetched again on the next request after that. Callers asking at the same time share one request, which has its own 30 s timeout: a caller that gives up does not cancel it for the others, and a failed request is retried by the next call.
+- A warning is kept when it is not a `Cancel`, not named in the `references` of another warning of the feed (so an update replaces the warning it updates), has an `awareness_level` above green, a start (`onset`, else `effective`) and at least one readable polygon. A malformed warning is skipped, not the whole feed.
+- The English `info` block is used, else the first one. `awareness_level` and `awareness_type` map to severity and type through `@zenith/core`, as for MET Norway alerts.
+- An alert is returned for each warning one of whose area polygons holds the point, with the warning identifier, the title `<event>, <colour> level, <area>`, the description, `onset` as `startsAt` and `expires` as `endsAt`. Warnings already expired are left out.
 
 ## Meteo-France vigilance
 

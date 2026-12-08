@@ -28,6 +28,13 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Attribution: `Source: Meteo-France`, with the date of the last update when the data is modified
 - Data: vigilance map (DPVigilance), served by the provider `meteo-france-vigilance`
 
+### MeteoAlarm (EUMETNET)
+
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Source: https://meteoalarm.org, feeds at https://feeds.meteoalarm.org
+- Attribution: `MeteoAlarm, data provided by EUMETNET members`
+- Data: warnings of the European national weather services, served by the provider `meteoalarm`
+
 ## Space weather
 
 ### NOAA Space Weather Prediction Center
@@ -58,7 +65,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Licence: public domain
 - Source: Natural Earth 1:50m Admin 0 countries, https://www.naturalearthdata.com
 - Attribution: `Made with Natural Earth`. Credit is requested, not required.
-- Use: coverage boxes of the national alert providers, built by `scripts/country_boxes.py`
+- Use: coverage boxes of the alert providers, built by `scripts/country_boxes.py`
 
 ## Sky data
 
