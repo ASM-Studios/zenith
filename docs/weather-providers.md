@@ -75,6 +75,18 @@ Every error extends `ProviderError` and carries the `providerId`. The API reads 
 
 `data` follows the schema of the data type. `updatedAt` is when the provider answered, not when the client asked. `status` is `fresh`, or `stale` when the provider failed and the cached value is served instead.
 
+### Sources
+
+`GET /api/weather/sources?dataType=&latitude=&longitude=`, open to anonymous clients. `dataType` is one of `current`, `hourly`, `daily`, `airQuality`, `pollen`, `alerts` (the keys of `sourcePreferences`). The answer is:
+
+```json
+{ "dataType": "current", "sources": [{ "id": "open-meteo", "attribution": {} }, { "id": "met-norway", "attribution": {} }] }
+```
+
+The list holds the providers for which `offersDataType` holds at the location rounded like the readings, in registration order, so the first one is the default source. It is empty when no provider covers the point. A client shows these as the choices and saves one with `PUT /api/me/preferences`.
+
+A missing or bad `dataType`, `latitude` or `longitude` answers `400 { error: "invalid_query", message, issues }`.
+
 ### Errors
 
 | Case | Answer |
