@@ -3,170 +3,67 @@
     {
       "alert": {
         "identifier": "2.49.0.0.578.0.NO.1",
-        "incidents": "Alert",
+        "msgType": "Alert",
         "info": [
           {
-            "area": [
-              {
-                "areaDesc": "Oslo and Bergen",
-                "polygon": [
-                  "59.8,10.5 59.8,11.0 60.1,11.0 60.1,10.5 59.8,10.5",
-                  "60.2,5.1 60.2,5.5 60.5,5.5 60.5,5.1 60.2,5.1"
-                ]
-              }
-            ],
-            "category": ["Met"],
-            "certainty": "Likely",
-            "contact": "https://www.smhi.se/en/contact-smhi",
-            "description": "Lokal varning i Oslo and Bergen.",
-            "effective": "2026-12-09T09:00:00+01:00",
-            "event": "Lokal varning",
-            "expires": "2026-12-09T21:00:00+01:00",
-            "headline": "Orange Lokal varning Oslo and Bergen",
-            "language": "sv-SE",
-            "onset": "2026-12-09T09:00:00+01:00",
-            "parameter": [
-              {
-                "value": "3; orange; Severe",
-                "valueName": "awareness_level"
-              },
-              {
-                "value": "2; snow-ice",
-                "valueName": "awareness_type"
-              }
-            ],
-            "responseType": ["AllClear"],
-            "senderName": "SMHI, Swedish Meteorological and Hydrological Institute",
-            "severity": "Minor",
-            "urgency": "Future",
-            "web": "https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories/warnings"
-          },
-          {
-            "area": [
-              {
-                "areaDesc": "Oslo and Bergen",
-                "polygon": [
-                  "59.8,10.5 59.8,11.0 60.1,11.0 60.1,10.5 59.8,10.5",
-                  "60.2,5.1 60.2,5.5 60.5,5.5 60.5,5.1 60.2,5.1"
-                ]
-              }
-            ],
-            "category": ["Met"],
-            "certainty": "Likely",
-            "contact": "https://www.smhi.se/en/contact-smhi",
-            "description": "Ice expected in Oslo and Bergen.",
-            "effective": "2026-12-09T09:00:00+01:00",
-            "event": "Ice",
-            "expires": "2026-12-09T21:00:00+01:00",
-            "headline": "Orange Ice Oslo and Bergen",
             "language": "en-GB",
+            "event": "Ice",
+            "description": "Ice expected in Oslo and Bergen.",
             "onset": "2026-12-09T09:00:00+01:00",
+            "expires": "2026-12-09T21:00:00+01:00",
             "parameter": [
               {
-                "value": "3; orange; Severe",
-                "valueName": "awareness_level"
+                "valueName": "awareness_level",
+                "value": "3; orange; Severe"
               },
               {
-                "value": "2; snow-ice",
-                "valueName": "awareness_type"
+                "valueName": "awareness_type",
+                "value": "2; snow-ice"
               }
             ],
-            "responseType": ["AllClear"],
-            "senderName": "SMHI, Swedish Meteorological and Hydrological Institute",
-            "severity": "Minor",
-            "urgency": "Future",
-            "web": "https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories/warnings"
+            "area": [
+              {
+                "areaDesc": "Oslo and Bergen",
+                "polygon": [
+                  "59.8,10.5 59.8,11.0 60.1,11.0 60.1,10.5 59.8,10.5",
+                  "60.2,5.1 60.2,5.5 60.5,5.5 60.5,5.1 60.2,5.1"
+                ]
+              }
+            ]
           }
-        ],
-        "msgType": "Alert",
-        "scope": "Public",
-        "sender": "kundtjanst@smhi.se",
-        "sent": "2026-12-04T04:40:11+00:00",
-        "source": "SE",
-        "status": "Actual"
-      },
-      "uuid": "e3066164-4388-407f-a6a6-0b05e6fd9373"
+        ]
+      }
     },
     {
       "alert": {
         "identifier": "2.49.0.0.578.0.NO.2",
-        "incidents": "Alert",
+        "msgType": "Alert",
         "info": [
           {
-            "area": [
-              {
-                "areaDesc": "Ostfold coast",
-                "polygon": ["58.8,10.9 58.8,11.25 59.1,11.25 59.1,10.9 58.8,10.9"]
-              }
-            ],
-            "category": ["Met"],
-            "certainty": "Likely",
-            "contact": "https://www.smhi.se/en/contact-smhi",
-            "description": "Lokal varning i Ostfold coast.",
-            "effective": "2026-12-09T07:00:00+01:00",
-            "event": "Lokal varning",
-            "expires": "2026-12-09T22:00:00+01:00",
-            "headline": "Yellow Lokal varning Ostfold coast",
-            "language": "sv-SE",
-            "onset": "2026-12-09T07:00:00+01:00",
-            "parameter": [
-              {
-                "value": "2; yellow; Moderate",
-                "valueName": "awareness_level"
-              },
-              {
-                "value": "7; coastalevent",
-                "valueName": "awareness_type"
-              }
-            ],
-            "responseType": ["AllClear"],
-            "senderName": "SMHI, Swedish Meteorological and Hydrological Institute",
-            "severity": "Minor",
-            "urgency": "Future",
-            "web": "https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories/warnings"
-          },
-          {
-            "area": [
-              {
-                "areaDesc": "Ostfold coast",
-                "polygon": ["58.8,10.9 58.8,11.25 59.1,11.25 59.1,10.9 58.8,10.9"]
-              }
-            ],
-            "category": ["Met"],
-            "certainty": "Likely",
-            "contact": "https://www.smhi.se/en/contact-smhi",
-            "description": "Storm surge expected in Ostfold coast.",
-            "effective": "2026-12-09T07:00:00+01:00",
-            "event": "Storm surge",
-            "expires": "2026-12-09T22:00:00+01:00",
-            "headline": "Yellow Storm surge Ostfold coast",
             "language": "en-GB",
+            "event": "Storm surge",
+            "description": "Storm surge expected in Ostfold coast.",
             "onset": "2026-12-09T07:00:00+01:00",
+            "expires": "2026-12-09T22:00:00+01:00",
             "parameter": [
               {
-                "value": "2; yellow; Moderate",
-                "valueName": "awareness_level"
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
               },
               {
-                "value": "7; coastalevent",
-                "valueName": "awareness_type"
+                "valueName": "awareness_type",
+                "value": "7; coastalevent"
               }
             ],
-            "responseType": ["AllClear"],
-            "senderName": "SMHI, Swedish Meteorological and Hydrological Institute",
-            "severity": "Minor",
-            "urgency": "Future",
-            "web": "https://www.smhi.se/en/weather/warnings-and-forecasts/warnings-and-advisories/warnings"
+            "area": [
+              {
+                "areaDesc": "Ostfold coast",
+                "polygon": ["58.8,10.9 58.8,11.25 59.1,11.25 59.1,10.9 58.8,10.9"]
+              }
+            ]
           }
-        ],
-        "msgType": "Alert",
-        "scope": "Public",
-        "sender": "kundtjanst@smhi.se",
-        "sent": "2026-12-04T04:40:11+00:00",
-        "source": "SE",
-        "status": "Actual"
-      },
-      "uuid": "e3066164-4388-407f-a6a6-0b05e6fd9373"
+        ]
+      }
     }
   ]
 }
