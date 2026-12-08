@@ -1,12 +1,11 @@
-import { InstantSchema, type AwarenessLevel } from '@zenith/core';
+import type { AwarenessLevel } from '@zenith/core';
 import { z } from 'zod';
+import { UtcInstantSchema } from '../shared/scalars.ts';
 
 const LEVEL_OF_COLOR_ID = { '1': 'green', '2': 'yellow', '3': 'orange', '4': 'red' } as const satisfies Record<
   string,
   AwarenessLevel
 >;
-
-const UtcInstantSchema = InstantSchema.transform((instant) => new Date(instant).toISOString());
 
 const LevelSchema = z.coerce
   .string()

@@ -19,6 +19,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Source: https://api.met.no
 - Terms: https://api.met.no/doc/TermsOfService (identifying `User-Agent` required, no more than the documented request rate)
 - Attribution: `Data from MET Norway`
+- Data: Locationforecast, served by `met-norway`, and MetAlerts, served by `met-norway-alerts`
 
 ### Meteo-France
 
@@ -51,6 +52,13 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Source: IGN Admin Express COG 2018, simplified by https://github.com/gregoiredavid/france-geojson
 - Attribution: `Source: IGN Admin Express`
 - Use: places a point in a French department for vigilance alerts
+
+### Country outlines (Natural Earth)
+
+- Licence: public domain
+- Source: Natural Earth 1:50m Admin 0 countries, https://www.naturalearthdata.com
+- Attribution: `Made with Natural Earth`. Credit is requested, not required.
+- Use: coverage boxes of the national alert providers, built by `scripts/country_boxes.py`
 
 ## Sky data
 

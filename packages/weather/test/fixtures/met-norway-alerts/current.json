@@ -1,0 +1,102 @@
+{
+  "type": "FeatureCollection",
+  "lang": "en",
+  "lastChange": "2026-12-08T12:04:34+00:00",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "2.49.0.1.578.0.261208100000.7077_1_0",
+        "type": "Update",
+        "status": "Actual",
+        "event": "gale",
+        "eventAwarenessName": "Gale Force",
+        "awareness_level": "2; yellow; Moderate",
+        "awareness_type": "1; Wind",
+        "severity": "Moderate",
+        "certainty": "Likely",
+        "area": "Roest Bank",
+        "geographicDomain": "marine",
+        "title": "Gale Force, Roest Bank, 09 December 04:00 UTC to 09 December 22:00 UTC.",
+        "description": "South gale 8 from 09 December 04:00 UTC to 11:00 UTC and southwest gale 8 from 09 December 20:00 UTC to 22:00 UTC.",
+        "instruction": "Do not go out in a small boat: High risk of dangerous situations when in a small boat at sea",
+        "riskMatrixColor": "Yellow"
+      },
+      "when": {
+        "interval": ["2026-12-09T04:00:00+00:00", "2026-12-09T22:00:00+00:00"]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "2.49.0.1.578.0.20261208091300.001",
+        "type": "Alert",
+        "status": "Actual",
+        "event": "ice",
+        "eventAwarenessName": "Ice",
+        "awareness_level": "2; yellow; Moderate",
+        "awareness_type": "2; snow-ice",
+        "severity": "Moderate",
+        "certainty": "Likely",
+        "area": "Parts of Troendelag",
+        "geographicDomain": "land",
+        "title": "Ice, yellow level, Parts of Troendelag, 2026-12-09T06:00:00+00:00, 2026-12-09T15:00:00+00:00",
+        "description": "There is a risk of glaze ice due to a shift toward milder weather. In some areas there is a risk of freezing rain. The rain can freeze on the ground, as well as on vehicles and other objects. From Wednesday afternoon there will be a transition to colder weather and snow, starting in inland and higher-altitude areas.",
+        "instruction": "Locally difficult driving conditions: Allow extra time for travel and driving. Use correct tires and drive according to the conditions. Consider using ice spikes or studded shoes: Be aware that the ice can be difficult to see. Follow the updates: Stay updated on weather warnings. Check road conditions at vegvesen.no/trafikk. ",
+        "eventEndingTime": "2026-12-09T15:00:00+00:00",
+        "riskMatrixColor": "Yellow"
+      },
+      "when": {
+        "interval": ["2026-12-09T06:00:00+00:00", "2026-12-09T15:00:00+00:00"]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "2.49.0.1.578.0.20261208115502.001",
+        "type": "Update",
+        "status": "Actual",
+        "event": "snow",
+        "eventAwarenessName": "Snow",
+        "awareness_level": "2; yellow; Moderate",
+        "awareness_type": "2; snow-ice",
+        "severity": "Moderate",
+        "certainty": "Likely",
+        "area": "Parts of Western Norway and Troendelag",
+        "geographicDomain": "land",
+        "title": "Snow, yellow level, Parts of Western Norway and Troendelag, 2026-12-09T18:00:00+00:00, 2026-12-10T20:00:00+00:00",
+        "description": "25-35 cm of snow is expected in 24 hours, locally more in the mountains. Until Thursday morning there will be periods with snow showers also in the lowlands. From late Thursday morning there is a risk of sleet showers also in higher altitudes.",
+        "instruction": "Locally difficult driving conditions: Allow extra time for travel and driving. Use appropriate tires and drive according to the conditions. Check road reports on vegvesen.no/trafikk. Travel delays: Follow advice and check status from transport operators. Heavy snow may cause damage: Protect vulnerable infrastructure and objects that cannot withstand the expected snowfall. ",
+        "eventEndingTime": "2026-12-10T20:00:00+00:00",
+        "riskMatrixColor": "Yellow"
+      },
+      "when": {
+        "interval": ["2026-12-09T18:00:00+00:00", "2026-12-10T20:00:00+00:00"]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "2.49.0.1.578.0.20261208081150.097",
+        "type": "Alert",
+        "status": "Actual",
+        "event": "gale",
+        "eventAwarenessName": "Gale",
+        "awareness_level": "2; yellow; Moderate",
+        "awareness_type": "1; Wind",
+        "severity": "Moderate",
+        "certainty": "Likely",
+        "area": "Stad - Svinoey",
+        "geographicDomain": "marine",
+        "title": "Gale, yellow level, Stad - Svinoey, 2026-12-08T22:00:00+00:00, 2026-12-09T02:00:00+00:00",
+        "description": "Tuesday evening increasing to southerly occasionally near gale force 7, decreasing early Wednesday morning. ",
+        "instruction": "Consider not taking the boat out: Risk of dangerous situations when in a small boat at sea. Consider not taking the boat out: Risk of dangerous situations when in a small boat at sea. If the engine stops you can float towards land. ",
+        "eventEndingTime": "2026-12-09T02:00:00+00:00",
+        "riskMatrixColor": "Yellow"
+      },
+      "when": {
+        "interval": ["2026-12-08T22:00:00+00:00", "2026-12-09T02:00:00+00:00"]
+      }
+    }
+  ]
+}

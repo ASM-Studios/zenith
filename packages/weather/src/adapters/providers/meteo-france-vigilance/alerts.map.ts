@@ -1,4 +1,4 @@
-import { compareSeverity, severityOfAwarenessLevel, type Alert, type AwarenessLevel } from '@zenith/core';
+import { compareAlerts, severityOfAwarenessLevel, type Alert, type AwarenessLevel } from '@zenith/core';
 import type { VigilancePeriod } from './map.schema.ts';
 import { phenomenonOf } from './phenomena.ts';
 
@@ -76,7 +76,5 @@ export function mapAlerts(periods: VigilancePeriod[], department: string, now: D
   return merged(periods.flatMap((period) => rangesOf(period, codes)))
     .filter(({ endsAt }) => endsAt > instant)
     .flatMap((range) => alertOf(range) ?? [])
-    .toSorted(
-      (left, right) => left.startsAt.localeCompare(right.startsAt) || compareSeverity(right.severity, left.severity),
-    );
+    .toSorted(compareAlerts);
 }
