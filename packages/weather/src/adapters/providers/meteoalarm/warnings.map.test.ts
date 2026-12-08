@@ -16,7 +16,7 @@ function info(overrides: Partial<FeedInfo> = {}): FeedInfo {
       { valueName: 'awareness_level', value: '2; yellow; Moderate' },
       { valueName: 'awareness_type', value: '1; Wind' },
     ],
-    area: [{ areaDesc: 'Stockholm county', polygon: [STOCKHOLM_BOX] }],
+    area: [{ areaDesc: 'Stockholm county', polygon: [STOCKHOLM_BOX], geocode: [] }],
     ...overrides,
   };
 }
@@ -38,7 +38,7 @@ describe('currentWarnings', () => {
       description: 'Strong wind.',
       startsAt: '2026-12-09T05:00:00.000Z',
       endsAt: '2026-12-09T19:00:00.000Z',
-      areas: [{ name: 'Stockholm county', box: { south: 59, west: 17.5, north: 59.8, east: 18.8 } }],
+      areas: [{ kind: 'outline', name: 'Stockholm county', box: { south: 59, west: 17.5, north: 59.8, east: 18.8 } }],
     });
   });
 
@@ -63,7 +63,14 @@ describe('currentWarnings', () => {
     ['no awareness level', warning([info({ parameter: [] })])],
     ['a green level', warning([info({ parameter: [{ valueName: 'awareness_level', value: '1; green; Minor' }] })])],
     ['no start', warning([info({ onset: undefined, effective: undefined })])],
-    ['no readable polygon', warning([info({ area: [{ areaDesc: 'Somewhere', polygon: ['59.0,17.5'] }] })])],
+    [
+      'neither a readable polygon nor a known zone code',
+      warning([
+        info({
+          area: [{ areaDesc: 'Somewhere', polygon: ['59.0,17.5'], geocode: [{ valueName: 'NUTS3', value: 'XX999' }] }],
+        }),
+      ]),
+    ],
     ['a cancellation', warning([info()], { msgType: 'Cancel' })],
   ])('drops a warning with %s', (_case, dropped) => {
     expect(currentWarnings([dropped])).toEqual([]);
@@ -78,5 +85,25 @@ describe('currentWarnings', () => {
     });
 
     expect(currentWarnings([original, update]).map(({ id }) => id)).toEqual(['SE.2']);
+  });
+
+  it('names the zones of a coded area, through EMMA_ID and its aliases', () => {
+    const geocode = [
+      { valueName: 'NUTS3', value: 'FR534' },
+      { valueName: 'EMMA_ID', value: 'FR045' },
+      { valueName: 'WARNCELLID', value: '909184999' },
+    ];
+    const [current] = currentWarnings([warning([info({ area: [{ areaDesc: 'Vienne', polygon: [], geocode }] })])]);
+
+    expect(current?.areas).toEqual([{ kind: 'zones', name: 'Vienne', zones: ['FR045', 'FR045', 'DE056'] }]);
+  });
+
+  it('prefers the polygon of an area that also gives zone codes', () => {
+    const geocode = [{ valueName: 'EMMA_ID', value: 'SE001' }];
+    const [current] = currentWarnings([
+      warning([info({ area: [{ areaDesc: 'Stockholm county', polygon: [STOCKHOLM_BOX], geocode }] })]),
+    ]);
+
+    expect(current?.areas.map(({ kind }) => kind)).toEqual(['outline']);
   });
 });

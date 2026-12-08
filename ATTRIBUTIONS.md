@@ -34,6 +34,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Source: https://meteoalarm.org, feeds at https://feeds.meteoalarm.org
 - Attribution: `MeteoAlarm, data provided by EUMETNET members`
 - Data: warnings of the European national weather services, served by the provider `meteoalarm`
+- Zones: EMMA_ID outlines and code aliases from the MeteoAlarm geocode files, https://gitlab.com/meteoalarm-pm-group/documents, simplified by `scripts/emma_zones.py`
 
 ## Space weather
 
