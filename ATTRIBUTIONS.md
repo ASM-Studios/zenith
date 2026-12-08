@@ -44,6 +44,12 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Terms: https://www.openstreetmap.org/copyright and the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
 - Attribution: `© OpenStreetMap contributors`, linked to the copyright page, visible on every map
 
+### Natural Earth
+
+- Licence: public domain
+- Source: https://www.naturalearthdata.com, 1:110m land, packaged as TopoJSON by [world-atlas](https://github.com/topojson/world-atlas) (ISC)
+- Attribution: `Made with Natural Earth`. Courtesy credit, not required.
+
 ## Sky data
 
 ### Yale Bright Star Catalogue, 5th revised edition (BSC5)
@@ -81,5 +87,8 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 | --- | --- | --- |
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | MIT | Sun, Moon and planet positions |
 | [aacgmv2](https://github.com/aburrell/aacgmv2) | MIT | Geographic to AACGM coordinates for OVATION |
+| [three.js](https://github.com/mrdoob/three.js) | MIT | Interactive Earth globe |
+| [world-atlas](https://github.com/topojson/world-atlas) | ISC | Natural Earth land outlines as TopoJSON |
+| [topojson-client](https://github.com/topojson/topojson-client) | ISC | TopoJSON to line geometry |
 
 The licences of the npm dependencies are those of each package.
