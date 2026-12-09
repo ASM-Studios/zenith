@@ -1,0 +1,25 @@
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { formatTime } from '../weather/weather-format.ts';
+import { AuroraLegend } from './AuroraLegend.tsx';
+import { auroraTexture } from './aurora-texture.ts';
+import { EarthGlobe } from './EarthGlobe.tsx';
+import { useAuroraOval } from './useAuroraOval.ts';
+
+export function SpaceWeatherPage() {
+  const { t, i18n } = useTranslation();
+  const aurora = useAuroraOval();
+  const oval = aurora.kind === 'ready' ? aurora.data : null;
+  const overlay = useMemo(() => (oval ? auroraTexture(oval.points) : null), [oval]);
+  const label = oval
+    ? t('space.globe.labelWithAurora', { time: formatTime(oval.forecastTime, i18n.language) })
+    : undefined;
+
+  return (
+    <div className="weather-page space-page">
+      <h1>{t('space.title')}</h1>
+      <EarthGlobe overlay={overlay} label={label} />
+      <AuroraLegend state={aurora} />
+    </div>
+  );
+}

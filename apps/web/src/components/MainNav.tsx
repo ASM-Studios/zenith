@@ -7,6 +7,7 @@ export function MainNav() {
     <nav className="site-nav" aria-label={t('nav.label')}>
       <NavLink to={`/${i18n.language}/weather`}>{t('nav.weather')}</NavLink>
       <NavLink to={`/${i18n.language}/sky`}>{t('nav.sky')}</NavLink>
+      <NavLink to={`/${i18n.language}/space-weather`}>{t('nav.spaceWeather')}</NavLink>
       <NavLink to={`/${i18n.language}/locations`}>{t('nav.locations')}</NavLink>
     </nav>
   );

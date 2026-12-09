@@ -17,7 +17,8 @@
     "label": "Main",
     "locations": "Locations",
     "weather": "Weather",
-    "sky": "Sky"
+    "sky": "Sky",
+    "spaceWeather": "Space weather"
   },
   "auth": {
     "nav": {
@@ -301,6 +302,31 @@
       "range": "{{from}} to {{to}}",
       "highlight": "Highlight {{name}}",
       "highlighted": "{{name}} is highlighted."
+    }
+  },
+  "space": {
+    "title": "Space weather",
+    "globe": {
+      "label": "Earth globe",
+      "hint": "Drag to turn the globe, scroll or pinch to zoom. When the globe has focus, the arrow keys turn it and the + and - keys zoom.",
+      "unsupported": "This browser cannot draw the 3D globe because WebGL is not available.",
+      "labelWithAurora": "Earth globe with the aurora forecast for {{time}}"
+    },
+    "aurora": {
+      "title": "Aurora forecast",
+      "forecast": "Forecast for {{time}}, from the OVATION model.",
+      "scale": "Chance of an aurora overhead",
+      "stops": {
+        "noActivity": "Under 2 %: no activity, not drawn",
+        "2": "2 %: faint, rarely seen",
+        "18": "18 %: visible threshold",
+        "50": "50 %: likely",
+        "90": "90 % and more: very likely"
+      },
+      "peakNorth": "Northern hemisphere: up to {{probabilityPercent}} % near latitude {{latitude}}°, longitude {{longitude}}°.",
+      "peakSouth": "Southern hemisphere: up to {{probabilityPercent}} % near latitude {{latitude}}°, longitude {{longitude}}°.",
+      "noPeakNorth": "Northern hemisphere: no activity.",
+      "noPeakSouth": "Southern hemisphere: no activity."
     }
   }
 }
