@@ -107,6 +107,7 @@ services:
       BETTER_AUTH_URL: ${BETTER_AUTH_URL}
       BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-}
       MET_NORWAY_CONTACT: ${MET_NORWAY_CONTACT:-https://github.com/ASM-Studios/zenith}
+      METEO_FRANCE_API_KEY: ${METEO_FRANCE_API_KEY:-}
       SMTP_URL: ${SMTP_URL:-smtp://localhost:1025}
       MAIL_FROM: "${MAIL_FROM:-Zenith <no-reply@localhost>}"
     ports:

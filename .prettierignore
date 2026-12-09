@@ -7,6 +7,7 @@ docs/.obsidian/
 .direnv/
 *.md
 coverage/
+packages/weather/src/adapters/providers/meteo-france-vigilance/department-outlines.json
 .expo/
 .android/
 packages/core/src/constellations/data/

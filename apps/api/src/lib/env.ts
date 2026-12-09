@@ -33,6 +33,11 @@ export const authEnv = z.object({
 
 export const weatherEnv = z.object({
   MET_NORWAY_CONTACT: z.string().min(1).default('https://github.com/ASM-Studios/zenith'),
+  METEO_FRANCE_API_KEY: z
+    .string()
+    .trim()
+    .optional()
+    .transform((key) => key || undefined),
 });
 
 export const mailEnv = z.object({
@@ -89,7 +94,7 @@ export function loadConfig(env: Env) {
       secret: parsed.BETTER_AUTH_SECRET,
       url: parsed.BETTER_AUTH_URL,
     },
-    weather: { metNorwayContact: parsed.MET_NORWAY_CONTACT },
+    weather: { metNorwayContact: parsed.MET_NORWAY_CONTACT, meteoFranceApiKey: parsed.METEO_FRANCE_API_KEY },
     mail: { smtpUrl: parsed.SMTP_URL, from: parsed.MAIL_FROM },
   };
 }

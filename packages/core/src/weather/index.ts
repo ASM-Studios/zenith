@@ -1,5 +1,6 @@
 export * from './air-quality.ts';
 export * from './alert.ts';
+export * from './alert-severity.ts';
 export * from './availability.ts';
 export * from './condition.ts';
 export * from './coverage.ts';
