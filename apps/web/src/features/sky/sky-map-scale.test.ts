@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { SKY_MAP_VIEW, starRadius, toSvgPoint } from './sky-map-scale.ts';
+import { SKY_MAP_VIEW, starRadius, svgCoordinates, toSvgPoint } from './sky-map-scale.ts';
 
 const distanceFromCentre = ({ x, y }: { x: number; y: number }): number =>
   Math.hypot(x - SKY_MAP_VIEW.center, y - SKY_MAP_VIEW.center);
@@ -16,6 +16,13 @@ describe('toSvgPoint', () => {
 
   test('a scale above 1 places a point outside the horizon circle', () => {
     expect(distanceFromCentre(toSvgPoint({ x: 0.6, y: 0.8 }, 1.07))).toBeGreaterThan(SKY_MAP_VIEW.radius);
+  });
+});
+
+describe('svgCoordinates', () => {
+  test('rounds the SVG coordinates to one decimal', () => {
+    expect(svgCoordinates({ x: 0.12345, y: -0.5 })).toEqual({ x: '222.2', y: '110.0' });
+    expect(svgCoordinates({ x: 0, y: -1 }, 1.07)).toEqual({ x: '200.0', y: '7.4' });
   });
 });
 

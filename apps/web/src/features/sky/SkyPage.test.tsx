@@ -2,8 +2,11 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { renderRoute } from '../../test/render-route.tsx';
 import { json, stubApi } from '../../test/stub-api.ts';
-import { formatDateTime } from '../ephemeris/ephemeris-format.ts';
+import { i18nFor } from '../../i18n/i18n.ts';
+import { formatClock, formatDateTime } from '../ephemeris/ephemeris-format.ts';
 import { writeStoredFavorites } from '../locations/favorites-storage.ts';
+import { constellationName } from './constellation-name.ts';
+import { fromLocalInputValue } from './sky-instant.ts';
 
 const paris = { latitude: 48.85, longitude: 2.35 };
 const evening = new Date('2026-03-20T20:00:00Z');
@@ -24,6 +27,13 @@ afterEach(() => {
 });
 
 const timeInput = () => screen.getByLabelText<HTMLInputElement>('Date and time (Europe/Paris)');
+const firstFigure = () => {
+  const figure = document.querySelector('.sky-map [data-constellation]');
+  if (figure === null) throw new Error('The map draws no constellation');
+  return figure;
+};
+const mapLabel = () => document.querySelector('.sky-map__label');
+const drawnFigures = () => document.querySelectorAll('.sky-map__figure');
 const mapDescription = () => document.querySelector('.sky-map desc')?.textContent ?? '';
 
 describe('sky page', () => {
@@ -73,6 +83,82 @@ describe('sky page', () => {
     expect(document.querySelector('.sky-map__label')?.textContent).toBe('Orion');
     fireEvent.click(orion);
     expect(document.querySelector('.sky-map__label')).toBeNull();
+  });
+
+  test('moves the time input to the best time of a constellation not on the map', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('region', { name: 'Visible constellations' });
+    const before = timeInput().value;
+    const [button] = screen.getAllByRole('button', { name: /^Show .+ at / });
+    const row = button?.closest('tr') ?? null;
+    const bestTimeCell = row?.querySelectorAll('td')[2];
+    if (button === undefined || row === null || bestTimeCell === undefined) {
+      throw new Error('No constellation row off the map');
+    }
+
+    fireEvent.click(button);
+
+    const shown = fromLocalInputValue(timeInput().value, 'Europe/Paris');
+    if (shown === null) throw new Error('The time input holds no valid instant');
+    expect(timeInput().value).not.toBe(before);
+    expect(formatClock(shown, 'en', 'Europe/Paris')).toBe(bestTimeCell.textContent);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(row.textContent).toContain('Visible now');
+  });
+
+  test('removes a constellation unchecked in the list from the map', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('region', { name: 'Visible constellations' });
+    const [badge] = screen.getAllByText('Visible now');
+    const name = badge?.closest('th')?.querySelector('button')?.textContent ?? null;
+    const code = [...document.querySelectorAll('.sky-map__figure')]
+      .map((figure) => figure.getAttribute('data-constellation') ?? '')
+      .find((constellation) => constellationName(i18nFor('en').t, constellation) === name);
+    if (name === null || code === undefined) throw new Error('No listed constellation on the map');
+
+    const checkbox = screen.getByRole('checkbox', { name: `Show ${name} on the map` });
+
+    fireEvent.click(checkbox);
+    expect(document.querySelector(`[data-constellation="${code}"]`)).toBeNull();
+
+    fireEvent.click(checkbox);
+    expect(document.querySelector(`[data-constellation="${code}"]`)).not.toBeNull();
+  });
+
+  test('hides and shows every constellation on the map', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('region', { name: 'Visible constellations' });
+    const count = drawnFigures().length;
+    expect(count).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hide all' }));
+    expect(drawnFigures()).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+    expect(drawnFigures()).toHaveLength(count);
+  });
+
+  test('names the constellation under the pointer', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('heading', { level: 1, name: 'Sky over Paris' });
+    expect(mapLabel()).toBeNull();
+
+    const figure = firstFigure();
+    const code = figure.getAttribute('data-constellation') ?? '';
+    fireEvent.pointerEnter(figure);
+
+    expect(mapLabel()?.textContent).toBe(constellationName(i18nFor('en').t, code));
+  });
+
+  test('removes the name when the pointer leaves', async () => {
+    renderRoute('/en/sky');
+    await screen.findByRole('heading', { level: 1, name: 'Sky over Paris' });
+    const figure = firstFigure();
+    fireEvent.pointerEnter(figure);
+
+    fireEvent.pointerLeave(figure);
+
+    expect(mapLabel()).toBeNull();
   });
 
   test('drops the highlight of a constellation the new place does not list', async () => {

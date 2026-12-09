@@ -1,18 +1,39 @@
 import type { ConstellationVisibility, ObservingNight } from '@zenith/core';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatAltitude, formatClock } from '../ephemeris/ephemeris-format.ts';
-import { constellationName } from './constellation-name.ts';
+import { formatClock } from '../ephemeris/ephemeris-format.ts';
+import { ConstellationFilterActions } from './ConstellationFilterActions.tsx';
+import { ConstellationRow } from './ConstellationRow.tsx';
 
 type Props = {
   night: ObservingNight | null;
   visibilities: readonly ConstellationVisibility[];
   timeZone: string;
   highlighted: string | null;
-  onToggle: (constellation: string) => void;
+  hovered: string | null;
+  onMap: ReadonlySet<string>;
+  hidden: ReadonlySet<string>;
+  onToggleHidden: (constellation: string) => void;
+  onShowAll: () => void;
+  onHideAll: () => void;
+  onSelect: (constellation: string) => void;
+  onHover: (constellation: string | null) => void;
 };
 
-export function ConstellationList({ night, visibilities, timeZone, highlighted, onToggle }: Props) {
+export function ConstellationList({
+  night,
+  visibilities,
+  timeZone,
+  highlighted,
+  hovered,
+  onMap,
+  hidden,
+  onToggleHidden,
+  onShowAll,
+  onHideAll,
+  onSelect,
+  onHover,
+}: Props) {
   const { t, i18n } = useTranslation();
   const titleId = useId();
   const clock = (instant: Date) => formatClock(instant, i18n.language, timeZone);
@@ -28,40 +49,37 @@ export function ConstellationList({ night, visibilities, timeZone, highlighted, 
           {visibilities.length === 0 ? (
             <p>{t('sky.constellations.none')}</p>
           ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">{t('sky.constellations.name')}</th>
-                  <th scope="col">{t('sky.constellations.window')}</th>
-                  <th scope="col">{t('sky.constellations.bestTime')}</th>
-                  <th scope="col">{t('sky.constellations.direction')}</th>
-                  <th scope="col">{t('sky.constellations.altitude')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibilities.map(({ constellation, window, bestTime, direction, altitude }) => {
-                  const name = constellationName(t, constellation);
-                  return (
-                    <tr key={constellation}>
-                      <th scope="row">
-                        <button
-                          type="button"
-                          aria-pressed={highlighted === constellation}
-                          aria-label={t('sky.constellations.highlight', { name })}
-                          onClick={() => onToggle(constellation)}
-                        >
-                          {name}
-                        </button>
-                      </th>
-                      <td>{t('sky.constellations.range', { from: clock(window.from), to: clock(window.to) })}</td>
-                      <td>{clock(bestTime)}</td>
-                      <td>{t(`weather.compass.${direction}`)}</td>
-                      <td>{formatAltitude(altitude, i18n.language)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <>
+              <ConstellationFilterActions onShowAll={onShowAll} onHideAll={onHideAll} />
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{t('sky.constellations.onMap')}</th>
+                    <th scope="col">{t('sky.constellations.name')}</th>
+                    <th scope="col">{t('sky.constellations.window')}</th>
+                    <th scope="col">{t('sky.constellations.bestTime')}</th>
+                    <th scope="col">{t('sky.constellations.direction')}</th>
+                    <th scope="col">{t('sky.constellations.altitude')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibilities.map((visibility) => (
+                    <ConstellationRow
+                      key={visibility.constellation}
+                      visibility={visibility}
+                      timeZone={timeZone}
+                      highlighted={highlighted === visibility.constellation}
+                      hovered={hovered === visibility.constellation}
+                      onMap={onMap.has(visibility.constellation)}
+                      drawn={!hidden.has(visibility.constellation)}
+                      onToggleHidden={onToggleHidden}
+                      onSelect={onSelect}
+                      onHover={onHover}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </>
           )}
         </>
       )}

@@ -36,6 +36,14 @@
   stroke: var(--text-muted);
 }
 
+.sky-map__line,
+.sky-map__star,
+.sky-map__moon,
+.sky-map__label,
+.sky-map__cardinal {
+  pointer-events: none;
+}
+
 .sky-map__star {
   fill: var(--text-primary);
 }
@@ -77,10 +85,22 @@
   flex: none;
 }
 
-.sky-map__line--highlighted {
+.sky-map__figure--highlighted .sky-map__line {
   stroke: var(--watch);
   stroke-width: 3;
   stroke-dasharray: 6 3;
+}
+
+.sky-map__figure--hovered .sky-map__line {
+  stroke: var(--text-primary);
+  stroke-width: 2;
+}
+
+.sky-map__hit {
+  stroke: transparent;
+  stroke-width: 20;
+  pointer-events: stroke;
+  cursor: pointer;
 }
 
 .sky-map__label {
@@ -92,6 +112,12 @@
   font-weight: 700;
   text-anchor: middle;
   dominant-baseline: central;
+}
+
+.sky-constellations__filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .sky-constellations table {
@@ -108,6 +134,10 @@
   border-bottom: 1px solid var(--border);
 }
 
+.sky-constellations__row--hovered {
+  background: var(--subtle);
+}
+
 .sky-constellations tbody button {
   font: inherit;
   color: var(--text-primary);
@@ -116,6 +146,15 @@
   border-radius: 4px;
   padding: 2px 6px;
   cursor: pointer;
+}
+
+.sky-constellations__now {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--watch);
+  color: var(--subtle);
 }
 
 .sky-constellations tbody button[aria-pressed='true'] {

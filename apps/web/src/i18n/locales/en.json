@@ -301,7 +301,13 @@
       "altitude": "Altitude",
       "range": "{{from}} to {{to}}",
       "highlight": "Highlight {{name}}",
-      "highlighted": "{{name}} is highlighted."
+      "highlighted": "{{name}} is highlighted.",
+      "visibleNow": "Visible now",
+      "jumpTo": "Show {{name}} at {{time}}",
+      "showAll": "Show all",
+      "hideAll": "Hide all",
+      "onMap": "Map",
+      "showOnMap": "Show {{name}} on the map"
     }
   },
   "space": {

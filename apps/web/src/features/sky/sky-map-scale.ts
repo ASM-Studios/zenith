@@ -14,6 +14,11 @@ export function toSvgPoint(point: SkyPoint, scale = 1): SkyPoint {
   return { x: SKY_MAP_VIEW.center + point.x * reach, y: SKY_MAP_VIEW.center + point.y * reach };
 }
 
+export function svgCoordinates(point: SkyPoint, scale = 1): { x: string; y: string } {
+  const { x, y } = toSvgPoint(point, scale);
+  return { x: x.toFixed(1), y: y.toFixed(1) };
+}
+
 export function starRadius(magnitude: number): number {
   const clamped = Math.min(FAINTEST_MAGNITUDE, Math.max(BRIGHTEST_MAGNITUDE, magnitude));
   const faintness = (clamped - BRIGHTEST_MAGNITUDE) / (FAINTEST_MAGNITUDE - BRIGHTEST_MAGNITUDE);
