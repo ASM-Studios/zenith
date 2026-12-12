@@ -1,4 +1,6 @@
 import type { FastifyReply } from 'fastify';
+import type { z } from 'zod';
+import { describeIssues } from '../../lib/zod-issues.ts';
 import { NoWeatherProviderError, WeatherSourceError, type WeatherReading } from '@zenith/weather';
 
 export function readingBody(reading: WeatherReading) {
@@ -8,6 +10,10 @@ export function readingBody(reading: WeatherReading) {
     updatedAt: reading.updatedAt.toISOString(),
     status: reading.status,
   };
+}
+
+export function sendInvalidQuery(reply: FastifyReply, issues: readonly z.core.$ZodIssue[]) {
+  return reply.status(400).send({ error: 'invalid_query', message: describeIssues(issues), issues });
 }
 
 export function sendWeatherError(reply: FastifyReply, error: unknown) {
