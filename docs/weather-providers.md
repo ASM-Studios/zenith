@@ -56,7 +56,7 @@ Every error extends `ProviderError` and carries the `providerId`. The API reads 
 `packages/weather` holds the providers and the stale logic, `packages/cache` the cache they store into, and `apps/api/src/modules/weather` serves them to the clients. It depends only on `WeatherProvider`, so a new source needs no change there.
 
 - **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway.
-- **Selection.** For each request, the first provider for which `offersDataType` holds wins, trying first the `provider` query parameter, then the signed-in user's source preference for the data type (`sourcePreferences.current`, `sourcePreferences.airQuality`...), then their `sourcePreferences.weather`, then the registration order. An unknown or unfit preference is skipped.
+- **Selection.** For each request, the first provider for which `offersDataType` holds wins, trying first the `provider` query parameter, then the signed-in user's source preference for the data type (`sourcePreferences.current`, `sourcePreferences.airQuality`...), then their `sourcePreferences.weather`, then the registration order. An unknown or unfit preference is skipped. When a provider answers `unsupported` (its areas reach the point but it has nothing there), the next candidate answers instead.
 - **Cache.** Entries live in the Redis cache under `weather:<provider id>:<data type>:<latitude>:<longitude>`, the location rounded to 2 decimals (about 1 km); the provider is queried at that rounded location. A second request in the same cell inside the freshness TTL does not call the provider.
 - **Freshness.** `current` 10 min, `hourly` 30 min, `daily` 3 h, `airQuality` 1 h, `pollen` 3 h, `alerts` 5 min. Redis keeps each entry 24 h longer so it can be served stale.
 - **Timeout.** Each provider call gets an `AbortSignal` that fires after 10 s.
@@ -83,7 +83,7 @@ Every error extends `ProviderError` and carries the `providerId`. The API reads 
 | No registered provider offers the data type at the location | `404 { error: "no_provider", dataType }` |
 | `timeout`, `unavailable`, `quota`, `invalid-response` with a cached entry | `200` with the cached data, its `updatedAt` and `status: "stale"` |
 | `timeout`, `unavailable`, `quota`, `invalid-response` without a cached entry | `503 { error: "source_unavailable", provider, reason: <kind>, status: "unavailable" }`, plus `Retry-After` on a quota error that gives one |
-| `unsupported`, cached or not | `404 { error: "not_supported", provider }`: the source says it does not serve this, so an old value is not served |
+| `unsupported` from every candidate, cached or not | `404 { error: "not_supported", provider }` naming the last one: no source serves this, so an old value is not served |
 
 A provider response that does not match the data schema counts as `invalid-response` and is never cached.
 
