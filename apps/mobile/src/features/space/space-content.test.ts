@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   flaresContent,
   hemisphericPowerContent,
@@ -64,6 +64,10 @@ describe('solarWindContent', () => {
 });
 
 describe('flaresContent', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('lists the latest flare first and at most five', () => {
     const flares = Array.from({ length: 7 }, (_, day) => flare(`2026-12-0${day + 1}T08:00:00.000Z`, `C${day}.0`));
 
@@ -71,6 +75,19 @@ describe('flaresContent', () => {
 
     expect(lines).toHaveLength(5);
     expect(lines[0]).toMatch(/^Class C6\.0, began /);
+  });
+
+  it('lists the latest flare first on an engine without toSorted, such as Hermes', () => {
+    vi.spyOn(Array.prototype, 'toSorted').mockImplementation(() => {
+      throw new TypeError('toSorted is not a function');
+    });
+
+    const { lines } = flaresContent([
+      flare('2026-12-01T08:00:00.000Z', 'C1.0'),
+      flare('2026-12-02T08:00:00.000Z', 'M2.0'),
+    ]);
+
+    expect(lines[0]).toMatch(/^Class M2\.0, began /);
   });
 
   it('says so when no flare was reported', () => {

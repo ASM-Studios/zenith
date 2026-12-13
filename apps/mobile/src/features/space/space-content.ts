@@ -51,8 +51,8 @@ export function solarWindContent(wind: SolarWind): PanelContent {
 }
 
 export function flaresContent(flares: readonly SolarFlare[]): PanelContent {
-  const latest = flares
-    .toSorted((first, second) => Date.parse(second.beginTime) - Date.parse(first.beginTime))
+  const latest = [...flares]
+    .sort((first, second) => Date.parse(second.beginTime) - Date.parse(first.beginTime))
     .slice(0, LATEST_FLARES);
   return {
     lines:
