@@ -38,6 +38,14 @@ if (run('docker', composeArgs, { cwd: repoRoot }) !== 0) {
   fail('The stack did not become healthy. Read the logs with: docker compose -f docker-compose.dev.yml logs');
 }
 
+process.stdout.write('Loading the city data for the place search (the first run downloads it)...\n');
+const seedArgs = ['compose', '-f', 'docker-compose.dev.yml', 'run', '--rm', 'seed-cities'];
+if (run('docker', seedArgs, { cwd: repoRoot }) !== 0) {
+  process.stdout.write(
+    'The city data could not be loaded, so the place search finds nothing. Run npm run dev:all again to retry.\n',
+  );
+}
+
 process.stdout.write(
   [
     '',

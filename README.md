@@ -91,7 +91,7 @@ npm ci
 | `npm run dev` | Start the API in watch mode (needs Postgres and Redis) |
 | `npm run dev:web` | Start the web app on `http://localhost:5173` |
 | `npm run dev:stack` | Start the whole stack in Docker with hot reload |
-| `npm run dev:all` | Start the dev stack with Mailpit, then the mobile app (`--ios` or `--phone` to replace the Android emulator) |
+| `npm run dev:all` | Start the dev stack with Mailpit and the city data, then the mobile app (`--ios` or `--phone` to replace the Android emulator) |
 | `npm run dev:down` | Stop the dev stack |
 | `npm run lint` | Lint with oxlint |
 | `npm run format:check` | Check formatting with Prettier |
