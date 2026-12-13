@@ -420,6 +420,18 @@
       "south": "Hémisphère sud",
       "value": "{{value}} GW",
       "legend": "Énergie déposée par les particules dans chaque région polaire. Plus elle est haute, plus l'ovale est lumineux et large."
+    },
+    "indicator": {
+      "title": "Chances d'aurore heure par heure",
+      "best": "Meilleur ciel : {{time}}, {{value}} % du ciel exploitable.",
+      "noDarkHour": "Aucun ciel sombre exploitable dans les 48 prochaines heures.",
+      "legend": "Les grandes barres montrent la part du ciel exploitable une fois comptés nuages, Soleil, Lune et lumières de la ville. La barre étroite est le score d'aurore, donné seulement pour les heures couvertes par la prévision NOAA.",
+      "tableSummary": "Afficher les valeurs heure par heure",
+      "hour": "Heure",
+      "visibility": "Ciel exploitable",
+      "score": "Score d'aurore",
+      "percent": "{{value}} %",
+      "noLocation": "Choisissez un lieu pour voir ses chances d'aurore heure par heure."
     }
   }
 }

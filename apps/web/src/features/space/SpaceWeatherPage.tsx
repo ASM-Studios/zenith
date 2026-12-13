@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatTime } from '../weather/weather-format.ts';
 import { AuroraLegend } from './AuroraLegend.tsx';
 import { FlaresPanel } from './FlaresPanel.tsx';
+import { HourlyAuroraSection } from './HourlyAuroraSection.tsx';
 import { HemisphericPowerPanel } from './HemisphericPowerPanel.tsx';
 import { KpPanel } from './KpPanel.tsx';
 import { SolarWindPanel } from './SolarWindPanel.tsx';
@@ -24,6 +25,7 @@ export function SpaceWeatherPage() {
       <h1>{t('space.title')}</h1>
       <EarthGlobe overlay={overlay} label={label} />
       <AuroraLegend state={aurora} />
+      <HourlyAuroraSection />
       <KpPanel />
       <SolarWindPanel />
       <FlaresPanel />

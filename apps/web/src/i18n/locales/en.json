@@ -420,6 +420,18 @@
       "south": "Southern hemisphere",
       "value": "{{value}} GW",
       "legend": "Energy that particles deposit in each polar region. Higher means a brighter, wider oval."
+    },
+    "indicator": {
+      "title": "Hourly aurora chances",
+      "best": "Best sky: {{time}}, {{value}} % of the sky usable.",
+      "noDarkHour": "No usable dark sky in the next 48 hours.",
+      "legend": "Tall bars show how much of the sky is usable once clouds, Sun, Moon and city lights are counted. The narrow bar is the aurora score, given only for the hours covered by the NOAA forecast.",
+      "tableSummary": "Show the values hour by hour",
+      "hour": "Hour",
+      "visibility": "Sky usable",
+      "score": "Aurora score",
+      "percent": "{{value}} %",
+      "noLocation": "Choose a place to see its hourly aurora chances."
     }
   }
 }
