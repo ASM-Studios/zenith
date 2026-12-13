@@ -373,6 +373,53 @@
       "peakSouth": "Southern hemisphere: up to {{probabilityPercent}} % near latitude {{latitude}}°, longitude {{longitude}}°.",
       "noPeakNorth": "Northern hemisphere: no activity.",
       "noPeakSouth": "Southern hemisphere: no activity."
+    },
+    "noValue": "No data",
+    "kp": {
+      "title": "Geomagnetic activity (Kp)",
+      "current": "Kp {{kp}}: {{level}}",
+      "forecast": "Next hours",
+      "entry": "{{time}}: Kp {{kp}} ({{status}})",
+      "status": {
+        "estimated": "estimated",
+        "predicted": "predicted"
+      },
+      "levels": {
+        "quiet": "quiet",
+        "unsettled": "unsettled",
+        "active": "active",
+        "g1": "minor storm (G1)",
+        "g2": "moderate storm (G2)",
+        "g3": "strong storm (G3)",
+        "g4": "severe storm (G4)",
+        "g5": "extreme storm (G5)"
+      },
+      "legend": "Kp runs from 0 to 9. From 5 the field is stormy and auroras reach lower latitudes."
+    },
+    "solarWind": {
+      "title": "Solar wind",
+      "measuredAt": "Measured {{time}}.",
+      "speed": "Speed",
+      "speedValue": "{{value}} km/s",
+      "density": "Density",
+      "densityValue": "{{value}} per cm³",
+      "bz": "Magnetic field Bz",
+      "bzValue": "{{value}} nT",
+      "legend": "A fast wind and a negative Bz (pointing south) open the way for auroras."
+    },
+    "flares": {
+      "title": "Solar flares",
+      "none": "No flare reported recently.",
+      "entry": "Class {{classification}}, began {{time}}",
+      "legend": "Classes run A, B, C, M, X from the weakest to the strongest."
+    },
+    "power": {
+      "title": "Auroral power",
+      "forecast": "Forecast for {{time}}.",
+      "north": "Northern hemisphere",
+      "south": "Southern hemisphere",
+      "value": "{{value}} GW",
+      "legend": "Energy that particles deposit in each polar region. Higher means a brighter, wider oval."
     }
   }
 }

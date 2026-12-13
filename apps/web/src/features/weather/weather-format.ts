@@ -36,6 +36,10 @@ export function formatNumber(value: number, language: string): string {
   return new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(value);
 }
 
+export function formatDecimal(value: number, language: string, maximumFractionDigits = 1): string {
+  return new Intl.NumberFormat(language, { maximumFractionDigits }).format(value);
+}
+
 export function formatTime(instant: Date | string, language: string, timeZone?: string): string {
   return new Intl.DateTimeFormat(language, {
     weekday: 'short',

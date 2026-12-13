@@ -373,6 +373,53 @@
       "peakSouth": "Hémisphère sud : jusqu’à {{probabilityPercent}} % vers la latitude {{latitude}}°, longitude {{longitude}}°.",
       "noPeakNorth": "Hémisphère nord : aucune activité.",
       "noPeakSouth": "Hémisphère sud : aucune activité."
+    },
+    "noValue": "Pas de donnée",
+    "kp": {
+      "title": "Activité géomagnétique (Kp)",
+      "current": "Kp {{kp}} : {{level}}",
+      "forecast": "Prochaines heures",
+      "entry": "{{time}} : Kp {{kp}} ({{status}})",
+      "status": {
+        "estimated": "estimé",
+        "predicted": "prévu"
+      },
+      "levels": {
+        "quiet": "calme",
+        "unsettled": "agité",
+        "active": "actif",
+        "g1": "orage mineur (G1)",
+        "g2": "orage modéré (G2)",
+        "g3": "orage fort (G3)",
+        "g4": "orage sévère (G4)",
+        "g5": "orage extrême (G5)"
+      },
+      "legend": "Kp va de 0 à 9. À partir de 5 le champ est orageux et les aurores descendent vers des latitudes plus basses."
+    },
+    "solarWind": {
+      "title": "Vent solaire",
+      "measuredAt": "Mesuré {{time}}.",
+      "speed": "Vitesse",
+      "speedValue": "{{value}} km/s",
+      "density": "Densité",
+      "densityValue": "{{value}} par cm³",
+      "bz": "Champ magnétique Bz",
+      "bzValue": "{{value}} nT",
+      "legend": "Un vent rapide et un Bz négatif (orienté vers le sud) ouvrent la voie aux aurores."
+    },
+    "flares": {
+      "title": "Éruptions solaires",
+      "none": "Aucune éruption signalée récemment.",
+      "entry": "Classe {{classification}}, début {{time}}",
+      "legend": "Les classes vont de A, B, C, M à X, de la plus faible à la plus forte."
+    },
+    "power": {
+      "title": "Puissance aurorale",
+      "forecast": "Prévision pour {{time}}.",
+      "north": "Hémisphère nord",
+      "south": "Hémisphère sud",
+      "value": "{{value}} GW",
+      "legend": "Énergie déposée par les particules dans chaque région polaire. Plus elle est haute, plus l'ovale est lumineux et large."
     }
   }
 }
