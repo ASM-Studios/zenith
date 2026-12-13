@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kpLevel } from './kp-scale.ts';
+import { kpLevel } from './kp-level.ts';
 
 describe('kpLevel', () => {
   it.each([
