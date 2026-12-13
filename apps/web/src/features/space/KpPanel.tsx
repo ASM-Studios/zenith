@@ -1,7 +1,7 @@
+import { kpLevel } from '@zenith/core';
 import { useTranslation } from 'react-i18next';
 import { WeatherSection } from '../weather/WeatherSection.tsx';
 import { formatDecimal, formatTime } from '../weather/weather-format.ts';
-import { kpLevel } from './kp-scale.ts';
 import { loadKp } from './space-feeds.ts';
 import { useSpaceReading } from './useSpaceReading.ts';
 
