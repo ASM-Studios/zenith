@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
+import { HourlyAuroraSection } from './HourlyAuroraSection.tsx';
 import { SpacePanel } from './SpacePanel.tsx';
 import { spacePanels } from './space-feeds.ts';
 
@@ -10,6 +11,7 @@ export function SpaceScreen() {
       <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
         Space weather
       </Text>
+      <HourlyAuroraSection />
       {spacePanels.map((spec) => (
         <SpacePanel key={spec.id} spec={spec} />
       ))}

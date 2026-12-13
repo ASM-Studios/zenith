@@ -1,6 +1,6 @@
-import type { IndicatorHour } from '@zenith/core';
+import type { IndicatorHour } from './indicator-hour.ts';
 import { describe, expect, it } from 'vitest';
-import { bestHour } from './indicator-summary.ts';
+import { bestHour } from './best-hour.ts';
 
 const hour = (time: string, visibilityPercent: number | null): IndicatorHour => ({
   time,
