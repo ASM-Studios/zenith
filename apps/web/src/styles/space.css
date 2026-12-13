@@ -91,3 +91,31 @@
   font-size: 13px;
   color: var(--text-muted);
 }
+
+.hourly-chart {
+  width: 100%;
+  height: 120px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hourly-chart__visibility {
+  fill: var(--text-muted);
+  opacity: 0.45;
+}
+
+.hourly-chart__aurora {
+  fill: var(--watch);
+}
+
+.hourly-chart__table table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.hourly-chart__table th,
+.hourly-chart__table td {
+  padding: 2px 8px;
+  text-align: left;
+}
