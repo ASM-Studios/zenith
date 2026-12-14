@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import * as Location from 'expo-location';
-import { defaultCountry, isCityQuery, type CountryCode } from '@zenith/core';
+import { isCityQuery } from '@zenith/core';
 import { useEffect, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { api } from '../../api/api.ts';
@@ -13,12 +13,10 @@ import { createLocalCities } from './local-cities.ts';
 import { CountryPicker } from './CountryPicker.tsx';
 import type { Place, PlaceResult } from './place.ts';
 import { usePlace } from './PlaceProvider.tsx';
-import { createSelectedCountryStore } from './selected-country.ts';
+import { createSelectedCountryStore, type CountryScope } from './selected-country.ts';
 
-const locale = Intl.DateTimeFormat().resolvedOptions().locale;
-const countryStore = createSelectedCountryStore(AsyncStorage, locale);
+const countryStore = createSelectedCountryStore(AsyncStorage);
 const localCities = createLocalCities(AsyncStorage, api);
-const fallbackCountry = defaultCountry(locale);
 const searchDebounceMs = 300;
 
 const messages = {
@@ -30,9 +28,9 @@ const messages = {
   locationUnavailable: 'Position unavailable, search for a place instead',
 } as const;
 
-type SearchOutcome = { query: string; country: CountryCode; results: PlaceResult[]; failed: boolean };
+type SearchOutcome = { query: string; country: CountryScope; results: PlaceResult[]; failed: boolean };
 
-function outcomeMessage(outcome: SearchOutcome | null, query: string, country: CountryCode): string | null {
+function outcomeMessage(outcome: SearchOutcome | null, query: string, country: CountryScope): string | null {
   if (outcome === null || outcome.query !== query || outcome.country !== country) {
     return null;
   }
@@ -48,8 +46,8 @@ export function LocationSearchScreen() {
   const { selectPlace } = usePlace();
   const [query, setQuery] = useState('');
   const [outcome, setOutcome] = useState<SearchOutcome | null>(null);
-  const [chosenCountry, setChosenCountry] = useState<CountryCode | null>(null);
-  const country = chosenCountry ?? fallbackCountry;
+  const [chosenCountry, setChosenCountry] = useState<CountryScope | undefined>(undefined);
+  const country = chosenCountry ?? null;
   const [notice, setNotice] = useState<string | null>(null);
   const searching = isCityQuery(query);
 
@@ -62,7 +60,9 @@ export function LocationSearchScreen() {
   }, []);
 
   useEffect(() => {
-    void localCities.keep(country).catch(() => undefined);
+    if (country !== null) {
+      void localCities.keep(country).catch(() => undefined);
+    }
   }, [country]);
 
   useEffect(() => {
@@ -81,9 +81,9 @@ export function LocationSearchScreen() {
     };
   }, [query, country, searching]);
 
-  function chooseCountry(code: CountryCode) {
-    setChosenCountry(code);
-    void countryStore.save(code).catch(() => undefined);
+  function chooseCountry(scope: CountryScope) {
+    setChosenCountry(scope);
+    void countryStore.save(scope).catch(() => undefined);
   }
 
   function choose(place: Place) {

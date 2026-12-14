@@ -1,24 +1,25 @@
-import { cityDetail, citySearchPath, isCityQuery, parseCities, type City, type CountryCode } from '@zenith/core';
+import { cityDetail, citySearchPath, isCityQuery, parseCities, type City } from '@zenith/core';
 import type { ApiClient } from '../../api/client.ts';
 import type { LocalCities } from './local-cities.ts';
 import type { PlaceResult } from './place.ts';
+import type { CountryScope } from './selected-country.ts';
 
 const localResultLimit = 10;
 
 export async function searchCities(
   client: Pick<ApiClient, 'get'>,
   query: string,
-  country: CountryCode,
+  country: CountryScope,
   local?: Pick<LocalCities, 'search'>,
 ): Promise<PlaceResult[]> {
   if (!isCityQuery(query)) {
     return [];
   }
   try {
-    const cities = await client.get(citySearchPath(query, country), parseCities);
+    const cities = await client.get(citySearchPath(query, country ?? undefined), parseCities);
     return cities.map(placeResult);
   } catch (error) {
-    if (local === undefined) {
+    if (local === undefined || country === null) {
       throw error;
     }
     try {

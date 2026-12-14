@@ -35,6 +35,15 @@ describe('searchCities', () => {
     expect(paths[0]).toContain('country=SE');
   });
 
+  test('the request path has no country when every country is searched', async () => {
+    const { client, paths } = fakeClient([]);
+
+    await searchCities(client, 'Abisko', null);
+
+    expect(paths[0]).toContain('q=Abisko');
+    expect(paths[0]).not.toContain('country=');
+  });
+
   test('the detail joins the region and the country name', async () => {
     const results = await searchCities(fakeClient([abisko]).client, 'Abisko', 'SE');
 
@@ -80,6 +89,19 @@ describe('searchCities', () => {
       };
 
       await expect(searchCities(failing, 'Abisko', 'SE', local)).rejects.toThrow('offline');
+    });
+
+    test('rethrows the API error without a chosen country, as no pack is kept for all countries', async () => {
+      let searched = false;
+      const local = {
+        async search(): Promise<LocalCity[]> {
+          searched = true;
+          return [];
+        },
+      };
+
+      await expect(searchCities(failing, 'Abisko', null, local)).rejects.toThrow('offline');
+      expect(searched).toBe(false);
     });
 
     test('does not touch the local pack when the API answers', async () => {

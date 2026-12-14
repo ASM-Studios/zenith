@@ -1,16 +1,19 @@
-import { preferredCountry, type CountryCode } from '@zenith/core';
+import { isCountryCode, type CountryCode } from '@zenith/core';
 import type { KeyValueStorage } from './selected-place.ts';
 
 export const selectedCountryKey = 'zenith.cityCountry';
+export const allCountriesValue = 'all';
 
-export function createSelectedCountryStore(storage: KeyValueStorage, locale: string | undefined) {
+export type CountryScope = CountryCode | null;
+
+export function createSelectedCountryStore(storage: KeyValueStorage) {
   return {
-    async load(): Promise<CountryCode> {
+    async load(): Promise<CountryScope> {
       const stored = await storage.getItem(selectedCountryKey).catch(() => null);
-      return preferredCountry(stored, locale);
+      return stored !== null && isCountryCode(stored) ? stored : null;
     },
-    async save(code: CountryCode): Promise<void> {
-      await storage.setItem(selectedCountryKey, code);
+    async save(scope: CountryScope): Promise<void> {
+      await storage.setItem(selectedCountryKey, scope ?? allCountriesValue);
     },
   };
 }

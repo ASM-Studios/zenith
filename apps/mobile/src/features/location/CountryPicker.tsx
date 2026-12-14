@@ -1,7 +1,8 @@
-import { countryName, sortedCountries, type Country, type CountryCode } from '@zenith/core';
+import { countryName, sortedCountries, type Country } from '@zenith/core';
 import { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
+import type { CountryScope } from './selected-country.ts';
 
 const language = 'en';
 
@@ -12,7 +13,9 @@ function countriesInOrder(): Country[] {
   return englishCountries;
 }
 
-type CountryPickerProps = { value: CountryCode; onChange: (code: CountryCode) => void };
+const allCountriesLabel = 'All countries';
+
+type CountryPickerProps = { value: CountryScope; onChange: (scope: CountryScope) => void };
 
 export function CountryPicker({ value, onChange }: CountryPickerProps) {
   const theme = useTheme();
@@ -24,7 +27,7 @@ export function CountryPicker({ value, onChange }: CountryPickerProps) {
     [open, needle],
   );
 
-  function pick(code: CountryCode) {
+  function pick(code: CountryScope) {
     setOpen(false);
     setFilter('');
     onChange(code);
@@ -38,7 +41,9 @@ export function CountryPicker({ value, onChange }: CountryPickerProps) {
         onPress={() => setOpen(true)}
         style={[styles.row, { borderColor: theme.border, backgroundColor: theme.surface }]}
       >
-        <Text style={{ color: theme.text }}>Country: {countryName(value, language)}</Text>
+        <Text style={{ color: theme.text }}>
+          Country: {value === null ? allCountriesLabel : countryName(value, language)}
+        </Text>
       </Pressable>
       <Modal animationType="slide" onRequestClose={() => setOpen(false)} visible={open}>
         <View style={[styles.modal, { backgroundColor: theme.background }]}>
@@ -53,6 +58,11 @@ export function CountryPicker({ value, onChange }: CountryPickerProps) {
             value={filter}
           />
           <FlatList
+            ListHeaderComponent={
+              <Pressable accessibilityRole="button" onPress={() => pick(null)} style={styles.item}>
+                <Text style={{ color: theme.text }}>{allCountriesLabel}</Text>
+              </Pressable>
+            }
             data={shown}
             keyExtractor={(item) => item.code}
             keyboardShouldPersistTaps="handled"
