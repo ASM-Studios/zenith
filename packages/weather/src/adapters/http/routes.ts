@@ -8,3 +8,5 @@ export const WEATHER_ROUTE_PATHS: Record<WeatherDataType, string> = {
   pollen: '/api/weather/pollen',
   alerts: '/api/weather/alerts',
 };
+
+export const WEATHER_SOURCES_PATH = '/api/weather/sources';

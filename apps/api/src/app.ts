@@ -14,6 +14,7 @@ import { spaceWeatherRoutes } from './modules/space/space.routes.ts';
 import { spaceWeatherSource } from './modules/space/source.ts';
 import { sessionSourcePreferences } from './modules/weather/weather.source-preferences.ts';
 import { weatherRoutes } from './modules/weather/weather.routes.ts';
+import { weatherSourceRoutes } from './modules/weather/weather.sources.routes.ts';
 import type { Cache } from '@zenith/cache';
 import { createWeatherService } from '@zenith/weather';
 
@@ -43,6 +44,7 @@ export function buildApp({ logger, cache, weatherProviders = [], lightPollutionG
   app.register(preferenceRoutes);
   app.register(accountExportRoutes);
   app.register(weatherRoutes, { service: weatherService, sourcePreferences: sessionSourcePreferences });
+  app.register(weatherSourceRoutes, { providers: weatherProviders });
   app.register(spaceWeatherRoutes, { cache, source: spaceWeatherSource });
   if (lightPollutionGrid) {
     app.register(skyRoutes, { lightPollutionGrid });
