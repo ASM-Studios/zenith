@@ -79,3 +79,10 @@ I_aurora = C * max(0, 1 - S_aurora) * P_aurora
 
 - OVATION Prime 2013 underestimates probability during strong storms (Kp 7–8, Mooney et al., 2021).
 - Cloud cover and sky brightness affect visibility only; they do not change the NOAA probability.
+
+## Implementation
+
+The score lives in `packages/core/src/aurora-index/`. `auroraIndex` takes the six inputs and returns the score rounded to one decimal. `hourlyAuroraIndex` gathers them for a point, an hour, an hourly forecast, the rasterized OVATION grid and the light-pollution grid.
+
+- A missing cloud layer makes the hourly score unknown (`null`), because the visibility factor cannot be computed.
+- A point outside the light-pollution grid is treated as dark (`ALR = 0`).
