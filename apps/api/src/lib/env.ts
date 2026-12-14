@@ -40,6 +40,14 @@ export const weatherEnv = z.object({
     .transform((key) => key || undefined),
 });
 
+const optionalSecret = (minLength: number) =>
+  z.preprocess((value) => (value === '' ? undefined : value), z.string().min(minLength).optional());
+
+export const notificationEnv = z.object({
+  INTERNAL_API_TOKEN: optionalSecret(32),
+  EXPO_ACCESS_TOKEN: optionalSecret(1),
+});
+
 export const mailEnv = z.object({
   SMTP_URL: z.url({ protocol: /^smtps?$/ }),
   MAIL_FROM: z.string().min(3),
@@ -53,6 +61,7 @@ const appEnv = z
     ...authEnv.shape,
     ...weatherEnv.shape,
     ...mailEnv.shape,
+    ...notificationEnv.shape,
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production' && !isSecureAuthUrl(env.BETTER_AUTH_URL)) {
@@ -96,6 +105,7 @@ export function loadConfig(env: Env) {
     },
     weather: { metNorwayContact: parsed.MET_NORWAY_CONTACT, meteoFranceApiKey: parsed.METEO_FRANCE_API_KEY },
     mail: { smtpUrl: parsed.SMTP_URL, from: parsed.MAIL_FROM },
+    notifications: { internalToken: parsed.INTERNAL_API_TOKEN, expoAccessToken: parsed.EXPO_ACCESS_TOKEN },
   };
 }
 
@@ -104,6 +114,8 @@ export type Config = ReturnType<typeof loadConfig>;
 const workerEnv = z.object({
   ...serverEnv.pick({ NODE_ENV: true, LOG_LEVEL: true }).shape,
   ...redisEnv.shape,
+  API_URL: z.url().default('http://api:3000'),
+  INTERNAL_API_TOKEN: notificationEnv.shape.INTERNAL_API_TOKEN,
 });
 
 export function loadWorkerConfig(env: Env) {
@@ -111,5 +123,6 @@ export function loadWorkerConfig(env: Env) {
   return {
     server: { env: parsed.NODE_ENV, logLevel: parsed.LOG_LEVEL },
     redis: { url: parsed.REDIS_URL },
+    notifications: { apiUrl: parsed.API_URL, internalToken: parsed.INTERNAL_API_TOKEN },
   };
 }

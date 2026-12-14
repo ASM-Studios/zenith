@@ -17,6 +17,8 @@ The answer is JSON with `Content-Disposition: attachment; filename="zenith-accou
 | `sessions` | `session` | createdAt, expiresAt, ipAddress, userAgent |
 | `signInMethods` | `account` | providerId, createdAt |
 | `locations` | `location` | name, latitude, longitude, createdAt |
+| `notificationRules` | `notification_rule` | kind, threshold, minSeverity, locationId, cooldownMinutes, enabled, createdAt |
+| `notificationDevices` | `notification_device` | expoPushToken, platform, createdAt |
 | `preferences` | `user_preference` | sourcePreferences, updatedAt |
 
 ## Never exported

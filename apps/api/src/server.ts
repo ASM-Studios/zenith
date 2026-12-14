@@ -5,6 +5,7 @@ import { createLogger } from './lib/logger.ts';
 import { createRedis } from './lib/redis.ts';
 import { readLightPollutionGrid } from './modules/sky/light-pollution.grid.ts';
 import { createWeatherProviders } from './modules/weather/weather.providers.ts';
+import { createExpoClient } from './modules/notifications/expo.client.ts';
 import { createCache } from '@zenith/cache';
 
 const logger = createLogger({ level: config.server.logLevel });
@@ -15,6 +16,12 @@ const app = buildApp({
   cache: createCache(redis, { logger: logger.child({ module: 'cache' }) }),
   weatherProviders: createWeatherProviders(config.weather),
   lightPollutionGrid: readLightPollutionGrid(),
+  notifications: config.notifications.internalToken
+    ? {
+        internalToken: config.notifications.internalToken,
+        expo: createExpoClient({ accessToken: config.notifications.expoAccessToken }),
+      }
+    : undefined,
 });
 
 app.addHook('onClose', async () => {

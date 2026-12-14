@@ -1,4 +1,5 @@
 import { ApiError } from './api-error.ts';
+import { isRecord } from './guards.ts';
 import { api } from './api.ts';
 
 export type SessionUser = {
@@ -14,10 +15,6 @@ export type SignInInput = {
 };
 
 export type SignUpInput = SignInInput & { name: string };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
 
 function parseUserOf(data: unknown): SessionUser {
   const user = isRecord(data) ? data.user : undefined;
@@ -58,13 +55,5 @@ export function deleteAccount(password: string): Promise<void> {
 }
 
 export function authErrorCode(error: unknown): string | undefined {
-  if (!(error instanceof ApiError)) {
-    return undefined;
-  }
-  try {
-    const data: unknown = JSON.parse(error.body);
-    return isRecord(data) && typeof data.code === 'string' ? data.code : undefined;
-  } catch {
-    return undefined;
-  }
+  return error instanceof ApiError ? error.bodyField('code') : undefined;
 }

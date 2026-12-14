@@ -24,7 +24,16 @@ describe('loadConfig', () => {
       },
       weather: { metNorwayContact: 'https://github.com/ASM-Studios/zenith' },
       mail: { smtpUrl: validEnv.SMTP_URL, from: validEnv.MAIL_FROM },
+      notifications: { internalToken: undefined, expoAccessToken: undefined },
     });
+  });
+
+  it('treats an empty INTERNAL_API_TOKEN as unset', () => {
+    expect(loadConfig({ ...validEnv, INTERNAL_API_TOKEN: '' }).notifications.internalToken).toBeUndefined();
+  });
+
+  it('rejects a short INTERNAL_API_TOKEN', () => {
+    expect(() => loadConfig({ ...validEnv, INTERNAL_API_TOKEN: 'short' })).toThrow(/INTERNAL_API_TOKEN/);
   });
 
   it('reads the MET Norway contact from MET_NORWAY_CONTACT', () => {
@@ -120,7 +129,17 @@ describe('loadWorkerConfig', () => {
     expect(loadWorkerConfig({ REDIS_URL: validEnv.REDIS_URL })).toEqual({
       server: { env: 'development', logLevel: 'info' },
       redis: { url: validEnv.REDIS_URL },
+      notifications: { apiUrl: 'http://api:3000', internalToken: undefined },
     });
+  });
+
+  it('reads API_URL and INTERNAL_API_TOKEN for the notification job', () => {
+    const config = loadWorkerConfig({
+      REDIS_URL: validEnv.REDIS_URL,
+      API_URL: 'http://localhost:4000',
+      INTERNAL_API_TOKEN: 't'.repeat(32),
+    });
+    expect(config.notifications).toEqual({ apiUrl: 'http://localhost:4000', internalToken: 't'.repeat(32) });
   });
 
   it('reads NODE_ENV and LOG_LEVEL', () => {

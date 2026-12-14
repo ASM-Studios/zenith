@@ -5,6 +5,7 @@ import { AuthCard } from '../auth/AuthCard.tsx';
 import { AuthError } from '../auth/AuthError.tsx';
 import { useAuthAction } from '../auth/useAuthAction.ts';
 import { useSession } from '../auth/useSession.ts';
+import { NotificationRulesSection } from '../notifications/NotificationRulesSection.tsx';
 import { ExportDataSection } from './ExportDataSection.tsx';
 
 export function SettingsPage() {
@@ -52,6 +53,7 @@ export function SettingsPage() {
           <AuthError state={action.state} />
         </div>
       </section>
+      <NotificationRulesSection />
       <ExportDataSection />
       <section className="settings-section">
         <h2 className="settings-section__title">{t('settings.danger.title')}</h2>
