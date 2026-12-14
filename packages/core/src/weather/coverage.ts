@@ -25,7 +25,7 @@ function isWithinLongitude(box: BoundingBox, longitude: number): boolean {
   return longitude >= box.west || longitude <= box.east;
 }
 
-function isInBox(box: BoundingBox, point: GeoPoint): boolean {
+export function isInBox(box: BoundingBox, point: GeoPoint): boolean {
   return point.latitude >= box.south && point.latitude <= box.north && isWithinLongitude(box, point.longitude);
 }
 

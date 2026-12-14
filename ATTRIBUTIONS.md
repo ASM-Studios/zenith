@@ -25,6 +25,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Licence: [Licence Ouverte Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/)
 - Source: https://portail-api.meteofrance.fr
 - Attribution: `Source: Meteo-France`, with the date of the last update when the data is modified
+- Data: vigilance map (DPVigilance), served by the provider `meteo-france-vigilance`
 
 ## Space weather
 
@@ -49,6 +50,13 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Licence: public domain
 - Source: https://www.naturalearthdata.com, 1:110m land, packaged as TopoJSON by [world-atlas](https://github.com/topojson/world-atlas) (ISC)
 - Attribution: `Made with Natural Earth`. Courtesy credit, not required.
+
+### Department outlines (IGN Admin Express)
+
+- Licence: [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/)
+- Source: IGN Admin Express COG 2018, simplified by https://github.com/gregoiredavid/france-geojson
+- Attribution: `Source: IGN Admin Express`
+- Use: places a point in a French department for vigilance alerts
 
 ## Sky data
 
