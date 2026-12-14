@@ -74,6 +74,12 @@ The `notification_rule` table (`apps/api/src/db/schema/notification-rules.ts`) h
 
 A check constraint fixes which columns each kind fills: a Kp rule has a threshold and no location, an indicator rule a threshold and a location, a warning rule a minimum severity and a location. The composite foreign key `(location_id, user_id)` onto `location` (unique on `id, user_id`) keeps a rule on its owner's locations and cascades when the location is deleted.
 
+## Notification devices
+
+The `notification_device` table (`apps/api/src/db/schema/notification-devices.ts`) holds the Expo push tokens of a user's devices. Columns: `id`, `user_id` (cascade on user delete), `expo_push_token` (unique), `platform` (`ios` or `android`), `created_at` and `updated_at`.
+
+The token is unique across users. Registering a token already held by another account moves it to the account that registers it last.
+
 ## City index (GeoNames)
 
 The `city` table (`apps/api/src/db/schema/cities.ts`) holds the GeoNames `cities500` dump: cities of 500 inhabitants and more, worldwide. Columns: `geoname_id` (primary key), `name`, `ascii_name`, `country_code`, `admin1` (the GeoNames admin1 code), `region` (its name, such as `Île-de-France`), `latitude`, `longitude`, `population` and `timezone`.

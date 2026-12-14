@@ -1,7 +1,7 @@
 import { loadAccountRecords } from './account-export.repository.ts';
 
 export async function exportAccount(userId: string, exportedAt: Date) {
-  const { profile, sessions, signInMethods, locations, preferences, notificationRules } =
+  const { profile, sessions, signInMethods, locations, preferences, notificationRules, notificationDevices } =
     await loadAccountRecords(userId);
   return {
     exportedAt,
@@ -10,6 +10,7 @@ export async function exportAccount(userId: string, exportedAt: Date) {
     signInMethods,
     locations,
     notificationRules,
+    notificationDevices,
     preferences: preferences[0] ?? { sourcePreferences: {}, updatedAt: null },
   };
 }

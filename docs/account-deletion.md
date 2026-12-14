@@ -33,6 +33,7 @@ The `user` row is deleted and the foreign keys cascade to every row owned by tha
 - `account`
 - `location`
 - `notification_rule`
+- `notification_device`
 - `user_preference`
 
 Other users' rows are untouched, including locations at the same coordinates. The schema is described in `database.md`.
