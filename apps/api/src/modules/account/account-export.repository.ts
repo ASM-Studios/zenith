@@ -1,6 +1,6 @@
 import { asc, eq } from 'drizzle-orm';
 import { db } from '../../db/index.ts';
-import { account, location, session, user, userPreference } from '../../db/schema/index.ts';
+import { account, location, notificationRule, session, user, userPreference } from '../../db/schema/index.ts';
 
 function profileOf(userId: string) {
   return db
@@ -58,13 +58,30 @@ function preferencesOf(userId: string) {
     .where(eq(userPreference.userId, userId));
 }
 
+function notificationRulesOf(userId: string) {
+  return db
+    .select({
+      kind: notificationRule.kind,
+      threshold: notificationRule.threshold,
+      minSeverity: notificationRule.minSeverity,
+      locationId: notificationRule.locationId,
+      cooldownMinutes: notificationRule.cooldownMinutes,
+      enabled: notificationRule.enabled,
+      createdAt: notificationRule.createdAt,
+    })
+    .from(notificationRule)
+    .where(eq(notificationRule.userId, userId))
+    .orderBy(asc(notificationRule.createdAt), asc(notificationRule.id));
+}
+
 export async function loadAccountRecords(userId: string) {
-  const [profile, sessions, signInMethods, locations, preferences] = await Promise.all([
+  const [profile, sessions, signInMethods, locations, preferences, notificationRules] = await Promise.all([
     profileOf(userId),
     sessionsOf(userId),
     signInMethodsOf(userId),
     locationsOf(userId),
     preferencesOf(userId),
+    notificationRulesOf(userId),
   ]);
-  return { profile, sessions, signInMethods, locations, preferences };
+  return { profile, sessions, signInMethods, locations, preferences, notificationRules };
 }

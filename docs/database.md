@@ -13,6 +13,7 @@ Postgres 17, accessed from `apps/api` through Drizzle ORM (`drizzle-orm` + `post
 | `apps/api/drizzle/` | Generated SQL migrations + `meta/` snapshots — committed |
 | `apps/api/drizzle.config.ts` | drizzle-kit config |
 | `apps/api/src/modules/cities/` | City search routes and GeoNames import |
+| `apps/api/src/modules/notifications/` | Notification rules routes and repository |
 
 ## Network
 
@@ -66,6 +67,12 @@ Rules:
 - Never edit a migration that is committed or applied anywhere. Fix forward with a new one.
 - Never generate migrations in the Dockerfile or at startup. They would be unreviewed, unversioned, and could diverge from what a database already applied.
 - A new `NOT NULL` column without a default fails on a table that has rows. Add a default, or reset the dev database.
+
+## Notification rules
+
+The `notification_rule` table (`apps/api/src/db/schema/notification-rules.ts`) holds up to 20 rules per user. Columns: `id`, `user_id` (cascade on user delete), `kind` (`kp_at_least`, `indicator_at_least` or `warning_at_least`), `threshold`, `min_severity`, `location_id`, `cooldown_minutes` (default 180), `enabled` and `created_at`.
+
+A check constraint fixes which columns each kind fills: a Kp rule has a threshold and no location, an indicator rule a threshold and a location, a warning rule a minimum severity and a location. The composite foreign key `(location_id, user_id)` onto `location` (unique on `id, user_id`) keeps a rule on its owner's locations and cascades when the location is deleted.
 
 ## City index (GeoNames)
 

@@ -13,5 +13,8 @@ export const location = pgTable(
     longitude: doublePrecision('longitude').notNull(),
     createdAt: timestamp('created_at').defaultNow().notNull(),
   },
-  (table) => [unique('location_user_coordinates_unique').on(table.userId, table.latitude, table.longitude)],
+  (table) => [
+    unique('location_user_coordinates_unique').on(table.userId, table.latitude, table.longitude),
+    unique('location_id_user_unique').on(table.id, table.userId),
+  ],
 );

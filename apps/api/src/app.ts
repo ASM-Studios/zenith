@@ -8,6 +8,7 @@ import { authRoutes } from './modules/auth/auth.routes.ts';
 import { cityRoutes } from './modules/cities/cities.routes.ts';
 import { instanceRoutes } from './modules/instance/instance.routes.ts';
 import { locationRoutes } from './modules/favorites/locations.routes.ts';
+import { ruleRoutes } from './modules/notifications/rules.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
 import { skyRoutes } from './modules/sky/sky.routes.ts';
 import { spaceWeatherRoutes } from './modules/space/space.routes.ts';
@@ -41,6 +42,7 @@ export function buildApp({ logger, cache, weatherProviders = [], lightPollutionG
   app.register(authRoutes);
   app.register(cityRoutes);
   app.register(locationRoutes);
+  app.register(ruleRoutes);
   app.register(preferenceRoutes);
   app.register(accountExportRoutes);
   app.register(weatherRoutes, { service: weatherService, sourcePreferences: sessionSourcePreferences });
