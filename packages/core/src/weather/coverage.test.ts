@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BoundingBoxSchema, CoverageSchema, isCovered, type Coverage } from './coverage.ts';
+import { BoundingBoxSchema, CoverageSchema, isCovered, isInBox, widenBox, type Coverage } from './coverage.ts';
 
 const metropolitanFrance: Coverage = {
   kind: 'regions',
@@ -57,5 +57,26 @@ describe('CoverageSchema', () => {
 
   it('rejects a box whose south edge is north of its north edge', () => {
     expect(BoundingBoxSchema.safeParse({ south: 10, west: 0, north: 5, east: 1 }).success).toBe(false);
+  });
+});
+
+describe('widenBox', () => {
+  it('grows a box by the same number of degrees on every side', () => {
+    expect(widenBox({ south: 46, west: 6, north: 47, east: 8 }, 0.25)).toEqual({
+      south: 45.75,
+      west: 5.75,
+      north: 47.25,
+      east: 8.25,
+    });
+  });
+
+  it('stops at the poles and wraps over the antimeridian', () => {
+    const widened = widenBox({ south: -89.9, west: -179.9, north: 89.9, east: 179.9 }, 0.25);
+
+    expect(widened.south).toBe(-90);
+    expect(widened.north).toBe(90);
+    expect(widened.west).toBeCloseTo(179.85);
+    expect(widened.east).toBeCloseTo(-179.85);
+    expect(isInBox(widened, { latitude: 0, longitude: 180 })).toBe(true);
   });
 });

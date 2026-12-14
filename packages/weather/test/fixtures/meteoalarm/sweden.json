@@ -1,0 +1,220 @@
+{
+  "warnings": [
+    {
+      "alert": {
+        "identifier": "2.49.0.0.752.0.SE.1",
+        "msgType": "Alert",
+        "info": [
+          {
+            "language": "sv-SE",
+            "event": "Vind",
+            "description": "Vind expected in Stockholms län.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T20:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "1; Wind"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Stockholms län",
+                "polygon": ["59.0,17.5 59.0,18.8 59.8,18.8 59.8,17.5 59.0,17.5"]
+              }
+            ]
+          },
+          {
+            "language": "en-GB",
+            "event": "Wind",
+            "description": "Wind expected in Stockholm county.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T20:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "1; Wind"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Stockholm county",
+                "polygon": ["59.0,17.5 59.0,18.8 59.8,18.8 59.8,17.5 59.0,17.5"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "identifier": "2.49.0.0.752.0.SE.2",
+        "msgType": "Alert",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Rain",
+            "description": "Rain expected in Gothenburg.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T18:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "10; Rain"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Gothenburg",
+                "polygon": ["57.5,11.7 57.5,12.3 58.0,12.3 58.0,11.7 57.5,11.7"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "identifier": "2.49.0.0.752.0.SE.3",
+        "msgType": "Update",
+        "references": "smhi,2.49.0.0.752.0.SE.2,2026-12-08T10:00:00+00:00",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Rain",
+            "description": "Rain expected in Gothenburg.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-10T06:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "3; orange; Severe"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "10; Rain"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Gothenburg",
+                "polygon": ["57.5,11.7 57.5,12.3 58.0,12.3 58.0,11.7 57.5,11.7"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "identifier": "2.49.0.0.752.0.SE.4",
+        "msgType": "Cancel",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Snow",
+            "description": "Snow expected in Stockholm county.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T20:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "2; snow-ice"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Stockholm county",
+                "polygon": ["59.0,17.5 59.0,18.8 59.8,18.8 59.8,17.5 59.0,17.5"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "identifier": "2.49.0.0.752.0.SE.5",
+        "msgType": "Update",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Black ice",
+            "description": "Black ice expected in Stockholm county.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T20:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "1; green; Minor"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "2; snow-ice"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Stockholm county",
+                "polygon": ["59.0,17.5 59.0,18.8 59.8,18.8 59.8,17.5 59.0,17.5"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "identifier": "2.49.0.0.752.0.SE.6",
+        "msgType": "Alert",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Fog",
+            "description": "Fog expected in Stockholm county.",
+            "onset": "2026-12-09T03:00:00+01:00",
+            "expires": "2026-12-09T08:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "4; Fog"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Stockholm county",
+                "polygon": ["59.0,17.5 59.0,18.8 59.8,18.8 59.8,17.5 59.0,17.5"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "msgType": "Alert",
+        "info": []
+      }
+    }
+  ]
+}
