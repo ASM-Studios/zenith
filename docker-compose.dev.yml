@@ -57,6 +57,19 @@ services:
       db-roles:
         condition: service_completed_successfully
 
+  seed-cities:
+    <<: *dev-service
+    profiles: ["tools"]
+    restart: "no"
+    command: ["node", "--conditions=@zenith/source", "apps/api/src/db/seed-cities.ts"]
+    environment:
+      DATABASE_URL: *app-database-url
+    networks:
+      - backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   api:
     <<: *dev-service
     command: ["npm", "run", "dev", "--workspace=@zenith/api"]
