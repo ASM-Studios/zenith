@@ -1,11 +1,18 @@
 import { createCache, type CacheStore } from '@zenith/cache';
 import type { WeatherProvider, WeatherQuery } from '@zenith/core';
-import { vi } from 'vitest';
+import { expect, vi } from 'vitest';
 import { createWeatherService, type WeatherServiceOptions } from '../application/service.ts';
 
 const noSleep = () => Promise.resolve();
 
 export const paris = { latitude: 48.8566, longitude: 2.3522 };
+
+export function failure(promise: Promise<unknown>) {
+  return promise.then(
+    () => expect.fail('expected the call to fail'),
+    (error: unknown) => error,
+  );
+}
 
 export function testClock(start = new Date('2026-11-24T12:00:00.000Z')) {
   let current = start;

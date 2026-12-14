@@ -1,7 +1,7 @@
 import { offersDataType, type GeoPoint, type WeatherDataType, type WeatherProvider } from '@zenith/core';
 
 export interface WeatherRegistry {
-  select(dataType: WeatherDataType, location: GeoPoint, preferredIds: readonly string[]): WeatherProvider | null;
+  candidates(dataType: WeatherDataType, location: GeoPoint, preferredIds: readonly string[]): WeatherProvider[];
 }
 
 function assertUniqueIds(providers: readonly WeatherProvider[]) {
@@ -19,10 +19,10 @@ export function createWeatherRegistry(providers: readonly WeatherProvider[]): We
   const byId = new Map(providers.map((provider) => [provider.id, provider]));
 
   return {
-    select(dataType, location, preferredIds) {
+    candidates(dataType, location, preferredIds) {
       const preferred = preferredIds.flatMap((id) => byId.get(id) ?? []);
-      const candidates = [...preferred, ...providers];
-      return candidates.find((provider) => offersDataType(provider, dataType, location)) ?? null;
+      const ordered = new Set([...preferred, ...providers]);
+      return [...ordered].filter((provider) => offersDataType(provider, dataType, location));
     },
   };
 }

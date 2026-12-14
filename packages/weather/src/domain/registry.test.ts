@@ -10,33 +10,44 @@ const global = createStubWeatherProvider({ id: 'global' });
 const french = createStubWeatherProvider({ id: 'french', coverage: france });
 const currentOnly = createStubWeatherProvider({ id: 'current-only', dataTypes: ['current'] });
 
+function candidateIds(
+  registry: ReturnType<typeof createWeatherRegistry>,
+  ...query: Parameters<typeof registry.candidates>
+) {
+  return registry.candidates(...query).map(({ id }) => id);
+}
+
 describe('createWeatherRegistry', () => {
-  it('selects the first registered provider offering the data type', () => {
+  it('lists the registered providers offering the data type, in registration order', () => {
     const registry = createWeatherRegistry([currentOnly, global]);
-    expect(registry.select('current', paris, [])?.id).toBe('current-only');
-    expect(registry.select('pollen', paris, [])?.id).toBe('global');
+    expect(candidateIds(registry, 'current', paris, [])).toEqual(['current-only', 'global']);
+    expect(candidateIds(registry, 'pollen', paris, [])).toEqual(['global']);
   });
 
   it('skips a provider whose coverage excludes the location', () => {
     const registry = createWeatherRegistry([french, global]);
-    expect(registry.select('current', paris, [])?.id).toBe('french');
-    expect(registry.select('current', tokyo, [])?.id).toBe('global');
+    expect(candidateIds(registry, 'current', paris, [])).toEqual(['french', 'global']);
+    expect(candidateIds(registry, 'current', tokyo, [])).toEqual(['global']);
   });
 
-  it('puts a preferred provider ahead of the registration order', () => {
-    const registry = createWeatherRegistry([global, french]);
-    expect(registry.select('current', paris, ['french'])?.id).toBe('french');
-  });
-
-  it('tries preferences in order and falls back when none offers the data', () => {
+  it('puts preferred providers first, in preference order, without repeating them', () => {
     const registry = createWeatherRegistry([global, french, currentOnly]);
-    expect(registry.select('daily', paris, ['current-only', 'french'])?.id).toBe('french');
-    expect(registry.select('current', tokyo, ['unknown', 'french'])?.id).toBe('global');
+    expect(candidateIds(registry, 'current', paris, ['current-only', 'french'])).toEqual([
+      'current-only',
+      'french',
+      'global',
+    ]);
   });
 
-  it('returns null when no provider offers the data type at the location', () => {
-    expect(createWeatherRegistry([french]).select('current', tokyo, [])).toBeNull();
-    expect(createWeatherRegistry([]).select('current', paris, [])).toBeNull();
+  it('ignores unknown and unfit preferences', () => {
+    const registry = createWeatherRegistry([global, french, currentOnly]);
+    expect(candidateIds(registry, 'daily', paris, ['current-only', 'french'])).toEqual(['french', 'global']);
+    expect(candidateIds(registry, 'current', tokyo, ['unknown', 'french'])).toEqual(['global', 'current-only']);
+  });
+
+  it('lists nothing when no provider offers the data type at the location', () => {
+    expect(createWeatherRegistry([french]).candidates('current', tokyo, [])).toEqual([]);
+    expect(createWeatherRegistry([]).candidates('current', paris, [])).toEqual([]);
   });
 
   it('refuses two providers with the same id', () => {
