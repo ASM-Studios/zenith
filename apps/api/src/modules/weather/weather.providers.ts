@@ -1,5 +1,6 @@
 import type { WeatherProvider } from '@zenith/core';
 import { createMetNorwayProvider, createOpenMeteoProvider } from '@zenith/weather';
+import { createMetNorwayAlertsProvider } from '@zenith/weather/met-norway-alerts';
 import { createMeteoFranceVigilanceProvider } from '@zenith/weather/meteo-france-vigilance';
 
 export interface WeatherProviderSettings {
@@ -15,5 +16,6 @@ export function createWeatherProviders({
   if (meteoFranceApiKey !== undefined) {
     providers.push(createMeteoFranceVigilanceProvider({ apiKey: meteoFranceApiKey }));
   }
+  providers.push(createMetNorwayAlertsProvider({ contact: metNorwayContact }));
   return providers;
 }
