@@ -86,6 +86,8 @@ services:
       METEO_FRANCE_API_KEY: ${METEO_FRANCE_API_KEY:-}
       SMTP_URL: smtp://mailpit:1025
       MAIL_FROM: "${MAIL_FROM:-Zenith <no-reply@localhost>}"
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
+      EXPO_ACCESS_TOKEN: ${EXPO_ACCESS_TOKEN:-}
     ports:
       - "${API_PORT:-3000}:${API_PORT:-3000}"
     networks:
@@ -117,6 +119,8 @@ services:
     command: ["npm", "run", "worker:dev", "--workspace=@zenith/api"]
     environment:
       REDIS_URL: *redis-url
+      API_URL: http://api:${API_PORT:-3000}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     networks:
       - backend

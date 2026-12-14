@@ -70,9 +70,11 @@ Rules:
 
 ## Notification rules
 
-The `notification_rule` table (`apps/api/src/db/schema/notification-rules.ts`) holds up to 20 rules per user. Columns: `id`, `user_id` (cascade on user delete), `kind` (`kp_at_least`, `indicator_at_least` or `warning_at_least`), `threshold`, `min_severity`, `location_id`, `cooldown_minutes` (default 180), `enabled` and `created_at`.
+The `notification_rule` table (`apps/api/src/db/schema/notification-rules.ts`) holds up to 20 rules per user. Columns: `id`, `user_id` (cascade on user delete), `kind` (`kp_at_least`, `indicator_at_least` or `warning_at_least`), `threshold`, `min_severity`, `location_id`, `cooldown_minutes` (default 180), `enabled`, `last_notified_at` and `created_at`.
 
 A check constraint fixes which columns each kind fills: a Kp rule has a threshold and no location, an indicator rule a threshold and a location, a warning rule a minimum severity and a location. The composite foreign key `(location_id, user_id)` onto `location` (unique on `id, user_id`) keeps a rule on its owner's locations and cascades when the location is deleted.
+
+`last_notified_at` is the cooldown clock. The notification job claims a rule with one conditional `UPDATE` that only succeeds once `cooldown_minutes` have passed, so two runs never push the same rule twice. The claim is released when no push reached a device. The worker keeps no database credentials: it calls the internal `POST /internal/notifications/evaluate` route of the API with `INTERNAL_API_TOKEN`.
 
 ## Notification devices
 

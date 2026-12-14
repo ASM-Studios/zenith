@@ -16,6 +16,7 @@ export const notificationRule = pgTable(
     locationId: uuid('location_id'),
     cooldownMinutes: integer('cooldown_minutes').default(180).notNull(),
     enabled: boolean('enabled').default(true).notNull(),
+    lastNotifiedAt: timestamp('last_notified_at', { withTimezone: true }),
     createdAt: timestamp('created_at').defaultNow().notNull(),
   },
   (table) => [

@@ -1,0 +1,1 @@
+ALTER TABLE "notification_rule" ADD COLUMN "last_notified_at" timestamp with time zone;

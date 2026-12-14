@@ -1,7 +1,7 @@
 import { Queue, Worker } from 'bullmq';
 import { createProcessor } from './jobs/processor.ts';
 import { QUEUE_NAME, queueOptions, workerOptions } from './jobs/queue.ts';
-import { jobs } from './jobs/registry.ts';
+import { createJobs } from './jobs/registry.ts';
 import { scheduleJobs } from './jobs/scheduler.ts';
 import { createCache } from '@zenith/cache';
 import { loadWorkerConfig } from './lib/env.ts';
@@ -13,6 +13,8 @@ const logger = createLogger({ level: config.server.logLevel });
 const log = logger.child({ module: 'worker' });
 const redis = createRedis(config.redis.url, logger);
 const cache = createCache(redis, { logger: logger.child({ module: 'cache' }) });
+
+const jobs = createJobs({ apiUrl: config.notifications.apiUrl, token: config.notifications.internalToken });
 
 const queue = new Queue(QUEUE_NAME, queueOptions(config.redis.url));
 const worker = new Worker(QUEUE_NAME, createProcessor(jobs, { logger: log, cache }), workerOptions(config.redis.url));
