@@ -104,7 +104,11 @@ describe('settings page', () => {
   });
 
   test('a failed sign-out keeps the session and shows the error', async () => {
-    stubApi({ '/api/auth/get-session': session, '/api/auth/sign-out': json(500, {}) });
+    stubApi({
+      '/api/auth/get-session': session,
+      'GET /api/me/notification-rules': json(200, { rules: [] }),
+      '/api/auth/sign-out': json(500, {}),
+    });
     renderRoute('/en/settings');
 
     fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));

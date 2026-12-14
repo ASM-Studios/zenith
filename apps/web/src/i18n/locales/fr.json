@@ -80,6 +80,46 @@
       "download": "Télécharger mes données",
       "unverified": "Vérifiez votre adresse e-mail pour télécharger vos données."
     },
+    "rules": {
+      "title": "Règles de notification",
+      "description": "Recevez une notification push quand les conditions sont réunies. Les règles suivent votre compte sur le web et le mobile.",
+      "empty": "Aucune règle pour le moment.",
+      "noLocations": "Ajoutez un lieu favori pour créer des règles liées à un lieu.",
+      "add": "Ajouter une règle",
+      "edit": "Modifier",
+      "remove": "Supprimer",
+      "removeNamed": "Supprimer la règle {{name}}",
+      "toggle": "Activer la règle {{name}}",
+      "summary": "{{detail}} {{place}} (au plus toutes les {{cooldown}} min)",
+      "kinds": {
+        "kp_at_least": "Indice Kp d'au moins",
+        "indicator_at_least": "Indicateur d'observation d'au moins",
+        "warning_at_least": "Alerte météo d'au moins"
+      },
+      "severities": {
+        "minor": "Mineure",
+        "moderate": "Modérée",
+        "severe": "Sévère",
+        "extreme": "Extrême"
+      },
+      "form": {
+        "kind": "Condition",
+        "threshold": "Seuil",
+        "severity": "Gravité minimale",
+        "location": "Lieu",
+        "chooseLocation": "Choisir un lieu",
+        "cooldown": "Minutes entre deux notifications",
+        "enabled": "Activée",
+        "invalid": "Vérifiez les valeurs : Kp de 0 à 9, indicateur de 0 à 100, 5 à 1440 minutes, et un lieu si besoin.",
+        "save": "Enregistrer",
+        "cancel": "Annuler"
+      },
+      "errors": {
+        "limit": "Vous avez atteint la limite de 20 règles.",
+        "failed": "Les règles n'ont pas pu être enregistrées. Réessayez.",
+        "loadFailed": "Les règles n'ont pas pu être chargées. Réessayez."
+      }
+    },
     "danger": {
       "title": "Zone sensible",
       "deleteAccount": "Supprimer mon compte"

@@ -77,3 +77,43 @@
   line-height: 1.45;
   color: var(--text-secondary);
 }
+
+.rule-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rule-item__name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rule-item__detail {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.rule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rule-form__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}

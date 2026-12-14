@@ -49,7 +49,11 @@ describe('account data export', () => {
   });
 
   test('a failed export shows an error and saves nothing', async () => {
-    stubApi({ '/api/auth/get-session': session, 'GET /api/me/export': json(500, {}) });
+    stubApi({
+      '/api/auth/get-session': session,
+      'GET /api/me/notification-rules': json(200, { rules: [] }),
+      'GET /api/me/export': json(500, {}),
+    });
 
     fireEvent.click(await openSettings('fr'));
 

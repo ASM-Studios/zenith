@@ -80,6 +80,46 @@
       "download": "Download my data",
       "unverified": "Verify your email address to download your data."
     },
+    "rules": {
+      "title": "Notification rules",
+      "description": "Get a push notification when conditions are met. Rules follow your account on web and mobile.",
+      "empty": "No rule yet.",
+      "noLocations": "Add a favorite location to create rules for a place.",
+      "add": "Add a rule",
+      "edit": "Edit",
+      "remove": "Remove",
+      "removeNamed": "Remove the rule {{name}}",
+      "toggle": "Enable the rule {{name}}",
+      "summary": "{{detail}} {{place}} (every {{cooldown}} min at most)",
+      "kinds": {
+        "kp_at_least": "Kp index at least",
+        "indicator_at_least": "Observation indicator at least",
+        "warning_at_least": "Weather warning at least"
+      },
+      "severities": {
+        "minor": "Minor",
+        "moderate": "Moderate",
+        "severe": "Severe",
+        "extreme": "Extreme"
+      },
+      "form": {
+        "kind": "Condition",
+        "threshold": "Threshold",
+        "severity": "Minimum severity",
+        "location": "Place",
+        "chooseLocation": "Choose a place",
+        "cooldown": "Minutes between two notifications",
+        "enabled": "Enabled",
+        "invalid": "Check the values: Kp from 0 to 9, indicator from 0 to 100, 5 to 1440 minutes, and a place when needed.",
+        "save": "Save",
+        "cancel": "Cancel"
+      },
+      "errors": {
+        "limit": "You reached the limit of 20 rules.",
+        "failed": "The rules could not be saved. Try again.",
+        "loadFailed": "The rules could not be loaded. Try again."
+      }
+    },
     "danger": {
       "title": "Danger zone",
       "deleteAccount": "Delete account"

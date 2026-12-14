@@ -1,3 +1,5 @@
+import { isRecord } from './guards.ts';
+
 export class ApiError extends Error {
   override name = 'ApiError';
   readonly method: string;
@@ -11,5 +13,15 @@ export class ApiError extends Error {
     this.path = path;
     this.status = status;
     this.body = body;
+  }
+
+  bodyField(field: string): string | undefined {
+    try {
+      const data: unknown = JSON.parse(this.body);
+      const value = isRecord(data) ? data[field] : undefined;
+      return typeof value === 'string' ? value : undefined;
+    } catch {
+      return undefined;
+    }
   }
 }
