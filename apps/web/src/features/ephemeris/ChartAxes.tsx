@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { CHART, type ChartScale } from './chart-scale.ts';
-import { formatHourTick } from './ephemeris-format.ts';
+import { formatHourTick } from '@zenith/core';
 
 type Props = { scale: ChartScale; timeZone: string; now: number | null };
 

@@ -1,4 +1,5 @@
-import { bodyAltitude, dayBounds, riseSet, twilights } from '@zenith/core';
+import { bodyAltitude, riseSet, twilights } from '../ephemeris/index.ts';
+import { dayBounds } from '../time-zone/index.ts';
 import { describe, expect, test } from 'vitest';
 import { skyDay } from './sky-day.ts';
 

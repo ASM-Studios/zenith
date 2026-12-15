@@ -1,10 +1,9 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { dayBounds, riseSet, twilights } from '@zenith/core';
+import { dayBounds, formatClock, riseSet, twilights } from '@zenith/core';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { EphemerisPanel } from './EphemerisPanel.tsx';
-import { formatClock } from './ephemeris-format.ts';
 
 afterEach(cleanup);
 
@@ -70,6 +69,30 @@ describe('ephemeris panel', () => {
     expect(position.getByText('Illumination').nextSibling?.textContent).toMatch(/^(9[7-9]|100)%$/);
     expect(position.getByText('Sun altitude').nextSibling?.textContent).toMatch(/°$/);
     expect(position.getByText('Moon altitude').nextSibling?.textContent).toMatch(/°$/);
+  });
+
+  test('says there is no moonset on a day when the Moon only rises', () => {
+    renderPanel(paris, new Date('2026-03-22T10:00:00Z'));
+
+    expect(section('Moon').getAllByText('None this day').length).toBe(1);
+  });
+
+  test('says there is no moonrise on a day when the Moon only sets', () => {
+    renderPanel(paris, new Date('2026-03-08T10:00:00Z'));
+
+    expect(section('Moon').getAllByText('None this day').length).toBe(1);
+  });
+
+  test('says there is no dawn on a day when the twilight only ends', () => {
+    renderPanel({ latitude: 78.2, longitude: 15.6 }, new Date('2026-10-09T10:00:00Z'));
+
+    expect(section('Twilight').getAllByText('None this day').length).toBeGreaterThan(0);
+  });
+
+  test('shows only the start of a dark night that has no end', () => {
+    renderPanel({ latitude: 86, longitude: 16 }, new Date('2026-12-02T10:00:00Z'));
+
+    expect(section('Twilight').getByText(/^From \d\d:\d\d/)).toBeTruthy();
   });
 
   test('says polar day instead of missing times', () => {

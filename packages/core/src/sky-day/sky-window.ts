@@ -1,4 +1,4 @@
-import { dayBounds, localMidnight } from '@zenith/core';
+import { dayBounds, localMidnight } from '../time-zone/zoned-day.ts';
 
 const HOUR_MS = 3_600_000;
 

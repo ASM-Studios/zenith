@@ -1,7 +1,6 @@
-import type { SkyMap as SkyMapData, SkyMapLine } from '@zenith/core';
+import { formatDateTime, type SkyMap as SkyMapData, type SkyMapLine } from '@zenith/core';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatDateTime } from '../ephemeris/ephemeris-format.ts';
 import { ConstellationFigure } from './ConstellationFigure.tsx';
 import { constellationLabelPoint } from './constellation-label.ts';
 import { constellationName } from './constellation-name.ts';

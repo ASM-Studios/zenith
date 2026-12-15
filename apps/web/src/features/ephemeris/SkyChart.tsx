@@ -3,8 +3,7 @@ import type { CurvePoint } from './altitude-curve.ts';
 import { ChartAxes } from './ChartAxes.tsx';
 import { CHART, chartScale, type ChartScale } from './chart-scale.ts';
 import { CrossingMarks } from './CrossingMarks.tsx';
-import type { SkyDay } from './sky-day.ts';
-import type { SkyWindow, WindowMode } from './sky-window.ts';
+import { type SkyDay, type SkyWindow, type WindowMode } from '@zenith/core';
 
 type Props = {
   sky: SkyDay;

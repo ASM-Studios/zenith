@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { renderRoute } from '../../test/render-route.tsx';
 import { json, stubApi } from '../../test/stub-api.ts';
 import { i18nFor } from '../../i18n/i18n.ts';
-import { formatClock, formatDateTime } from '../ephemeris/ephemeris-format.ts';
+import { formatClock, formatDateTime } from '@zenith/core';
 import { writeStoredFavorites } from '../locations/favorites-storage.ts';
 import { constellationName } from './constellation-name.ts';
 import { fromLocalInputValue } from './sky-instant.ts';

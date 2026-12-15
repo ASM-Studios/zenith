@@ -1,10 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { dayBounds, riseSet } from '@zenith/core';
+import { dayBounds, formatClock, riseSet } from '@zenith/core';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { EphemerisPanel } from './EphemerisPanel.tsx';
-import { formatClock } from './ephemeris-format.ts';
 
 afterEach(cleanup);
 
