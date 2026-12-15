@@ -1,4 +1,4 @@
-import { timeZoneAt, type GeoPoint } from '@zenith/core';
+import { localDay, timeZoneAt, type GeoPoint } from '@zenith/core';
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { altitudeCurve } from './altitude-curve.ts';
@@ -9,7 +9,6 @@ import { skyOver } from './sky-day.ts';
 import { skyWindow, type WindowMode } from './sky-window.ts';
 import { SkyChart } from './SkyChart.tsx';
 import { TwilightSection } from './TwilightSection.tsx';
-import { localDay } from './zoned-day.ts';
 
 type Props = { location: GeoPoint; now: Date };
 

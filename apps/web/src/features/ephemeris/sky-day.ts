@@ -1,6 +1,5 @@
-import { bodyAltitude, moonIllumination, riseSet, twilights, TWILIGHT_ALTITUDE } from '@zenith/core';
-import type { Body, GeoPoint, Twilight } from '@zenith/core';
-import { moonPhase, type MoonPhase } from './moon-phase.ts';
+import { bodyAltitude, moonIllumination, moonPhase, riseSet, twilights, TWILIGHT_ALTITUDE } from '@zenith/core';
+import type { Body, GeoPoint, MoonPhase, Twilight } from '@zenith/core';
 import { skyWindow, type SkyWindow } from './sky-window.ts';
 
 const HOUR_MS = 3_600_000;

@@ -1,7 +1,6 @@
-import { bodyAltitude, riseSet, twilights } from '@zenith/core';
+import { bodyAltitude, dayBounds, riseSet, twilights } from '@zenith/core';
 import { describe, expect, test } from 'vitest';
 import { skyDay } from './sky-day.ts';
-import { dayBounds } from './zoned-day.ts';
 
 const paris = { latitude: 48.8566, longitude: 2.3522 };
 const tromso = { latitude: 69.65, longitude: 18.96 };
@@ -35,6 +34,12 @@ describe('sky day', () => {
 
     expect(sky.night?.start.getTime()).toBe(sky.twilights.astronomical.dusks[0]?.getTime());
     expect(sky.night?.end && sky.night.end > sky.night.start).toBe(true);
+  });
+
+  test('leaves the dark night open when the dusk is not followed by a dawn', () => {
+    const sky = skyDay({ latitude: 86, longitude: 16 }, '2026-12-02', 'UTC', equinoxNoon);
+
+    expect(sky.night?.end).toBeNull();
   });
 
   test('reports the polar day of Tromso in June as the Sun staying above the horizon', () => {
