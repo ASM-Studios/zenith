@@ -16,7 +16,10 @@ export function RootNavigator() {
       <Stack.Screen
         name="LocationSearch"
         component={LocationSearchScreen}
-        options={{ title: 'Choose a place', presentation: 'modal' }}
+        options={({ route }) => ({
+          title: route.params?.mode === 'favorite' ? 'Add a favorite' : 'Choose a place',
+          presentation: 'modal',
+        })}
       />
       <Stack.Screen name="Ephemeris" component={EphemerisScreen} options={{ title: 'Ephemeris' }} />
       <Stack.Screen name="SignIn" component={SignInScreen} options={{ title: 'Sign in', presentation: 'modal' }} />

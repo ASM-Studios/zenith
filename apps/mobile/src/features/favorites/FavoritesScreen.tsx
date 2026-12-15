@@ -1,14 +1,22 @@
 import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { CompositeNavigationProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { TabParamList } from '../../navigation/routes.ts';
+import { PrimaryButton } from '../../components/PrimaryButton.tsx';
+import type { RootStackParamList, TabParamList } from '../../navigation/routes.ts';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import { usePlace } from '../location/PlaceProvider.tsx';
 import type { Favorite } from './favorites.ts';
 import { useFavorites } from './FavoritesProvider.tsx';
 
+type FavoritesNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<TabParamList>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
+
 export function FavoritesScreen() {
-  const navigation = useNavigation<BottomTabNavigationProp<TabParamList>>();
+  const navigation = useNavigation<FavoritesNavigation>();
   const { selectPlace } = usePlace();
   const { favorites, failure, remove } = useFavorites();
   const theme = useTheme();
@@ -25,11 +33,12 @@ export function FavoritesScreen() {
           {failure}
         </Text>
       )}
+      <PrimaryButton label="Add a place" onPress={() => navigation.navigate('LocationSearch', { mode: 'favorite' })} />
       <FlatList
         data={favorites}
         keyExtractor={(item) => `${item.latitude},${item.longitude}`}
         ListEmptyComponent={
-          <Text style={{ color: theme.mutedText }}>No favorites yet. Choose a place and add it from Home.</Text>
+          <Text style={{ color: theme.mutedText }}>No favorites yet. Add a place with the button above.</Text>
         }
         renderItem={({ item }) => (
           <View style={[styles.row, { borderColor: theme.border }]}>

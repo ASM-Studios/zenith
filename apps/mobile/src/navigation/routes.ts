@@ -4,7 +4,7 @@ export type TabParamList = { Home: undefined; Favorites: undefined; Account: und
 
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
-  LocationSearch: undefined;
+  LocationSearch: { mode: 'favorite' } | undefined;
   Ephemeris: undefined;
   SignIn: undefined;
   SignUp: undefined;
