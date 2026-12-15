@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { CHART, type ChartScale } from './chart-scale.ts';
+import { CHART, type ChartScale } from '@zenith/core';
 import { formatHourTick } from '@zenith/core';
 
 type Props = { scale: ChartScale; timeZone: string; now: number | null };

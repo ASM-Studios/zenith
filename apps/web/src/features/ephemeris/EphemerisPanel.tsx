@@ -1,7 +1,6 @@
-import { type GeoPoint, localDay, skyOver, skyWindow, timeZoneAt, type WindowMode } from '@zenith/core';
+import { altitudeCurve, type GeoPoint, localDay, skyOver, skyWindow, timeZoneAt, type WindowMode } from '@zenith/core';
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { altitudeCurve } from './altitude-curve.ts';
 import { BodyTimesSection } from './BodyTimesSection.tsx';
 import { EphemerisControls } from './EphemerisControls.tsx';
 import { PositionSection } from './PositionSection.tsx';

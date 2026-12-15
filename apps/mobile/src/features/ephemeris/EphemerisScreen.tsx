@@ -8,6 +8,7 @@ import type { Place } from '../location/place.ts';
 import { usePlace } from '../location/PlaceProvider.tsx';
 import { ephemerisSections } from './ephemeris-rows.ts';
 import { EphemerisSectionView } from './EphemerisSectionView.tsx';
+import { SkyChart } from './SkyChart.tsx';
 import { shiftDay } from './shift-day.ts';
 
 const MINUTE_MS = 60_000;
@@ -27,10 +28,11 @@ function EphemerisBody({ place }: { place: Place }) {
   const [offset, setOffset] = useState(0);
   const timeZone = useMemo(() => timeZoneAt(place), [place]);
   const day = shiftDay(localDay(now, timeZone), offset);
-  const window = useMemo(() => {
-    const { from, to } = dayBounds(day, timeZone);
-    return skyOver(place, { from, to, reference: localMidnight(day, timeZone) });
-  }, [place, day, timeZone]);
+  const bounds = useMemo(() => dayBounds(day, timeZone), [day, timeZone]);
+  const window = useMemo(
+    () => skyOver(place, { ...bounds, reference: localMidnight(day, timeZone) }),
+    [place, bounds, day, timeZone],
+  );
   const reference = referenceInstant(day, timeZone, now);
   const snapshot = useMemo(() => skySnapshot(place, reference), [place, reference]);
   const sections = useMemo(() => {
@@ -48,6 +50,14 @@ function EphemerisBody({ place }: { place: Place }) {
         <PrimaryButton label="Previous day" onPress={() => setOffset((current) => current - 1)} />
         <PrimaryButton label="Next day" onPress={() => setOffset((current) => current + 1)} />
       </View>
+      <SkyChart
+        position={place}
+        sky={{ ...window, reference, ...snapshot }}
+        from={bounds.from}
+        to={bounds.to}
+        timeZone={timeZone}
+        now={now}
+      />
       {sections.map((section) => (
         <EphemerisSectionView key={section.title} section={section} />
       ))}

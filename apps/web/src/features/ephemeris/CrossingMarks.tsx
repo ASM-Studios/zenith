@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { CHART, type ChartScale } from './chart-scale.ts';
+import { CHART, type ChartScale } from '@zenith/core';
 import { formatClock } from '@zenith/core';
 
 type Props = { body: 'sun' | 'moon'; times: readonly Date[]; scale: ChartScale; timeZone: string };
