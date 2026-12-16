@@ -1,10 +1,9 @@
-import type { IndicatorHour } from '@zenith/core';
+import { bestHour, type IndicatorHour } from '@zenith/core';
 import { useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WeatherSection } from '../weather/WeatherSection.tsx';
 import { formatDecimal, formatHour } from '../weather/weather-format.ts';
 import type { WeatherLocation } from '../weather/weather-location.ts';
-import { bestHour } from './indicator-summary.ts';
 import { loadIndicator } from './indicator-feed.ts';
 import { useSpaceReading } from './useSpaceReading.ts';
 
