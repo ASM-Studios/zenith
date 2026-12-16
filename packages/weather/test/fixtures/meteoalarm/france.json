@@ -1,0 +1,76 @@
+{
+  "warnings": [
+    {
+      "alert": {
+        "identifier": "2.49.0.0.250.0.FR.1",
+        "msgType": "Alert",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Wind",
+            "description": "Wind expected in Vienne.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T20:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "2; yellow; Moderate"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "1; Wind"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Vienne",
+                "geocode": [
+                  {
+                    "valueName": "NUTS3",
+                    "value": "FR534"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "alert": {
+        "identifier": "2.49.0.0.250.0.FR.2",
+        "msgType": "Alert",
+        "info": [
+          {
+            "language": "en-GB",
+            "event": "Thunderstorms",
+            "description": "Thunderstorms expected in Paris.",
+            "onset": "2026-12-09T06:00:00+01:00",
+            "expires": "2026-12-09T20:00:00+01:00",
+            "parameter": [
+              {
+                "valueName": "awareness_level",
+                "value": "3; orange; Severe"
+              },
+              {
+                "valueName": "awareness_type",
+                "value": "3; Thunderstorm"
+              }
+            ],
+            "area": [
+              {
+                "areaDesc": "Paris",
+                "geocode": [
+                  {
+                    "valueName": "NUTS3",
+                    "value": "FR101"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

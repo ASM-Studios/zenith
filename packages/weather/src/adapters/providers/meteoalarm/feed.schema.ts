@@ -3,7 +3,11 @@ import { UtcInstantSchema } from '../shared/scalars.ts';
 
 const ParameterSchema = z.object({ valueName: z.string(), value: z.string() });
 
-const AreaSchema = z.object({ areaDesc: z.string().min(1), polygon: z.array(z.string()).default([]) });
+const AreaSchema = z.object({
+  areaDesc: z.string().min(1),
+  polygon: z.array(z.string()).default([]),
+  geocode: z.array(ParameterSchema).default([]),
+});
 
 const InfoSchema = z.object({
   language: z.string().default(''),
@@ -33,3 +37,4 @@ export const FeedSchema = z
 
 export type FeedWarning = z.output<typeof WarningSchema>;
 export type FeedInfo = FeedWarning['info'][number];
+export type FeedArea = FeedInfo['area'][number];
