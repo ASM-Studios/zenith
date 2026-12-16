@@ -86,3 +86,7 @@ The score lives in `packages/core/src/aurora-index/`. `auroraIndex` takes the si
 
 - A missing cloud layer makes the hourly score unknown (`null`), because the visibility factor cannot be computed.
 - A point outside the light-pollution grid is treated as dark (`ALR = 0`).
+
+## Hourly endpoint
+
+`GET /api/indicator?latitude=&longitude=` returns the next 48 hours from the current hour. Each hour carries `visibilityPercent`, the sky factor `C * max(0, 1 - S_aurora)` as a percentage, and `auroraScore`, the full index. OVATION only covers the next 30 to 60 minutes, so `auroraScore` is `null` for hours after the OVATION forecast time and the later hours show visibility alone. An hour with a missing cloud layer has both values `null`. The route answers 503 `no_data` until the aurora grid is cached and reports `stale` when either the forecast or the aurora grid is stale.

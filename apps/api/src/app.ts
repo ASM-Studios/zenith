@@ -14,6 +14,7 @@ import { internalRoutes } from './modules/notifications/internal.routes.ts';
 import { deviceRoutes } from './modules/notifications/devices.routes.ts';
 import { ruleRoutes } from './modules/notifications/rules.routes.ts';
 import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
+import { indicatorRoutes } from './modules/indicator/indicator.routes.ts';
 import { skyRoutes } from './modules/sky/sky.routes.ts';
 import { spaceWeatherRoutes } from './modules/space/space.routes.ts';
 import { spaceWeatherSource } from './modules/space/source.ts';
@@ -62,6 +63,12 @@ export function buildApp({ logger, cache, weatherProviders = [], lightPollutionG
   }
   if (lightPollutionGrid) {
     app.register(skyRoutes, { lightPollutionGrid });
+    app.register(indicatorRoutes, {
+      weather: weatherService,
+      cache,
+      source: spaceWeatherSource,
+      lightPollutionGrid,
+    });
   }
 
   return app;
