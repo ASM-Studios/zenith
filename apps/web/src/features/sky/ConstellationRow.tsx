@@ -1,6 +1,5 @@
-import type { ConstellationVisibility } from '@zenith/core';
+import { type ConstellationVisibility, formatAltitude, formatClock } from '@zenith/core';
 import { useTranslation } from 'react-i18next';
-import { formatAltitude, formatClock } from '../ephemeris/ephemeris-format.ts';
 import { constellationName } from './constellation-name.ts';
 
 type Props = {

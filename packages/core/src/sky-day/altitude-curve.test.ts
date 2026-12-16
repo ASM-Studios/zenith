@@ -1,4 +1,4 @@
-import { bodyAltitude } from '@zenith/core';
+import { bodyAltitude } from '../ephemeris/altitude.ts';
 import { describe, expect, test } from 'vitest';
 import { altitudeCurve } from './altitude-curve.ts';
 

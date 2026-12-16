@@ -19,7 +19,7 @@ export function AccountScreen() {
   const serverEntry = (
     <>
       <PrimaryButton label="Server" onPress={() => navigation.navigate('ServerSettings')} />
-      <Text style={{ color: theme.mutedText }}>Server: {serverUrl}</Text>
+      <Text style={[styles.server, { color: theme.mutedText }]}>Server: {serverUrl}</Text>
     </>
   );
   if (state.status === 'loading') {
@@ -50,4 +50,7 @@ export function AccountScreen() {
   );
 }
 
-const styles = StyleSheet.create({ actions: { marginTop: 24, alignItems: 'center', gap: 12 } });
+const styles = StyleSheet.create({
+  actions: { marginTop: 24, alignSelf: 'stretch', paddingHorizontal: 24, gap: 12 },
+  server: { textAlign: 'center' },
+});

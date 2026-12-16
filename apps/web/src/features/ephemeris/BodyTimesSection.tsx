@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { formatClockList } from './ephemeris-format.ts';
+import { type BodyDay, formatClockList } from '@zenith/core';
 import { EphemerisFact, EphemerisFacts, EphemerisSection } from './EphemerisSection.tsx';
-import type { BodyDay } from './sky-day.ts';
 
 type Props = { body: 'sun' | 'moon'; day: BodyDay; timeZone: string };
 

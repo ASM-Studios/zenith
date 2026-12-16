@@ -1,16 +1,11 @@
-import type { GeoPoint } from '@zenith/core';
+import { altitudeCurve, type GeoPoint, localDay, skyOver, skyWindow, timeZoneAt, type WindowMode } from '@zenith/core';
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { altitudeCurve } from './altitude-curve.ts';
 import { BodyTimesSection } from './BodyTimesSection.tsx';
 import { EphemerisControls } from './EphemerisControls.tsx';
-import { placeTimeZone } from './place-time-zone.ts';
 import { PositionSection } from './PositionSection.tsx';
-import { skyOver } from './sky-day.ts';
-import { skyWindow, type WindowMode } from './sky-window.ts';
 import { SkyChart } from './SkyChart.tsx';
 import { TwilightSection } from './TwilightSection.tsx';
-import { localDay } from './zoned-day.ts';
 
 type Props = { location: GeoPoint; now: Date };
 
@@ -20,7 +15,7 @@ export function EphemerisPanel({ location, now }: Props) {
   const [mode, setMode] = useState<WindowMode>('fixed');
   const [chosenDay, setChosenDay] = useState<string | null>(null);
   const { latitude, longitude } = location;
-  const timeZone = useMemo(() => placeTimeZone({ latitude, longitude }), [latitude, longitude]);
+  const timeZone = useMemo(() => timeZoneAt({ latitude, longitude }), [latitude, longitude]);
   const day = chosenDay ?? localDay(now, timeZone);
   const minute = Math.floor(now.getTime() / 60_000);
   const view = useMemo(() => {

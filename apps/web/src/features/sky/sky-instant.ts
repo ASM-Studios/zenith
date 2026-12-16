@@ -1,4 +1,4 @@
-import { localDay, localTime, zonedInstant } from '../ephemeris/zoned-day.ts';
+import { localDay, localTime, zonedInstant } from '@zenith/core';
 
 const LOCAL_INPUT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
 

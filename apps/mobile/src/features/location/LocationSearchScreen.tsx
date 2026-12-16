@@ -1,12 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import * as Location from 'expo-location';
 import { isCityQuery } from '@zenith/core';
 import { useEffect, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { api } from '../../api/api.ts';
 import { PrimaryButton } from '../../components/PrimaryButton.tsx';
+import type { RootStackParamList } from '../../navigation/routes.ts';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
+import { useFavorites } from '../favorites/FavoritesProvider.tsx';
 import { locateDevice } from './device-location.ts';
 import { searchCities } from './city-search.ts';
 import { createLocalCities } from './local-cities.ts';
@@ -25,6 +27,7 @@ const messages = {
   noResults: 'No place found',
   searchFailed: 'Search failed, check your connection',
   permissionDenied: 'Location permission denied, search for a place instead',
+  favoriteFailed: 'Could not add this favorite. Check your connection and try again.',
   locationUnavailable: 'Position unavailable, search for a place instead',
 } as const;
 
@@ -43,7 +46,10 @@ function outcomeMessage(outcome: SearchOutcome | null, query: string, country: C
 export function LocationSearchScreen() {
   const theme = useTheme();
   const navigation = useNavigation();
+  const route = useRoute<RouteProp<RootStackParamList, 'LocationSearch'>>();
+  const adding = route.params?.mode === 'favorite';
   const { selectPlace } = usePlace();
+  const { has, toggle } = useFavorites();
   const [query, setQuery] = useState('');
   const [outcome, setOutcome] = useState<SearchOutcome | null>(null);
   const [chosenCountry, setChosenCountry] = useState<CountryScope | undefined>(undefined);
@@ -86,15 +92,27 @@ export function LocationSearchScreen() {
     void countryStore.save(scope).catch(() => undefined);
   }
 
-  function choose(place: Place) {
-    selectPlace({ name: place.name, latitude: place.latitude, longitude: place.longitude });
-    navigation.goBack();
+  async function choose(place: Place) {
+    const chosen = { name: place.name, latitude: place.latitude, longitude: place.longitude };
+    if (!adding) {
+      selectPlace(chosen);
+      navigation.goBack();
+      return;
+    }
+    try {
+      if (!has(chosen)) {
+        await toggle(chosen);
+      }
+      navigation.goBack();
+    } catch {
+      setNotice(messages.favoriteFailed);
+    }
   }
 
   async function locateMe() {
     const located = await locateDevice(Location);
     if (located.status === 'granted') {
-      choose(located.place);
+      await choose(located.place);
     } else {
       setNotice(located.status === 'denied' ? messages.permissionDenied : messages.locationUnavailable);
     }
@@ -124,7 +142,7 @@ export function LocationSearchScreen() {
         keyExtractor={(item) => `${item.latitude},${item.longitude}`}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
-          <Pressable accessibilityRole="button" onPress={() => choose(item)} style={styles.row}>
+          <Pressable accessibilityRole="button" onPress={() => void choose(item)} style={styles.row}>
             <Text style={[styles.name, { color: theme.text }]}>{item.name}</Text>
             {item.detail === '' ? null : <Text style={{ color: theme.mutedText }}>{item.detail}</Text>}
           </Pressable>

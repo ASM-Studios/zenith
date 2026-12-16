@@ -1,8 +1,6 @@
-import { TWILIGHT_ALTITUDE, type Twilight } from '@zenith/core';
+import { formatClock, formatClockList, type SkyDay, type Twilight, TWILIGHT_ALTITUDE } from '@zenith/core';
 import { useTranslation } from 'react-i18next';
-import { formatClock, formatClockList } from './ephemeris-format.ts';
 import { EphemerisFact, EphemerisFacts, EphemerisSection } from './EphemerisSection.tsx';
-import type { SkyDay } from './sky-day.ts';
 
 const KINDS: readonly Twilight[] = ['civil', 'nautical', 'astronomical'];
 

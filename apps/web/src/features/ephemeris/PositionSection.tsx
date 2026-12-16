@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { formatAltitude, formatClock, formatIllumination } from './ephemeris-format.ts';
+import { formatAltitude, formatClock, formatIllumination, type SkyDay } from '@zenith/core';
 import { EphemerisFact, EphemerisFacts, EphemerisSection } from './EphemerisSection.tsx';
-import type { SkyDay } from './sky-day.ts';
 
 type Props = { sky: SkyDay; timeZone: string };
 

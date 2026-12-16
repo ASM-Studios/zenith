@@ -1,8 +1,7 @@
-import type { SkyMap } from '@zenith/core';
+import { formatIllumination, type SkyMap } from '@zenith/core';
 import type { ReactElement } from 'react';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatIllumination } from '../ephemeris/ephemeris-format.ts';
 
 type LegendSymbol = 'horizon' | 'lines' | 'stars' | 'moon' | 'cardinals';
 

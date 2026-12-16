@@ -1,6 +1,5 @@
-import { type GeoPoint, observingNight, skyMap, visibleConstellations } from '@zenith/core';
+import { type GeoPoint, observingNight, skyMap, timeZoneAt, visibleConstellations } from '@zenith/core';
 import { useMemo, useState } from 'react';
-import { placeTimeZone } from '../ephemeris/place-time-zone.ts';
 import { ConstellationList } from './ConstellationList.tsx';
 import { linesByConstellation } from './constellation-lines.ts';
 import { selectConstellation } from './constellation-selection.ts';
@@ -19,7 +18,7 @@ export function SkyView({ location, now }: Props) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [hidden, setHidden] = useState<ReadonlySet<string>>(noneHidden);
   const { latitude, longitude } = location;
-  const timeZone = useMemo(() => placeTimeZone({ latitude, longitude }), [latitude, longitude]);
+  const timeZone = useMemo(() => timeZoneAt({ latitude, longitude }), [latitude, longitude]);
   const time = (chosen ?? now).getTime();
   const instant = useMemo(() => new Date(time), [time]);
   const map = useMemo(

@@ -1,4 +1,6 @@
-import { bodyAltitude, type Body, type GeoPoint } from '@zenith/core';
+import { bodyAltitude } from '../ephemeris/altitude.ts';
+import type { Body } from '../ephemeris/types.ts';
+import type { GeoPoint } from '../weather/geo-point.ts';
 
 const STEP_MS = 10 * 60_000;
 

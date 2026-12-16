@@ -1,7 +1,6 @@
-import type { ConstellationVisibility, ObservingNight } from '@zenith/core';
+import { type ConstellationVisibility, formatClock, type ObservingNight } from '@zenith/core';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatClock } from '../ephemeris/ephemeris-format.ts';
 import { ConstellationFilterActions } from './ConstellationFilterActions.tsx';
 import { ConstellationRow } from './ConstellationRow.tsx';
 

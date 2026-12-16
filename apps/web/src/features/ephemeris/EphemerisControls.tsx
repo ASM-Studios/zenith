@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { WindowMode } from './sky-window.ts';
+import { type WindowMode } from '@zenith/core';
 
 type Props = {
   mode: WindowMode;

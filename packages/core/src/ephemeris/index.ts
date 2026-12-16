@@ -6,3 +6,5 @@ export type { ObservingNight } from './observing-night.ts';
 export { riseSet } from './rise-set.ts';
 export { TWILIGHT_ALTITUDE, twilights } from './twilights.ts';
 export type { Body, HorizontalPosition, MoonIllumination, RiseSet, Twilight, TwilightTimes } from './types.ts';
+export { moonPhase } from './moon-phase.ts';
+export type { MoonPhase } from './moon-phase.ts';

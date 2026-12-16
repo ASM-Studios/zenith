@@ -22,6 +22,7 @@ export function HomeScreen() {
             <Text style={[styles.coordinates, { color: theme.mutedText }]}>
               {`${place.latitude.toFixed(2)}, ${place.longitude.toFixed(2)}`}
             </Text>
+            <PrimaryButton label="Ephemeris" onPress={() => navigation.navigate('Ephemeris')} />
             <PrimaryButton
               label={has(place) ? 'Remove from favorites' : 'Add to favorites'}
               onPress={() => void toggle(place)}
