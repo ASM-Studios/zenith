@@ -1,0 +1,11 @@
+import type { IndicatorHour } from '@zenith/core';
+
+export function bestHour(hours: readonly IndicatorHour[]): IndicatorHour | null {
+  let best: IndicatorHour | null = null;
+  for (const hour of hours) {
+    if (hour.visibilityPercent !== null && hour.visibilityPercent > (best?.visibilityPercent ?? 0)) {
+      best = hour;
+    }
+  }
+  return best;
+}
