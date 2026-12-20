@@ -9,6 +9,8 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: "@react-native-async-storage/async-storage"
     commit-message:
       prefix: "chore(infra)"
     labels: [infra]
