@@ -78,6 +78,15 @@ npm run dev:stack
 
 It serves the same ports (`WEB_PORT`, `API_PORT`) as the production stack, so stop one before starting the other.
 
+To run the web app, the backend and the mobile app together, install the dependencies and start everything with one command:
+
+```sh
+npm ci
+npm run dev:all
+```
+
+It creates `.env` when it is missing, starts the dev stack with Mailpit, waits until every service is healthy, then boots the Android emulator and starts Expo on it. Add `-- --phone` for a phone plugged in over USB, or `-- --ios` for the iOS simulator (macOS only). The web app is on `http://localhost:8080` and Mailpit on `http://localhost:8025` (`http://10.0.2.2:8025` inside the emulator). The stack keeps running when you stop Expo; stop it with `npm run dev:down`. The emulator needs `/dev/kvm`; see [docs/mobile-setup.md](docs/mobile-setup.md) for the tooling, the other targets and the server setting of the app.
+
 For development tooling, install the dependencies once:
 
 ```sh
@@ -103,6 +112,7 @@ npm ci
 ## Documentation
 
 - [Aurora index](docs/aurora_index.md)
+- [Mobile setup](docs/mobile-setup.md)
 - [Night-sky index](docs/night_sky_index.md)
 - [Database](docs/database.md)
 - [Literature references](docs/literature_references.md)
