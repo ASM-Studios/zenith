@@ -16,6 +16,27 @@
   --watch: #a87800;
   --warn: #d1600a;
   --danger: #d32f2f;
+  --on-accent: #ffffff;
+  --sun: #e8a10c;
+  --cloud: #7b8798;
+  --fog: #95a0b0;
+  --rain: #2f7fd8;
+  --ice: #2aa3b8;
+  --snow: #6c9fd6;
+  --storm: #7a4fe0;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-72: 72px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,5 +57,13 @@
     --watch: #f2c94c;
     --warn: #ff9f43;
     --danger: #ff6b63;
+    --on-accent: #0f1115;
+    --sun: #ffc24b;
+    --cloud: #b3bdcc;
+    --fog: #9aa5b8;
+    --rain: #6aa6ff;
+    --ice: #5fd3e0;
+    --snow: #cfe2ff;
+    --storm: #b39dff;
   }
 }
