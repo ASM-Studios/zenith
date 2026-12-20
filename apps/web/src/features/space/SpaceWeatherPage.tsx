@@ -2,6 +2,10 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatTime } from '../weather/weather-format.ts';
 import { AuroraLegend } from './AuroraLegend.tsx';
+import { FlaresPanel } from './FlaresPanel.tsx';
+import { HemisphericPowerPanel } from './HemisphericPowerPanel.tsx';
+import { KpPanel } from './KpPanel.tsx';
+import { SolarWindPanel } from './SolarWindPanel.tsx';
 import { auroraTexture } from './aurora-texture.ts';
 import { EarthGlobe } from './EarthGlobe.tsx';
 import { useAuroraOval } from './useAuroraOval.ts';
@@ -20,6 +24,10 @@ export function SpaceWeatherPage() {
       <h1>{t('space.title')}</h1>
       <EarthGlobe overlay={overlay} label={label} />
       <AuroraLegend state={aurora} />
+      <KpPanel />
+      <SolarWindPanel />
+      <FlaresPanel />
+      <HemisphericPowerPanel />
     </div>
   );
 }

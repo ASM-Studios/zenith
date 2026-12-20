@@ -6,6 +6,14 @@ import { formatTime } from '../weather/weather-format.ts';
 import { auroraOvalPath } from './aurora-oval.ts';
 import { auroraForecastTime, auroraReadingBody, northPeakLine } from './aurora-test-readings.ts';
 import { fakeRenderer, stubColorScheme, stubResizeObserver } from './globe-test-doubles.ts';
+import { flaresPath, hemisphericPowerPath, kpPath, solarWindPath } from './space-feeds.ts';
+import {
+  flaresSample,
+  hemisphericPowerSample,
+  kpSample,
+  solarWindSample,
+  spaceReadingBody,
+} from './space-test-readings.ts';
 import { createWebGlRenderer } from './webgl-renderer.ts';
 import { supportsWebGl } from './webgl-support.ts';
 
@@ -13,7 +21,14 @@ vi.mock('./webgl-support.ts');
 vi.mock('./webgl-renderer.ts');
 
 function stubOval(reply: Reply) {
-  stubApi({ '/api/auth/get-session': json(200, null), [auroraOvalPath]: reply });
+  stubApi({
+    '/api/auth/get-session': json(200, null),
+    [auroraOvalPath]: reply,
+    [kpPath]: json(200, spaceReadingBody(kpSample)),
+    [solarWindPath]: json(200, spaceReadingBody(solarWindSample)),
+    [flaresPath]: json(200, spaceReadingBody(flaresSample)),
+    [hemisphericPowerPath]: json(200, spaceReadingBody(hemisphericPowerSample)),
+  });
 }
 
 beforeEach(() => {
