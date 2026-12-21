@@ -8,6 +8,9 @@ import { textStyle } from '../../theme/typography.ts';
 import type { Place } from '../location/place.ts';
 import { useSettledReading } from '../space/useSettledReading.tsx';
 import { ReadingStatus } from './ReadingStatus.tsx';
+import { SourceSelector } from './SourceSelector.tsx';
+import { useSourcePreferences } from './SourcePreferencesProvider.tsx';
+import { useSourceChoices } from './useSourceChoices.tsx';
 import { createMobileWeatherClient, mobileWeatherProviders } from './weather-client.ts';
 import { loadWeatherReading, type Schema } from './weather-reading.ts';
 
@@ -22,14 +25,23 @@ type WeatherPanelProps<T> = {
 export function WeatherPanel<T>({ title, place, dataType, schema, children }: WeatherPanelProps<T>) {
   const theme = useTheme();
   const { latitude, longitude } = place;
-  const load = useMemo(() => {
-    const client = createMobileWeatherClient({
-      apiBaseUrl: server.get(),
-      storage: AsyncStorage,
-      providers: mobileWeatherProviders(),
-    });
-    return () => loadWeatherReading(client, dataType, { latitude, longitude }, schema);
-  }, [latitude, longitude, dataType, schema]);
+  const { preferences, choose } = useSourcePreferences();
+  const choices = useSourceChoices(dataType, { latitude, longitude });
+  const preferred = preferences[dataType] ?? null;
+  const client = useMemo(
+    () =>
+      createMobileWeatherClient({
+        apiBaseUrl: server.get(),
+        storage: AsyncStorage,
+        providers: mobileWeatherProviders(),
+      }),
+    [],
+  );
+  const load = useMemo(
+    () => () =>
+      loadWeatherReading(client, dataType, { latitude, longitude }, schema, preferred === null ? [] : [preferred]),
+    [client, latitude, longitude, dataType, schema, preferred],
+  );
   const state = useSettledReading(load);
 
   return (
@@ -37,6 +49,12 @@ export function WeatherPanel<T>({ title, place, dataType, schema, children }: We
       <Text accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>
         {title}
       </Text>
+      <SourceSelector
+        label={`${title} source`}
+        choices={choices}
+        value={preferred}
+        onChange={(id) => choose(dataType, id)}
+      />
       {state.kind === 'loading' ? <Text style={[styles.text, { color: theme.mutedText }]}>Loading</Text> : null}
       {state.kind === 'unavailable' ? (
         <Text accessibilityRole="alert" style={[styles.text, { color: theme.text }]}>

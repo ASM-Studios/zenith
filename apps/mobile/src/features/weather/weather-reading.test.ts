@@ -38,4 +38,18 @@ describe('loadWeatherReading', () => {
       loadWeatherReading(clientReturning({ nope: true }), 'current', paris, CurrentConditionsSchema),
     ).rejects.toThrow(/invalid|expected|required/i);
   });
+
+  it('asks the client for the preferred sources', async () => {
+    const asked: (readonly string[] | undefined)[] = [];
+    const client: WeatherClient = {
+      get: async (dataType, location, preferredIds) => {
+        asked.push(preferredIds);
+        return clientReturning(stubCurrentConditions).get(dataType, location);
+      },
+    };
+
+    await loadWeatherReading(client, 'current', paris, CurrentConditionsSchema, ['met-norway']);
+
+    expect(asked).toEqual([['met-norway']]);
+  });
 });

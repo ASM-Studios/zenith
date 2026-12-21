@@ -9,8 +9,9 @@ export async function loadWeatherReading<T>(
   dataType: WeatherDataType,
   location: GeoPoint,
   schema: Schema<T>,
+  preferredIds: readonly string[] = [],
 ): Promise<SpaceReading<T>> {
-  const reading = await client.get(dataType, location);
+  const reading = await client.get(dataType, location, preferredIds);
   return {
     data: schema.parse(reading.data),
     status: reading.status,
