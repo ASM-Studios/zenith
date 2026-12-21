@@ -53,6 +53,21 @@ describe('fetchAuroraGrid', () => {
     expect(grid.points.map((point) => point.longitude)).toEqual([0, 180, -90, -1]);
   });
 
+  it('zeroes the stray equatorial values NOAA publishes below 30 degrees of latitude', async () => {
+    const grid = await serve(
+      ovation([
+        [10, 0, 4],
+        [10, -2, 1],
+        [10, 29, 3],
+        [10, -30, 7],
+        [10, 30, 9],
+        [10, 65, 55],
+      ]),
+    );
+
+    expect(grid.points.map((point) => point.probabilityPercent)).toEqual([0, 0, 0, 7, 9, 55]);
+  });
+
   it('returns a grid that parses with AuroraGridSchema', async () => {
     const grid = await serve(ovation([[10, 20, 30]]));
 
