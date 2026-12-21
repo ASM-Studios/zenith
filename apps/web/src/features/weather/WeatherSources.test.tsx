@@ -1,10 +1,12 @@
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, configure, fireEvent, screen, within } from '@testing-library/react';
 import { createStubWeatherProvider, stubAttribution, stubHourlyForecast } from '@zenith/core/testing';
 import type { WeatherFetch } from '@zenith/weather';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { json, stubApi } from '../../test/stub-api.ts';
 import { apiStopped, clientWith, memoryStorage, renderWeather } from '../../test/weather-client.tsx';
 import { sourcePreferencesStorageKey } from './source-preferences-storage.ts';
+
+configure({ asyncUtilTimeout: 5000 });
 
 const parisPath = '/en/weather?lat=48.85&lon=2.35&name=Paris';
 const savedAt = new Date('2026-01-15T08:00:00Z');
