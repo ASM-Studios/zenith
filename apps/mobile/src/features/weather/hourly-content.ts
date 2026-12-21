@@ -5,6 +5,8 @@ import { formatDegrees } from './weather-format.ts';
 
 export const HOURLY_COUNT = 48;
 
+export const HOURLY_TITLE = `Next ${HOURLY_COUNT} hours (UTC)`;
+
 export type HourlyCard = {
   key: string;
   hour: string;

@@ -1,6 +1,6 @@
 import { stubHourlyForecast } from '@zenith/core/testing';
 import { describe, expect, it } from 'vitest';
-import { hourlyCards } from './hourly-content.ts';
+import { HOURLY_TITLE, hourlyCards } from './hourly-content.ts';
 
 const hour = stubHourlyForecast[0]!;
 
@@ -32,5 +32,11 @@ describe('hourly cards', () => {
 
   it('leaves out the chance of rain when the source does not give it', () => {
     expect(hourlyCards([{ ...hour, precipitationProbabilityPercent: null }])[0]?.rain).toBeNull();
+  });
+});
+
+describe('hourly title', () => {
+  it('says that the hours are in UTC', () => {
+    expect(HOURLY_TITLE).toBe('Next 48 hours (UTC)');
   });
 });

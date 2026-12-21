@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import { textStyle } from '../../theme/typography.ts';
 import type { Place } from '../location/place.ts';
-import { hourlyCards, HOURLY_COUNT } from './hourly-content.ts';
+import { hourlyCards, HOURLY_COUNT, HOURLY_TITLE } from './hourly-content.ts';
 import { TemperatureCurve } from './TemperatureCurve.tsx';
 import { CARD_GAP, CARD_WIDTH, SLOT_HEIGHT } from './temperature-curve.ts';
 import { WeatherIcon } from './WeatherIcon.tsx';
@@ -15,7 +15,7 @@ const CURVE_TOP = 64;
 export function HourlyPanel({ place }: { place: Pick<Place, 'latitude' | 'longitude'> }) {
   const theme = useTheme();
   return (
-    <WeatherPanel title="Next 48 hours" place={place} dataType="hourly" schema={hourlySchema}>
+    <WeatherPanel title={HOURLY_TITLE} place={place} dataType="hourly" schema={hourlySchema}>
       {(data) => {
         const cards = hourlyCards(data);
         const temperatures = data.slice(0, HOURLY_COUNT).map((hour) => hour.temperatureCelsius);
