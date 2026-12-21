@@ -2,7 +2,7 @@ import type { GeoPoint, WeatherDataType } from '@zenith/core';
 import type { WeatherClient } from '@zenith/weather';
 import type { SpaceReading } from '../space/reading-state.ts';
 
-type Schema<T> = { parse(data: unknown): T };
+export type Schema<T> = { parse(data: unknown): T };
 
 export async function loadWeatherReading<T>(
   client: WeatherClient,
