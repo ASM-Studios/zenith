@@ -53,7 +53,7 @@ function parseJson(providerId: string, body: string): unknown {
 }
 
 async function send({ providerId, url, signal, headers }: FetchTextRequest): Promise<Response> {
-  return fetch(url, { signal, headers }).catch((cause: unknown) => {
+  return fetch(url.href, { signal, headers }).catch((cause: unknown) => {
     throw transportError(providerId, cause, signal);
   });
 }
