@@ -1,4 +1,4 @@
-import { roundedScore } from './score-rounding.ts';
+import { roundedScore } from '../sky-conditions/score-rounding.ts';
 import { skyVisibility, type SkyVisibilityInput } from './sky-visibility.ts';
 
 export interface AuroraIndexInput extends SkyVisibilityInput {

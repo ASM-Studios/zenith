@@ -110,3 +110,11 @@ I_astro = 100 * C * max(0, 1 - S_astro)
 - VIIRS is weak below 500 nm: white LED lighting is under-counted.
 - The annual grid does not track night-to-night dimming or aerosol events.
 - This score is about sky darkness. It is not a transparency or seeing forecast.
+
+## Implementation
+
+The score lives in `packages/core/src/night-sky-index/`. `nightSkyIndex` takes the inputs of one hour and returns the score rounded to one decimal. `hourlyNightSkyIndex` takes a point, the hourly forecasts and the light-pollution grid, and returns `{ time, nightSkyScore }` for each forecast hour. The terms shared with the [aurora index](aurora_index.md) (cloud weights, twilight ramp, urban term, rounding) are in `packages/core/src/sky-conditions/`.
+
+- When any cloud layer is missing, `c` is the total cover. The score is unknown (`null`) only when the total cover is missing too.
+- A point outside the light-pollution grid is treated as dark (`ALR = 0`), as in the aurora index.
+- No endpoint serves this score yet.

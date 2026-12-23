@@ -82,7 +82,7 @@ I_aurora = C * max(0, 1 - S_aurora) * P_aurora
 
 ## Implementation
 
-The score lives in `packages/core/src/aurora-index/`. `auroraIndex` takes the six inputs and returns the score rounded to one decimal. `hourlyAuroraIndex` gathers them for a point, an hour, an hourly forecast, the rasterized OVATION grid and the light-pollution grid.
+The score lives in `packages/core/src/aurora-index/`. `auroraIndex` takes the six inputs and returns the score rounded to one decimal. `hourlyAuroraIndex` gathers them for a point, an hour, an hourly forecast, the rasterized OVATION grid and the light-pollution grid. The terms shared with the [night-sky index](night_sky_index.md) are in `packages/core/src/sky-conditions/`.
 
 - A missing cloud layer makes the hourly score unknown (`null`), because the visibility factor cannot be computed.
 - A point outside the light-pollution grid is treated as dark (`ALR = 0`).
