@@ -1,7 +1,7 @@
 import { rasterizeAuroraGrid, type LightPollutionGrid } from '@zenith/core';
 import { fullAuroraGrid, stubHourlyForecast } from '@zenith/core/testing';
 import { describe, expect, it } from 'vitest';
-import { buildIndicatorHours } from './indicator.hours.ts';
+import { buildIndicatorHours, currentIndicatorHour } from './indicator.hours.ts';
 
 const point = { latitude: 10, longitude: 10 };
 const raster = rasterizeAuroraGrid(fullAuroraGrid(() => 60));
@@ -18,6 +18,9 @@ const lightPollution: LightPollutionGrid = {
 const startOfStub = new Date('2026-01-15T00:30:00Z');
 const hoursAt = (now: Date, hourly = stubHourlyForecast) =>
   buildIndicatorHours(point, { hourly, raster, lightPollution, now });
+
+const currentAt = (now: Date, hourly = stubHourlyForecast) =>
+  currentIndicatorHour(point, { hourly, raster, lightPollution, now });
 
 describe('buildIndicatorHours', () => {
   it('returns 48 hours starting at the current hour', () => {
@@ -63,5 +66,15 @@ describe('buildIndicatorHours', () => {
       visibilityPercent: null,
       auroraScore: null,
     });
+  });
+});
+
+describe('currentIndicatorHour', () => {
+  it('is the first hour the indicator route serves', () => {
+    expect(currentAt(startOfStub)).toEqual(hoursAt(startOfStub)[0]);
+  });
+
+  it('is unknown when the forecast only starts at a later hour', () => {
+    expect(currentAt(startOfStub, stubHourlyForecast.slice(1))).toBeUndefined();
   });
 });

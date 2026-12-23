@@ -13,7 +13,7 @@ Postgres 17, accessed from `apps/api` through Drizzle ORM (`drizzle-orm` + `post
 | `apps/api/drizzle/` | Generated SQL migrations + `meta/` snapshots — committed |
 | `apps/api/drizzle.config.ts` | drizzle-kit config |
 | `apps/api/src/modules/cities/` | City search routes and GeoNames import |
-| `apps/api/src/modules/notifications/` | Notification rules routes and repository |
+| `apps/api/src/modules/notifications/` | Notification rules, devices, evaluation job and push delivery |
 
 ## Network
 
@@ -75,6 +75,24 @@ The `notification_rule` table (`apps/api/src/db/schema/notification-rules.ts`) h
 A check constraint fixes which columns each kind fills: a Kp rule has a threshold and no location, an indicator rule a threshold and a location, a warning rule a minimum severity and a location. The composite foreign key `(location_id, user_id)` onto `location` (unique on `id, user_id`) keeps a rule on its owner's locations and cascades when the location is deleted.
 
 `last_notified_at` is the cooldown clock. The notification job claims a rule with one conditional `UPDATE` that only succeeds once `cooldown_minutes` have passed, so two runs never push the same rule twice. The claim is released when no push reached a device. The worker keeps no database credentials: it calls the internal `POST /internal/notifications/evaluate` route of the API with `INTERNAL_API_TOKEN`.
+
+### Evaluation
+
+Every 5 minutes the job checks each enabled rule against the readings of the run and pushes the ones that fire:
+
+| Kind | Fires when |
+| --- | --- |
+| `kp_at_least` | the current Kp reaches the threshold |
+| `indicator_at_least` | the `auroraScore` of the current UTC hour at the location reaches the threshold: the first hour `GET /api/indicator` returns, not the best hour to come nor `visibilityPercent` |
+| `warning_at_least` | an alert of at least the minimum severity (`minor` < `moderate` < `severe` < `extreme`) is in force at the location: it has started and has not ended. The push names the most severe one |
+
+- A rule is skipped, without an error, when its reading is missing or stale, when no source covers the point, or when the current hour has no score (missing cloud layer, or an hour that starts after the OVATION forecast time). Without the light-pollution grid, indicator rules are skipped.
+- Kinds and locations are independent: a source that fails for one point only marks the rules of that point as `errored` in the run summary.
+- Each reading is loaded once per run. Rules in the same weather cell (coordinates rounded to 2 decimals) share one call, and at most 4 calls per data type run at once.
+- Weather comes from the default source of the point, as for `GET /api/indicator`. The `sourcePreferences` of the user are not applied.
+- A location rule is joined to a location of the same user, so it never fires for a deleted location.
+
+A rule that still matches is pushed again once its cooldown has passed.
 
 ## Notification devices
 
