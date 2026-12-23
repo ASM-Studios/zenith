@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { moonBrightness, sunBrightness, urbanBrightness } from './sky-brightness.ts';
+import { moonBrightness, sunBrightness } from './sky-brightness.ts';
 
 describe('sunBrightness', () => {
   it('is zero from nautical twilight down', () => {
@@ -33,19 +33,5 @@ describe('moonBrightness', () => {
 
   it('is half the illuminated fraction at 30 degrees', () => {
     expect(moonBrightness(30, 1)).toBeCloseTo(0.5, 10);
-  });
-});
-
-describe('urbanBrightness', () => {
-  it('is zero under a dark sky', () => {
-    expect(urbanBrightness(0)).toBe(0);
-  });
-
-  it('is one half when the artificial sky equals the natural one', () => {
-    expect(urbanBrightness(1)).toBe(0.5);
-  });
-
-  it('approaches one in a bright city', () => {
-    expect(urbanBrightness(1000)).toBeGreaterThan(0.99);
   });
 });

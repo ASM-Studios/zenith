@@ -1,4 +1,5 @@
-import { moonBrightness, sunBrightness, urbanBrightness } from './sky-brightness.ts';
+import { urbanBrightness } from '../sky-conditions/urban-brightness.ts';
+import { moonBrightness, sunBrightness } from './sky-brightness.ts';
 
 const MOON_WEIGHT = 0.4;
 const URBAN_WEIGHT = 0.5;

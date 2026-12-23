@@ -55,7 +55,9 @@ zenith/
 │       ├── src/
 │       │   ├── ephemeris/                # Sun, Moon, twilights (Astronomy Engine)
 │       │   ├── indicator/                # stargazing indicator
+│       │   ├── sky-conditions/           # terms shared by the two scores (clouds, twilight, urban light, rounding)
 │       │   ├── aurora-index/             # hourly 0-100 aurora score (clouds, Sun, Moon, light pollution, OVATION)
+│       │   ├── night-sky-index/          # hourly 0-100 night-sky score (clouds, Sun, Moon, light pollution)
 │       │   ├── constellations/           # visibility, sky map projection, data/ (star catalog, constellation lines)
 │       │   ├── types/                    # shared types (HourlyForecast…)
 │       │   └── index.ts
