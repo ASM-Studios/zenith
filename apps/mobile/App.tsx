@@ -3,20 +3,23 @@ import { FavoritesProvider } from './src/features/favorites/FavoritesProvider.ts
 import { PlaceProvider } from './src/features/location/PlaceProvider.tsx';
 import { AppNavigation } from './src/navigation/AppNavigation.tsx';
 import { ServerProvider } from './src/settings/ServerProvider.tsx';
+import { FontsGate } from './src/theme/FontsGate.tsx';
 import { ThemeProvider } from './src/theme/ThemeProvider.tsx';
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <ServerProvider>
-        <SessionProvider>
-          <PlaceProvider>
-            <FavoritesProvider>
-              <AppNavigation />
-            </FavoritesProvider>
-          </PlaceProvider>
-        </SessionProvider>
-      </ServerProvider>
-    </ThemeProvider>
+    <FontsGate>
+      <ThemeProvider>
+        <ServerProvider>
+          <SessionProvider>
+            <PlaceProvider>
+              <FavoritesProvider>
+                <AppNavigation />
+              </FavoritesProvider>
+            </PlaceProvider>
+          </SessionProvider>
+        </ServerProvider>
+      </ThemeProvider>
+    </FontsGate>
   );
 }
