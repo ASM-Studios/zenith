@@ -3,8 +3,10 @@ import { useTheme } from '../../theme/ThemeProvider.tsx';
 import { textStyle } from '../../theme/typography.ts';
 import { usePlace } from '../location/PlaceProvider.tsx';
 import { CurrentPanel } from './CurrentPanel.tsx';
+import { DailyPanel } from './DailyPanel.tsx';
+import { HourlyPanel } from './HourlyPanel.tsx';
 
-export function CurrentScreen() {
+export function WeatherScreen() {
   const theme = useTheme();
   const { place } = usePlace();
   return (
@@ -17,7 +19,11 @@ export function CurrentScreen() {
           Choose a place on the Home tab to see its weather.
         </Text>
       ) : (
-        <CurrentPanel key={`${place.latitude},${place.longitude}`} place={place} />
+        <>
+          <CurrentPanel key={`now:${place.latitude},${place.longitude}`} place={place} />
+          <HourlyPanel key={`hourly:${place.latitude},${place.longitude}`} place={place} />
+          <DailyPanel key={`daily:${place.latitude},${place.longitude}`} place={place} />
+        </>
       )}
     </ScrollView>
   );

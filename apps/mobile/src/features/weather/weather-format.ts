@@ -17,3 +17,9 @@ export function conditionLabel(condition: WeatherCondition): string {
   const spaced = condition.replaceAll('-', ' ');
   return `${spaced.charAt(0).toUpperCase()}${spaced.slice(1)}`;
 }
+
+export function formatDay(date: string): string {
+  return new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+}
