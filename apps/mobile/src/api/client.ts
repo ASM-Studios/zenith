@@ -45,6 +45,7 @@ export function createApiClient({ getBaseUrl, fetch = defaultFetch, getToken }: 
   return {
     get: <T>(path: string, parse: Parse<T>) => request('GET', path, parse),
     post: <T>(path: string, body: unknown, parse: Parse<T>) => request('POST', path, parse, body),
+    put: <T>(path: string, body: unknown, parse: Parse<T>) => request('PUT', path, parse, body),
     delete: async (path: string): Promise<void> => {
       await send('DELETE', path);
     },
