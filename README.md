@@ -115,6 +115,7 @@ npm ci
 - [Mobile setup](docs/mobile-setup.md)
 - [Night-sky index](docs/night_sky_index.md)
 - [Database](docs/database.md)
+- [Self-hosting the web app](docs/self-hosting-web.md)
 - [Literature references](docs/literature_references.md)
 
 ## Data sources
