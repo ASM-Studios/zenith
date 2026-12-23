@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ObservingNight } from '@zenith/core';
+import { cygnusVisibility, orionVisibility } from '@zenith/core/testing';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { ConstellationList } from './ConstellationList.tsx';
-import { cygnusVisibility, orionVisibility } from './constellation-visibility-fixture.ts';
 
 afterEach(cleanup);
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { selectConstellation } from './constellation-selection.ts';
-import { orionVisibility } from './constellation-visibility-fixture.ts';
+import { orionVisibility } from '../testing/constellation-visibility-fixture.ts';
 
 const onMap: ReadonlySet<string> = new Set(['Cyg']);
 

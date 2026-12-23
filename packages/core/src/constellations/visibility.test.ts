@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bodyAltitude } from '../ephemeris/altitude.ts';
 import { paris, sydney, tromso } from '../ephemeris/test-fixtures.ts';
 import { TWILIGHT_ALTITUDE } from '../ephemeris/twilights.ts';
@@ -42,6 +42,10 @@ const anchorDeclination = (constellation: string): number =>
   entryOf(constellationAnchors(loadSkyCatalog()), constellation).decDeg;
 
 describe('visibleConstellations', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   const parisResult = visibleAt(paris, parisJanuary);
 
   it('lists Orion due south near its transit altitude from Paris in January', () => {
@@ -66,6 +70,17 @@ describe('visibleConstellations', () => {
   it('lists Crux in the southern sky from Sydney', () => {
     const crux = entryOf(visibleAt(sydney, sydneyJanuary), 'Cru');
     expect(['SE', 'S', 'SW']).toContain(crux.direction);
+  });
+
+  it('sorts by altitude on an engine without toSorted, such as Hermes', () => {
+    vi.spyOn(Array.prototype, 'toSorted').mockImplementation(() => {
+      throw new TypeError('toSorted is not a function');
+    });
+
+    const altitudes = visibleAt(sydney, sydneyJanuary).map(({ altitude }) => altitude);
+
+    expect(altitudes.length).toBeGreaterThan(1);
+    expect(altitudes.every((altitude, index) => index === 0 || altitude <= (altitudes[index - 1] ?? 0))).toBe(true);
   });
 
   it('omits Orion from Paris in July', () => {

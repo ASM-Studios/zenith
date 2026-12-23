@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { constellationLabelPoint } from './constellation-label.ts';
-import { skyMapFixture } from './sky-map-fixture.ts';
+import { skyMapFixture } from '../testing/sky-map-fixture.ts';
 
 describe('constellation label point', () => {
   test('sits at the mean of the drawn line ends of the constellation', () => {

@@ -1,4 +1,4 @@
-import { localDay, localTime, zonedInstant } from '@zenith/core';
+import { localDay, localTime, zonedInstant } from '../time-zone/index.ts';
 
 const LOCAL_INPUT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
 

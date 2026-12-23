@@ -1,9 +1,17 @@
-import { type GeoPoint, observingNight, skyMap, timeZoneAt, visibleConstellations } from '@zenith/core';
+import {
+  type GeoPoint,
+  hideConstellations,
+  linesByConstellation,
+  noHiddenConstellations,
+  observingNight,
+  selectConstellation,
+  skyMap,
+  timeZoneAt,
+  toggleHiddenConstellation,
+  visibleConstellations,
+} from '@zenith/core';
 import { useMemo, useState } from 'react';
 import { ConstellationList } from './ConstellationList.tsx';
-import { linesByConstellation } from './constellation-lines.ts';
-import { selectConstellation } from './constellation-selection.ts';
-import { hideAll, noneHidden, toggleHidden } from './hidden-constellations.ts';
 import { SkyMap } from './SkyMap.tsx';
 import { SkyMapLegend } from './SkyMapLegend.tsx';
 import { SkyTimeControl } from './SkyTimeControl.tsx';
@@ -16,7 +24,7 @@ export function SkyView({ location, now }: Props) {
   const [chosen, setChosen] = useState<Date | null>(null);
   const [highlighted, setHighlighted] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(noneHidden);
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(noHiddenConstellations);
   const { latitude, longitude } = location;
   const timeZone = useMemo(() => timeZoneAt({ latitude, longitude }), [latitude, longitude]);
   const time = (chosen ?? now).getTime();
@@ -65,9 +73,11 @@ export function SkyView({ location, now }: Props) {
         highlighted={shown}
         onMap={onMap}
         hidden={hidden}
-        onToggleHidden={(constellation) => setHidden((current) => toggleHidden(current, constellation))}
-        onShowAll={() => setHidden(noneHidden)}
-        onHideAll={() => setHidden(hideAll([...visibilities.map(({ constellation }) => constellation), ...onMap]))}
+        onToggleHidden={(constellation) => setHidden((current) => toggleHiddenConstellation(current, constellation))}
+        onShowAll={() => setHidden(noHiddenConstellations)}
+        onHideAll={() =>
+          setHidden(hideConstellations([...visibilities.map(({ constellation }) => constellation), ...onMap]))
+        }
         onSelect={select}
         hovered={hovered}
         onHover={setHovered}

@@ -1,10 +1,10 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import type { SkyMap } from '@zenith/core';
+import { skyMapFixture, skyMapWithoutMoon } from '@zenith/core/testing';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { SkyMapLegend } from './SkyMapLegend.tsx';
-import { skyMapFixture, skyMapWithoutMoon } from './sky-map-fixture.ts';
 
 afterEach(cleanup);
 

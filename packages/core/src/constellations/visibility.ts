@@ -126,5 +126,5 @@ export const visibleConstellations = (
       const run = highestRun(visibleRuns(anchorTrack(samples, anchorIndex, minAltitude)));
       return run === undefined ? [] : [runVisibility(constellation, run)];
     })
-    .toSorted((a, b) => b.altitude - a.altitude);
+    .sort((a, b) => b.altitude - a.altitude);
 };

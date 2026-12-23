@@ -1,6 +1,5 @@
-import type { SkyMapLine } from '@zenith/core';
+import { type SkyMapLine, svgCoordinates } from '@zenith/core';
 import { Fragment } from 'react';
-import { svgCoordinates } from './sky-map-scale.ts';
 
 type Props = {
   constellation: string;

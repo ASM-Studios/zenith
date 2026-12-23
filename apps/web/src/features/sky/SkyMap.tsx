@@ -1,10 +1,17 @@
-import { formatDateTime, type SkyMap as SkyMapData, type SkyMapLine } from '@zenith/core';
+import {
+  CARDINAL_LABEL_SCALE,
+  constellationLabelPoint,
+  formatDateTime,
+  SKY_MAP_VIEW,
+  type SkyMap as SkyMapData,
+  type SkyMapLine,
+  starRadius,
+  svgCoordinates,
+} from '@zenith/core';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConstellationFigure } from './ConstellationFigure.tsx';
-import { constellationLabelPoint } from './constellation-label.ts';
 import { constellationName } from './constellation-name.ts';
-import { CARDINAL_LABEL_SCALE, SKY_MAP_VIEW, starRadius, svgCoordinates } from './sky-map-scale.ts';
 
 type Props = {
   map: SkyMapData;
