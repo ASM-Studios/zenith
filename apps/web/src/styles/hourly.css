@@ -1,0 +1,84 @@
+.weather-hourly {
+  overflow-x: auto;
+}
+
+.weather-hourly__track {
+  position: relative;
+  width: max-content;
+}
+
+.weather-hourly__list {
+  display: flex;
+  gap: var(--hourly-card-gap);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.weather-hourly__hour {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  width: var(--hourly-card-width);
+  padding: 8px 0 calc(var(--hourly-curve-height) + 8px);
+  font-size: 13px;
+}
+
+.weather-hourly__day {
+  min-height: 1.45em;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.weather-hourly__reading {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - var(--hourly-curve-height) + var(--hourly-point-y) + 6px);
+  left: calc(50% + 4px);
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.weather-hourly__curve {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.weather-hourly__line {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.weather-hourly__tick {
+  stroke: var(--border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.weather-hourly__frame {
+  stroke: var(--border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.weather-hourly__fade-start {
+  stop-opacity: 0.5;
+}
+
+.weather-hourly__fade-end {
+  stop-opacity: 0;
+}

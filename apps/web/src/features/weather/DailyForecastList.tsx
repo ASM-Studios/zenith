@@ -1,16 +1,9 @@
 import type { DailyForecast } from '@zenith/core';
 import type { TFunction } from 'i18next';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { ConditionIcon } from './ConditionIcon.tsx';
-import {
-  formatDay,
-  formatMillimeters,
-  formatNumber,
-  formatPercent,
-  formatSpeed,
-  formatTemperature,
-  optional,
-} from './weather-format.ts';
+import { TemperatureValue } from './TemperatureValue.tsx';
+import { formatDay, formatMillimeters, formatNumber, formatPercent, formatSpeed, optional } from './weather-format.ts';
 
 function details(day: DailyForecast, language: string, t: TFunction): [string, string | null][] {
   return [
@@ -37,10 +30,13 @@ export function DailyForecastList({ days }: { days: readonly DailyForecast[] }) 
           <time dateTime={day.date}>{formatDay(day.date, language)}</time>
           <ConditionIcon condition={day.condition} size={24} />
           <span>
-            {t('weather.daily.range', {
-              min: formatTemperature(day.temperatureMinCelsius, language),
-              max: formatTemperature(day.temperatureMaxCelsius, language),
-            })}
+            <Trans
+              i18nKey="weather.daily.range"
+              components={{
+                min: <TemperatureValue celsius={day.temperatureMinCelsius} language={language} />,
+                max: <TemperatureValue celsius={day.temperatureMaxCelsius} language={language} />,
+              }}
+            />
           </span>
           {details(day, language, t).map(([key, value]) => (value === null ? null : <span key={key}>{value}</span>))}
         </li>

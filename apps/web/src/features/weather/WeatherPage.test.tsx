@@ -1,10 +1,15 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import { ProviderUnavailableError, type WeatherProvider } from '@zenith/core';
-import { createStubWeatherProvider, stubAttribution, stubCurrentConditions } from '@zenith/core/testing';
+import {
+  createStubWeatherProvider,
+  stubAttribution,
+  stubCurrentConditions,
+  stubHourlyForecast,
+} from '@zenith/core/testing';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { json, stubApi } from '../../test/stub-api.ts';
 import { apiStopped, clientWith, memoryStorage, renderWeather } from '../../test/weather-client.tsx';
-import { formatTemperature, formatTime } from './weather-format.ts';
+import { formatHourMinute, formatTemperature, formatTime } from './weather-format.ts';
 
 const paris = { latitude: 48.85, longitude: 2.35 };
 const parisPath = '/en/weather?lat=48.85&lon=2.35&name=Paris';
@@ -44,6 +49,16 @@ describe('weather page', () => {
     expect(await within(hourly).findAllByRole('listitem')).toHaveLength(48);
     const daily = screen.getByRole('region', { name: 'Next 7 days' });
     expect(await within(daily).findAllByRole('listitem')).toHaveLength(7);
+  });
+
+  test('gives the hourly forecast in the time zone of the place', async () => {
+    renderWeather('/en/weather?lat=35.68&lon=139.69', clientWith(memoryStorage(), working, apiStopped, savedAt));
+
+    const hourly = await screen.findByRole('region', { name: 'Next 48 hours' });
+    const [first] = await within(hourly).findAllByRole('listitem');
+    expect(first?.querySelector('time')?.textContent).toBe(
+      formatHourMinute(stubHourlyForecast[0]?.time ?? '', 'en', 'Asia/Tokyo'),
+    );
   });
 
   test('marks only the section whose source is down as stale', async () => {

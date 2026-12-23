@@ -30,6 +30,7 @@ Each provider has its own format, coverage and limits. We integrate them behind 
 
 - At least **3 providers**: Open-Meteo, Météo-France, MET Norway.
 - Current conditions, **hourly forecasts over 48 h** and **daily forecasts over 7 days**.
+- Temperatures coloured from blue (0 °C and below) to red (30 °C and above); the hourly forecast links them with a curve and gives hours in the local time of the location.
 - **Source choice per data type** (current, forecast, air quality, alerts...) through a menu; only sources that cover the location are offered.
 - **Source comparison** side by side on a single chart.
 - **Air quality**, **pollen** and official **weather warnings**.

@@ -1,39 +1,51 @@
 import type { HourlyForecast } from '@zenith/core';
-import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { ConditionIcon } from './ConditionIcon.tsx';
-import { formatHour, formatPercent, formatSpeed, formatTemperature, optional } from './weather-format.ts';
+import { cssVariables } from './css-variables.ts';
+import { dayMarkers } from './hourly-days.ts';
+import { HOURLY_CARD_GAP, HOURLY_CARD_WIDTH } from './hourly-layout.ts';
+import { CURVE_HEIGHT, curveHeights } from './temperature-curve.ts';
+import { TemperatureCurve } from './TemperatureCurve.tsx';
+import { TemperatureValue } from './TemperatureValue.tsx';
+import { formatHourMinute } from './weather-format.ts';
 
-function details(hour: HourlyForecast, language: string, t: TFunction): [string, string | null][] {
-  return [
-    [
-      'precipitation',
-      optional(hour.precipitationProbabilityPercent, (v) =>
-        t('weather.hourly.precipitation', { value: formatPercent(v, language) }),
-      ),
-    ],
-    ['wind', optional(hour.windSpeedKmh, (v) => formatSpeed(v, language))],
-    [
-      'cloudCover',
-      optional(hour.cloudCoverPercent, (v) => t('weather.hourly.cloudCover', { value: formatPercent(v, language) })),
-    ],
-  ];
-}
+const cardSizes = cssVariables({
+  '--hourly-card-width': `${HOURLY_CARD_WIDTH}px`,
+  '--hourly-card-gap': `${HOURLY_CARD_GAP}px`,
+  '--hourly-curve-height': `${CURVE_HEIGHT}px`,
+});
 
-export function HourlyForecastList({ hours }: { hours: readonly HourlyForecast[] }) {
-  const { t, i18n } = useTranslation();
+export function HourlyForecastList({ hours, timeZone }: { hours: readonly HourlyForecast[]; timeZone: string }) {
+  const { i18n } = useTranslation();
   const language = i18n.language;
+  const markers = dayMarkers(
+    hours.map((hour) => hour.time),
+    language,
+    timeZone,
+  );
+  const heights = curveHeights(hours.map((hour) => hour.temperatureCelsius));
 
   return (
-    <ol className="weather-hourly">
-      {hours.map((hour) => (
-        <li className="weather-hourly__hour" key={hour.time}>
-          <time dateTime={hour.time}>{formatHour(hour.time, language)}</time>
-          <ConditionIcon condition={hour.condition} size={24} />
-          <span>{formatTemperature(hour.temperatureCelsius, language)}</span>
-          {details(hour, language, t).map(([key, value]) => (value === null ? null : <span key={key}>{value}</span>))}
-        </li>
-      ))}
-    </ol>
+    <div className="weather-hourly" style={cardSizes}>
+      <div className="weather-hourly__track">
+        <ol className="weather-hourly__list">
+          {hours.map((hour, index) => (
+            <li
+              className="weather-hourly__hour"
+              key={hour.time}
+              style={cssVariables({ '--hourly-point-y': `${heights[index]}px` })}
+            >
+              <span className="weather-hourly__day">{markers[index]}</span>
+              <time dateTime={hour.time}>{formatHourMinute(hour.time, language, timeZone)}</time>
+              <ConditionIcon condition={hour.condition} size={24} />
+              <span className="weather-hourly__reading">
+                <TemperatureValue celsius={hour.temperatureCelsius} language={language} />
+              </span>
+            </li>
+          ))}
+        </ol>
+        <TemperatureCurve temperatures={hours.map((hour) => hour.temperatureCelsius)} />
+      </div>
+    </div>
   );
 }
