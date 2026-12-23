@@ -4,8 +4,10 @@ import {
   formatDay,
   formatDistance,
   formatHour,
+  formatHourMinute,
   formatTemperature,
   formatTime,
+  formatWeekday,
 } from './weather-format.ts';
 
 describe('weather formatting', () => {
@@ -35,6 +37,16 @@ describe('weather formatting', () => {
 
   test('formats an hour in the given time zone', () => {
     expect(formatHour('2026-01-15T22:00:00Z', 'fr', 'UTC')).toContain('22');
+  });
+
+  test('formats hours and minutes without the weekday on a 24 hour clock', () => {
+    expect(formatHourMinute('2026-01-15T03:00:00Z', 'en', 'UTC')).toBe('03:00');
+    expect(formatHourMinute('2026-01-15T15:00:00Z', 'en', 'UTC')).toBe('15:00');
+    expect(formatHourMinute('2026-01-15T00:00:00Z', 'fr', 'UTC')).toBe('00:00');
+  });
+
+  test('formats the short weekday of an instant', () => {
+    expect(formatWeekday('2026-01-15T03:00:00Z', 'en', 'UTC')).toBe('Thu');
   });
 
   test('formats a local date as its own day whatever the time zone', () => {

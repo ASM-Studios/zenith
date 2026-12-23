@@ -7,6 +7,8 @@
 @import './footer.css';
 @import './legal.css';
 @import './weather.css';
+@import './hourly.css';
+@import './temperature.css';
 @import './weather-icons.css';
 @import './ephemeris.css';
 @import './sky.css';

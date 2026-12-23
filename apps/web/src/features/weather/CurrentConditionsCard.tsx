@@ -1,7 +1,9 @@
 import type { CurrentConditions } from '@zenith/core';
 import type { TFunction } from 'i18next';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConditionIcon } from './ConditionIcon.tsx';
+import { TemperatureValue } from './TemperatureValue.tsx';
 import {
   compassPoint,
   formatDistance,
@@ -9,7 +11,6 @@ import {
   formatNumber,
   formatPercent,
   formatSpeed,
-  formatTemperature,
   optional,
 } from './weather-format.ts';
 
@@ -29,8 +30,11 @@ function windValue(conditions: CurrentConditions, language: string, t: TFunction
 export function CurrentConditionsCard({ conditions }: { conditions: CurrentConditions }) {
   const { t, i18n } = useTranslation();
   const language = i18n.language;
-  const facts: [FactKey, string | null][] = [
-    ['feelsLike', optional(conditions.apparentTemperatureCelsius, (v) => formatTemperature(v, language))],
+  const facts: [FactKey, ReactNode][] = [
+    [
+      'feelsLike',
+      optional(conditions.apparentTemperatureCelsius, (v) => <TemperatureValue celsius={v} language={language} />),
+    ],
     ['humidity', optional(conditions.relativeHumidityPercent, (v) => formatPercent(v, language))],
     ['wind', windValue(conditions, language, t)],
     ['gusts', optional(conditions.windGustKmh, (v) => formatSpeed(v, language))],
@@ -48,7 +52,9 @@ export function CurrentConditionsCard({ conditions }: { conditions: CurrentCondi
     <div className="weather-current">
       <div className="weather-current__now">
         <ConditionIcon condition={conditions.condition} size={44} />
-        <p className="weather-current__temperature">{formatTemperature(conditions.temperatureCelsius, language)}</p>
+        <p className="weather-current__temperature">
+          <TemperatureValue celsius={conditions.temperatureCelsius} language={language} />
+        </p>
       </div>
       <dl className="weather-facts">
         {facts.map(([key, value]) =>
