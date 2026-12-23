@@ -75,6 +75,9 @@
     },
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.28.0"
+    },
+    "react-native-svg": {
+      "css-select": "^7.0.0"
     }
   }
 }
