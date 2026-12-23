@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, configure, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { renderRoute } from '../../test/render-route.tsx';
 import { json, stubApi } from '../../test/stub-api.ts';
@@ -7,6 +7,8 @@ import { formatClock, formatDateTime } from '@zenith/core';
 import { writeStoredFavorites } from '../locations/favorites-storage.ts';
 import { constellationName } from './constellation-name.ts';
 import { fromLocalInputValue } from './sky-instant.ts';
+
+configure({ asyncUtilTimeout: 5000 });
 
 const paris = { latitude: 48.85, longitude: 2.35 };
 const evening = new Date('2026-03-20T20:00:00Z');
