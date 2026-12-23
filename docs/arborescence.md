@@ -41,6 +41,7 @@ zenith/
 │       │   ├── features/                 # same split as web, own screens
 │       │   ├── components/               # React Native components
 │       │   ├── navigation/               # React Navigation stack
+│       │   ├── time/                     # current time hook
 │       │   ├── api/                      # HTTP client for apps/api
 │       │   └── dev/                      # adb parsing for the android:* commands
 │       ├── scripts/                      # dev:all, android:emulator and android:phone runners (docs/mobile-setup.md)
@@ -56,7 +57,7 @@ zenith/
 │       │   ├── ephemeris/                # Sun, Moon, twilights (Astronomy Engine)
 │       │   ├── indicator/                # stargazing indicator
 │       │   ├── aurora-index/             # hourly 0-100 aurora score (clouds, Sun, Moon, light pollution, OVATION)
-│       │   ├── constellations/           # visibility, sky map projection, data/ (star catalog, constellation lines)
+│       │   ├── constellations/           # visibility, sky map projection, selection and drawing scale shared by web and mobile, data/ (star catalog, constellation lines and names)
 │       │   ├── types/                    # shared types (HourlyForecast…)
 │       │   └── index.ts
 │       ├── package.json
