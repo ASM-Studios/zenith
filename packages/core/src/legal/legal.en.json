@@ -1,0 +1,89 @@
+{
+  "legalNotice": {
+    "title": "Legal notices",
+    "intro": "Zenith is free software that anyone can host. This instance is published by the operator named below.",
+    "missing": "Not provided by this instance",
+    "publisher": {
+      "title": "Publisher",
+      "name": "Name",
+      "status": "Legal status",
+      "address": "Address"
+    },
+    "director": {
+      "title": "Publication director",
+      "name": "Name"
+    },
+    "contact": {
+      "title": "Contact",
+      "email": "Email"
+    },
+    "host": {
+      "title": "Host",
+      "name": "Name",
+      "address": "Address"
+    },
+    "license": {
+      "title": "Source code",
+      "body": "The Zenith source code is released under the GPL-3.0. Data and models keep their own licenses, listed on the sources page."
+    }
+  },
+  "privacy": {
+    "title": "Privacy and personal data",
+    "collected": {
+      "title": "Data we collect",
+      "account": "Your account: name, username, email address and password hash.",
+      "sessions": "Your sessions: IP address, browser user agent, creation and expiry dates.",
+      "locations": "Your favorite locations: name and coordinates.",
+      "preferences": "Your preferences: the weather source chosen for each variable.",
+      "notifications": "Your alerts: notification rules and, for each device registered for notifications, its Expo push token and platform.",
+      "anonymous": "Without an account, no profile is created. Coordinates and city searches are sent to the server to answer your requests.",
+      "logs": "Like most web servers, this one keeps technical logs that can include your IP address and the requests made. How long they are kept depends on the operator."
+    },
+    "purpose": {
+      "title": "Why",
+      "body": "This data is used only to sign you in, keep your session secure, show the forecast for your locations and send the alerts you set up. It is never sold, shared for advertising or used for tracking."
+    },
+    "retention": {
+      "title": "How long",
+      "body": "Account data, locations, preferences and alerts are kept until you delete them or your account. A session ends when it expires or when you sign out, which deletes its record. The record of an expired session can remain until the account is deleted."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "Under the GDPR you can access, correct, export and delete your data, and object to its processing.",
+      "export": "Download all your data as a JSON file from your settings.",
+      "delete": "Delete your account and all its data from your settings.",
+      "settingsLink": "Open the settings",
+      "complaint": "You can also file a complaint with the CNIL (cnil.fr)."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "For any question about your data, use the contact given in the legal notices."
+    },
+    "deviceTitle": "On your device",
+    "web": {
+      "storage": "Your browser keeps the language, the chosen country, favorites added without an account, the chosen weather sources and the latest weather data.",
+      "position": "Your browser reads your position only when you ask for it and allow it, to fill the form that adds a location. It is saved only if you submit that form.",
+      "direct": "If the server cannot be reached, your browser may ask Open-Meteo or MET Norway directly. They then receive your IP address and the rounded coordinates."
+    },
+    "mobile": {
+      "position": "The app reads your position only when you ask for it and allow it. The chosen position is kept on the device, sent to the server to compute forecasts, and saved in your account if you add it to your favorites.",
+      "storage": "This device keeps the address of the chosen server, the selected place, your favorites, the chosen country, the city list of that country and the session token.",
+      "server": "You choose the server in the settings. Its operator is responsible for the data it holds.",
+      "rights": "Data export and account deletion are done in the web app of your server."
+    },
+    "sharing": {
+      "title": "Who else receives data",
+      "providers": "The server sends weather providers coordinates rounded to about one kilometre, without your identity.",
+      "push": "Notifications are delivered through the Expo service, which receives the device token and the message.",
+      "email": "Account emails go through the operator's mail service."
+    }
+  },
+  "sources": {
+    "title": "Sources and licenses",
+    "intro": "Zenith combines open data. Each source keeps its license, and each data screen credits the source it shows.",
+    "license": "License",
+    "attribution": "Attribution",
+    "software": "Software",
+    "softwareNote": "Other dependencies keep the licenses of their packages."
+  }
+}

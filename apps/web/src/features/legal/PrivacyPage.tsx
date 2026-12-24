@@ -13,8 +13,22 @@ export function PrivacyPage() {
           <li>{t('privacy.collected.sessions')}</li>
           <li>{t('privacy.collected.locations')}</li>
           <li>{t('privacy.collected.preferences')}</li>
+          <li>{t('privacy.collected.notifications')}</li>
         </ul>
-        <p>{t('privacy.collected.none')}</p>
+        <p>{t('privacy.collected.anonymous')}</p>
+        <p>{t('privacy.collected.logs')}</p>
+      </section>
+      <section>
+        <h2>{t('privacy.deviceTitle')}</h2>
+        <p>{t('privacy.web.position')}</p>
+        <p>{t('privacy.web.storage')}</p>
+      </section>
+      <section>
+        <h2>{t('privacy.sharing.title')}</h2>
+        <p>{t('privacy.sharing.providers')}</p>
+        <p>{t('privacy.web.direct')}</p>
+        <p>{t('privacy.sharing.push')}</p>
+        <p>{t('privacy.sharing.email')}</p>
       </section>
       <section>
         <h2>{t('privacy.purpose.title')}</h2>

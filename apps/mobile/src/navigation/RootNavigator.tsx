@@ -2,6 +2,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SignInScreen } from '../auth/SignInScreen.tsx';
 import { SignUpScreen } from '../auth/SignUpScreen.tsx';
 import { EphemerisScreen } from '../features/ephemeris/EphemerisScreen.tsx';
+import { legalPageTitles } from '../features/legal/legal-pages.ts';
+import { LegalScreen } from '../features/legal/LegalScreen.tsx';
 import { LocationSearchScreen } from '../features/location/LocationSearchScreen.tsx';
 import { ServerSettingsScreen } from '../settings/ServerSettingsScreen.tsx';
 import type { RootStackParamList } from './routes.ts';
@@ -29,6 +31,11 @@ export function RootNavigator() {
         options={{ title: 'Create an account', presentation: 'modal' }}
       />
       <Stack.Screen name="ServerSettings" component={ServerSettingsScreen} options={{ title: 'Server' }} />
+      <Stack.Screen
+        name="Legal"
+        component={LegalScreen}
+        options={({ route }) => ({ title: legalPageTitles[route.params.page] })}
+      />
     </Stack.Navigator>
   );
 }

@@ -1,0 +1,89 @@
+{
+  "legalNotice": {
+    "title": "Mentions légales",
+    "intro": "Zenith est un logiciel libre que chacun peut héberger. Cette instance est éditée par l'opérateur indiqué ci-dessous.",
+    "missing": "Non renseigné par cette instance",
+    "publisher": {
+      "title": "Éditeur",
+      "name": "Nom",
+      "status": "Statut juridique",
+      "address": "Adresse"
+    },
+    "director": {
+      "title": "Directeur de la publication",
+      "name": "Nom"
+    },
+    "contact": {
+      "title": "Contact",
+      "email": "E-mail"
+    },
+    "host": {
+      "title": "Hébergeur",
+      "name": "Nom",
+      "address": "Adresse"
+    },
+    "license": {
+      "title": "Code source",
+      "body": "Le code source de Zenith est publié sous licence GPL-3.0. Les données et modèles gardent leur propre licence, listée sur la page des sources."
+    }
+  },
+  "privacy": {
+    "title": "Confidentialité et données personnelles",
+    "collected": {
+      "title": "Données collectées",
+      "account": "Votre compte : nom, nom d'utilisateur, adresse e-mail et empreinte du mot de passe.",
+      "sessions": "Vos sessions : adresse IP, navigateur utilisé, dates de création et d'expiration.",
+      "locations": "Vos lieux favoris : nom et coordonnées.",
+      "preferences": "Vos préférences : la source météo choisie pour chaque variable.",
+      "notifications": "Vos alertes : les règles de notification et, pour chaque appareil inscrit aux notifications, son jeton push Expo et son système.",
+      "anonymous": "Sans compte, aucun profil n'est créé. Les coordonnées et les recherches de ville sont envoyées au serveur pour répondre à vos demandes.",
+      "logs": "Comme la plupart des serveurs web, celui-ci tient des journaux techniques qui peuvent contenir votre adresse IP et les requêtes effectuées. Leur durée de conservation dépend de l'opérateur."
+    },
+    "purpose": {
+      "title": "Pourquoi",
+      "body": "Ces données servent uniquement à vous connecter, sécuriser votre session, afficher les prévisions de vos lieux et envoyer les alertes que vous avez réglées. Elles ne sont jamais vendues, partagées à des fins publicitaires ni utilisées pour vous suivre."
+    },
+    "retention": {
+      "title": "Combien de temps",
+      "body": "Les données du compte, les lieux, les préférences et les alertes sont conservés jusqu'à leur suppression ou celle du compte. Une session prend fin à son expiration ou à la déconnexion, qui supprime son enregistrement. L'enregistrement d'une session expirée peut rester jusqu'à la suppression du compte."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "body": "Le RGPD vous permet d'accéder à vos données, de les rectifier, de les exporter, de les supprimer et de vous opposer à leur traitement.",
+      "export": "Téléchargez toutes vos données au format JSON depuis vos paramètres.",
+      "delete": "Supprimez votre compte et toutes ses données depuis vos paramètres.",
+      "settingsLink": "Ouvrir les paramètres",
+      "complaint": "Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr)."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "Pour toute question sur vos données, utilisez le contact indiqué dans les mentions légales."
+    },
+    "deviceTitle": "Sur votre appareil",
+    "web": {
+      "storage": "Votre navigateur conserve la langue, le pays choisi, les favoris ajoutés sans compte, les sources météo choisies et les dernières données météo.",
+      "position": "Votre navigateur ne lit votre position que si vous la demandez et l'autorisez, pour remplir le formulaire d'ajout d'un lieu. Elle n'est enregistrée que si vous validez ce formulaire.",
+      "direct": "Si le serveur est injoignable, votre navigateur peut interroger directement Open-Meteo ou MET Norway, qui reçoivent alors votre adresse IP et les coordonnées arrondies."
+    },
+    "mobile": {
+      "position": "L'application ne lit votre position que si vous la demandez et l'autorisez. La position choisie est conservée sur l'appareil, envoyée au serveur pour calculer les prévisions, et enregistrée dans votre compte si vous l'ajoutez aux favoris.",
+      "storage": "Cet appareil conserve l'adresse du serveur choisi, le lieu sélectionné, les favoris, le pays choisi, la liste des villes de ce pays et le jeton de session.",
+      "server": "Vous choisissez le serveur dans les paramètres. Ses données sont gérées par son opérateur.",
+      "rights": "L'export et la suppression du compte se font dans l'application web de votre serveur."
+    },
+    "sharing": {
+      "title": "Qui d'autre reçoit des données",
+      "providers": "Le serveur transmet aux fournisseurs météo des coordonnées arrondies à environ un kilomètre, sans votre identité.",
+      "push": "Les notifications sont distribuées par le service Expo, qui reçoit le jeton de l'appareil et le message.",
+      "email": "Les e-mails du compte passent par le service de messagerie de l'opérateur."
+    }
+  },
+  "sources": {
+    "title": "Sources et licences",
+    "intro": "Zenith combine des données ouvertes. Chaque source garde sa licence, et chaque écran de données crédite la source affichée.",
+    "license": "Licence",
+    "attribution": "Attribution",
+    "software": "Logiciels",
+    "softwareNote": "Les autres dépendances gardent la licence de leur paquet."
+  }
+}

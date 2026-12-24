@@ -7,6 +7,7 @@ import { Screen } from '../../components/Screen.tsx';
 import type { RootStackParamList } from '../../navigation/routes.ts';
 import { useServer } from '../../settings/ServerProvider.tsx';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
+import { LegalLinks } from '../legal/LegalLinks.tsx';
 
 const signedOutCaption = 'You use Zenith without an account. Your favorites stay on this device.';
 
@@ -20,6 +21,7 @@ export function AccountScreen() {
     <>
       <PrimaryButton label="Server" onPress={() => navigation.navigate('ServerSettings')} />
       <Text style={[styles.server, { color: theme.mutedText }]}>Server: {serverUrl}</Text>
+      <LegalLinks />
     </>
   );
   if (state.status === 'loading') {
