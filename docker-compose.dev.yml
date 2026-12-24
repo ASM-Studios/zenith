@@ -70,6 +70,23 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  seed-demo:
+    <<: *dev-service
+    profiles: ["tools"]
+    restart: "no"
+    command: ["node", "--conditions=@zenith/source", "apps/api/src/db/seed-demo.ts"]
+    environment:
+      DATABASE_URL: *app-database-url
+      PASSWORD_PEPPER: ${PASSWORD_PEPPER}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    networks:
+      - backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   api:
     <<: *dev-service
     command: ["npm", "run", "dev", "--workspace=@zenith/api"]

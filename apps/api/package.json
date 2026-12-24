@@ -12,6 +12,7 @@
     "worker:start": "node dist/worker.js",
     "db:generate": "drizzle-kit generate",
     "db:seed:cities": "node --env-file-if-exists=../../.env src/db/seed-cities.ts",
+    "db:seed:demo": "node --env-file-if-exists=../../.env --conditions=@zenith/source src/db/seed-demo.ts",
     "auth:generate": "DATABASE_URL=postgres://unused@localhost/unused PASSWORD_PEPPER=placeholder-only-used-to-load-the-config auth generate --config src/lib/auth.ts --output src/db/schema/auth.ts --yes && prettier --write src/db/schema/auth.ts"
   },
   "dependencies": {

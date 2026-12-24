@@ -91,6 +91,25 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  seed-demo:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: zenith-api:latest
+    command: ["apps/api/dist/db/seed-demo.js"]
+    environment:
+      DATABASE_URL: *app-database-url
+      PASSWORD_PEPPER: ${PASSWORD_PEPPER}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    networks:
+      - backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   api:
     build:
       context: .
