@@ -87,6 +87,7 @@ zenith/
 │
 ├── .github/
 │   ├── workflows/
+│   │   ├── android-apk.yml               # signed APK attached to the release (docs/android-release.md)
 │   │   └── ci.yml                        # lint, tests, build
 │   ├── ISSUE_TEMPLATE/
 │   └── pull_request_template.md

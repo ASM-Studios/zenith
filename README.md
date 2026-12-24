@@ -111,6 +111,7 @@ npm ci
 
 ## Documentation
 
+- [Android release](docs/android-release.md)
 - [Aurora index](docs/aurora_index.md)
 - [Mobile setup](docs/mobile-setup.md)
 - [Night-sky index](docs/night_sky_index.md)

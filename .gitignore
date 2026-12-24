@@ -30,6 +30,11 @@ __pycache__/
 .expo/
 .android/
 local.properties
+/apps/mobile/android/
+/apps/mobile/ios/
+*.apk
+*.jks
+*.keystore
 
 # Downloaded datasets
 data/*
