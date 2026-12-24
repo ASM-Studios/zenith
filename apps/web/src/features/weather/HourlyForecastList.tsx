@@ -25,7 +25,7 @@ export function HourlyForecastList({ hours }: { hours: readonly HourlyForecast[]
   const language = i18n.language;
 
   return (
-    <ol className="weather-hourly">
+    <ol className="weather-hourly" tabIndex={0} aria-label={t('weather.hourly.title')}>
       {hours.map((hour) => (
         <li className="weather-hourly__hour" key={hour.time}>
           <time dateTime={hour.time}>{formatHour(hour.time, language)}</time>
