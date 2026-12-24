@@ -1,6 +1,7 @@
 export * from './aurora-grid.ts';
 export * from './aurora-raster.ts';
 export * from './aurora-sample.ts';
+export * from './aurora-scale.ts';
 export * from './availability.ts';
 export * from './data-types.ts';
 export * from './flare.ts';

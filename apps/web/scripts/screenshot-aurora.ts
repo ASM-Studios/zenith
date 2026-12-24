@@ -34,11 +34,21 @@ function sampleOvalPoints() {
 
 export const auroraOvalPath = '/api/space-weather/aurora/oval';
 
-export function auroraOvalReading(): unknown {
+export const auroraProbabilityPath = '/api/space-weather/aurora/probability';
+
+function noaaReading(data: object): unknown {
   return {
-    data: { observationTime: sampleTime, forecastTime, points: sampleOvalPoints() },
+    data: { observationTime: sampleTime, forecastTime, ...data },
     provider: noaa,
     updatedAt: sampleTime,
     status: 'fresh',
   };
+}
+
+export function auroraOvalReading(): unknown {
+  return noaaReading({ points: sampleOvalPoints() });
+}
+
+export function auroraProbabilityReading(): unknown {
+  return noaaReading({ probabilityPercent: 3.5 });
 }

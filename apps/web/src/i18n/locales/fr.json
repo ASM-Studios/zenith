@@ -447,7 +447,7 @@
     "baseUnavailable": "Le fond de carte ne peut pas être chargé pour le moment. Le reste de la page fonctionne.",
     "privacy": "Les images de la carte viennent directement d'OpenStreetMap, de RainViewer et d'EUMETSAT, qui reçoivent votre adresse IP et la zone affichée.",
     "privacyLink": "Détails sur la confidentialité",
-    "noLocation": "Choisissez un lieu pour lire ses nuages et sa pluie sous forme de texte.",
+    "noLocation": "Choisissez un lieu pour lire ses nuages, sa pluie et sa probabilité d'aurore sous forme de texte.",
     "radar": {
       "name": "Radar de pluie",
       "play": "Lecture",
@@ -468,6 +468,13 @@
       "time": "Image satellite de {{time}}.",
       "legend": "Image infrarouge : plus une zone est blanche, plus les nuages sont froids et hauts. Les nuages bas paraissent gris, comme le sol, et un sol froid peut ressembler à des nuages.",
       "coverage": "Meteosat couvre l'Europe, l'Afrique, le Moyen-Orient et l'Atlantique. Rien n'est dessiné ailleurs."
+    },
+    "aurora": {
+      "name": "Aurores"
+    },
+    "placeAurora": {
+      "title": "Probabilité d'aurore ici",
+      "chance": "{{value}} % de chance d'avoir une aurore au-dessus de vous, prévision pour {{time}}."
     }
   }
 }

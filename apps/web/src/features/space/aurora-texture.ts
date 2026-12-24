@@ -1,5 +1,4 @@
-import type { AuroraGridPoint } from '@zenith/core';
-import { auroraColor } from './aurora-scale.ts';
+import { auroraColor, type AuroraGridPoint } from '@zenith/core';
 import { lonLatToUv } from './geo-uv.ts';
 import type { OverlayImage } from './globe-scene.ts';
 
