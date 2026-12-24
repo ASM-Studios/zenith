@@ -12,8 +12,8 @@ export function optional<T>(value: number | null, format: (value: number) => T):
   return value === null ? null : format(value);
 }
 
-export function formatTemperature(celsius: number, language: string): string {
-  return unit(celsius, language, 'celsius');
+export function formatTemperature(celsius: number, language: string, maximumFractionDigits = 0): string {
+  return unit(celsius, language, 'celsius', maximumFractionDigits);
 }
 
 export function formatSpeed(kmh: number, language: string): string {

@@ -1,0 +1,92 @@
+.comparison:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comparison__scroll {
+  overflow-x: auto;
+}
+
+.comparison__chart {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+.comparison__line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.comparison__marker {
+  fill: var(--series);
+  stroke: var(--card);
+  stroke-width: 1;
+}
+
+.comparison__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.comparison__label {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.comparison__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.comparison__legend li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.comparison__source {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.comparison__status {
+  color: var(--text-muted);
+}
+
+.comparison__note {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.comparison__details {
+  overflow-x: auto;
+  font-size: 13px;
+}
+
+.comparison__details table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+
+.comparison__details caption,
+.comparison__details th,
+.comparison__details td {
+  padding: 2px 8px;
+  text-align: left;
+}
+
+.comparison__details td {
+  font-variant-numeric: tabular-nums;
+}

@@ -12,6 +12,10 @@
   --source-3: #0e8f94;
   --source-4: #c2347f;
   --source-5: #5b6678;
+  --series-1: #0072b2;
+  --series-2: #d55e00;
+  --series-3: #009e73;
+  --series-4: #cc79a7;
   --ok: #17915a;
   --watch: #a87800;
   --warn: #d1600a;
@@ -34,6 +38,10 @@
     --source-3: #3cc7cc;
     --source-4: #f06baf;
     --source-5: #9aa5b8;
+    --series-1: #56b4e9;
+    --series-2: #e69f00;
+    --series-3: #009e73;
+    --series-4: #cc79a7;
     --ok: #3dd68c;
     --watch: #f2c94c;
     --warn: #ff9f43;
