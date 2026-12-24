@@ -2,7 +2,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 
-const layers = [{ id: 'radar', name: 'Rain radar' }] as const;
+const layers = [
+  { id: 'radar', name: 'Rain radar' },
+  { id: 'clouds', name: 'Clouds' },
+] as const;
 
 export type MapLayer = (typeof layers)[number]['id'];
 export type EnabledLayers = Record<MapLayer, boolean>;

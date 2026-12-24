@@ -3,16 +3,17 @@ import { Image, Platform, StyleSheet, View } from 'react-native';
 import { tileSource } from './map-request.ts';
 import type { MapTile } from './tile-grid.ts';
 import { tileStatus, type TileResults } from './tile-status.ts';
-import { tileUrl } from './tile-url.ts';
+import type { TileAddress } from './tile-url.ts';
 
 export interface TileLayerProps {
   source: string;
+  urlOf: (source: string, tile: TileAddress) => string;
   tiles: readonly MapTile[];
   opacity: number;
   onSettled: (source: string, healthy: boolean) => void;
 }
 
-export function TileLayer({ source, tiles, opacity, onSettled }: TileLayerProps) {
+export function TileLayer({ source, urlOf, tiles, opacity, onSettled }: TileLayerProps) {
   const [results, setResults] = useState<TileResults>({});
   const status = tileStatus(
     tiles.map(({ key }) => key),
@@ -34,7 +35,7 @@ export function TileLayer({ source, tiles, opacity, onSettled }: TileLayerProps)
       {tiles.map((tile) => (
         <Image
           key={tile.key}
-          source={tileSource(tileUrl(source, tile), Platform.OS)}
+          source={tileSource(urlOf(source, tile), Platform.OS)}
           fadeDuration={0}
           onLoad={() => record(tile.key, true)}
           onError={() => record(tile.key, false)}
