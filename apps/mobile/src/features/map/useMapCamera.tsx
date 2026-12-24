@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { Place } from '../location/place.ts';
 import { useActive } from './useActive.tsx';
 import { cameraFor, moveCamera, zoomCamera, type MapCamera } from './map-camera.ts';
@@ -11,15 +11,23 @@ export interface MapControls {
   recenter: () => void;
 }
 
-export function useMapCamera(place: Place | null): MapControls {
+export function useMapCamera(place: Place | null, onMove: () => void): MapControls {
   const active = useActive();
-  const [camera, setCamera] = useState(() => cameraFor(place));
+  const [camera, updateCamera] = useState(() => cameraFor(place));
   const [shownPlace, setShownPlace] = useState(place);
 
   if (active && place !== shownPlace) {
     setShownPlace(place);
-    setCamera(cameraFor(place));
+    updateCamera(cameraFor(place));
   }
+
+  const setCamera = useCallback(
+    (next: MapCamera) => {
+      onMove();
+      updateCamera(next);
+    },
+    [onMove],
+  );
 
   return {
     camera,

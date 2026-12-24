@@ -8,6 +8,7 @@ interface MapSurfaceProps {
   camera: MapCamera;
   size: MapSize;
   onCamera: (camera: MapCamera) => void;
+  onGestureStart: () => void;
   onSize: (size: MapSize) => void;
   children: ReactNode;
 }
@@ -20,7 +21,7 @@ function touchesOf({ nativeEvent }: GestureResponderEvent): MapTouch[] {
   }));
 }
 
-export function MapSurface({ label, camera, size, onCamera, onSize, children }: MapSurfaceProps) {
+export function MapSurface({ label, camera, size, onCamera, onGestureStart, onSize, children }: MapSurfaceProps) {
   const touches = useRef<MapTouch[]>([]);
   const latest = useRef(AT_REST);
   const [transform, setTransform] = useState(AT_REST);
@@ -56,6 +57,7 @@ export function MapSurface({ label, camera, size, onCamera, onSize, children }: 
       onResponderTerminationRequest={() => false}
       onResponderGrant={(event) => {
         touches.current = touchesOf(event);
+        onGestureStart();
       }}
       onResponderMove={follow}
       onResponderRelease={settle}

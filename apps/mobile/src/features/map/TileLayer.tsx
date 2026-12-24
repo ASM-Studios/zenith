@@ -5,13 +5,14 @@ import type { MapTile } from './tile-grid.ts';
 import { tileStatus, type TileResults } from './tile-status.ts';
 import { tileUrl } from './tile-url.ts';
 
-interface TileLayerProps {
+export interface TileLayerProps {
   source: string;
   tiles: readonly MapTile[];
-  onSettled: (healthy: boolean) => void;
+  opacity: number;
+  onSettled: (source: string, healthy: boolean) => void;
 }
 
-export function TileLayer({ source, tiles, onSettled }: TileLayerProps) {
+export function TileLayer({ source, tiles, opacity, onSettled }: TileLayerProps) {
   const [results, setResults] = useState<TileResults>({});
   const status = tileStatus(
     tiles.map(({ key }) => key),
@@ -25,11 +26,11 @@ export function TileLayer({ source, tiles, onSettled }: TileLayerProps) {
   );
 
   useEffect(() => {
-    if (status !== 'loading') onSettled(status === 'healthy');
-  }, [status, onSettled]);
+    if (status !== 'loading') onSettled(source, status === 'healthy');
+  }, [status, source, onSettled]);
 
   return (
-    <View style={StyleSheet.absoluteFill}>
+    <View style={[StyleSheet.absoluteFill, { opacity }]}>
       {tiles.map((tile) => (
         <Image
           key={tile.key}

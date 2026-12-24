@@ -1,29 +1,64 @@
-import { useState } from 'react';
+import type { RadarFrame } from '@zenith/core';
+import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import { usePlace } from '../location/PlaceProvider.tsx';
+import { LayerToggles, type EnabledLayers, type MapLayer } from './LayerToggles.tsx';
+import { loadRadarFrames } from './map-feeds.ts';
 import { MoveButtons } from './MoveButtons.tsx';
+import { RadarPanel } from './RadarPanel.tsx';
+import { useLayerFeed } from './useLayerFeed.tsx';
 import { useMapCamera } from './useMapCamera.tsx';
-import { WeatherMap } from './WeatherMap.tsx';
+import { usePlayback } from './usePlayback.tsx';
+import { WeatherMap, type TileLayerId } from './WeatherMap.tsx';
+
+const NO_FRAMES: RadarFrame[] = [];
 
 export function MapScreen() {
   const theme = useTheme();
   const { place } = usePlace();
-  const [healthy, setHealthy] = useState(true);
-  const controls = useMapCamera(place);
+  const [enabled, setEnabled] = useState<EnabledLayers>({ radar: true });
+  const [healthy, setHealthy] = useState<Record<TileLayerId, boolean>>({ base: true, radar: true });
+  const [radarBusy, setRadarBusy] = useState(false);
+
+  const radarFeed = useLayerFeed(enabled.radar, loadRadarFrames);
+  const frames = enabled.radar && radarFeed.kind === 'ready' ? radarFeed.data : NO_FRAMES;
+  const playback = usePlayback(frames, radarBusy);
+  const controls = useMapCamera(place, playback.pause);
+
+  const reportHealth = useCallback(
+    (layer: TileLayerId, ok: boolean) =>
+      setHealthy((current) => (current[layer] === ok ? current : { ...current, [layer]: ok })),
+    [],
+  );
+
+  function toggleLayer(layer: MapLayer) {
+    playback.pause();
+    setEnabled((current) => ({ ...current, [layer]: !current[layer] }));
+  }
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
-      <WeatherMap place={place} controls={controls} onHealth={setHealthy} />
+      <WeatherMap
+        place={place}
+        controls={controls}
+        radarTileUrl={frames[playback.index]?.tileUrl ?? null}
+        onHealth={reportHealth}
+        onRadarBusy={setRadarBusy}
+        onMoveStart={playback.pause}
+      />
       <ScrollView style={styles.details} contentContainerStyle={styles.content}>
-        {healthy ? null : (
+        {healthy.base ? null : (
           <Text accessibilityRole="alert" style={{ color: theme.text }}>
             The background map cannot be loaded right now. The rest of the screen keeps working.
           </Text>
         )}
+        <LayerToggles enabled={enabled} onToggle={toggleLayer} />
         <MoveButtons move={controls.move} recenter={controls.recenter} />
+        {enabled.radar ? <RadarPanel feed={radarFeed} healthy={healthy.radar} playback={playback} /> : null}
         <Text style={{ color: theme.mutedText }}>
-          The map images come straight from OpenStreetMap, which receives your IP address and the area shown.
+          The map images come straight from OpenStreetMap and RainViewer, which receive your IP address and the area
+          shown.
         </Text>
       </ScrollView>
     </View>

@@ -1,5 +1,14 @@
 import { expect, it } from 'vitest';
-import { mapLabel } from './map-text.ts';
+import { mapLabel, radarLegend, utcTime } from './map-text.ts';
+
+it('names each radar color in words', () => {
+  expect(radarLegend).toHaveLength(5);
+  expect(radarLegend[3]).toEqual({ label: 'Red: heavy', color: '#ff4400' });
+});
+
+it('says that the times are in UTC', () => {
+  expect(utcTime('2026-12-08T23:30:00.000Z')).toMatch(/^Tue,? 11:30.PM UTC$/);
+});
 
 it('describes the map view for screen readers', () => {
   const camera = { center: { latitude: 48.857, longitude: 2.352 }, zoom: 5 };
