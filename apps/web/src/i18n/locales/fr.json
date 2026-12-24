@@ -445,7 +445,7 @@
     "layers": "Couches de la carte",
     "layerUnavailable": "Cette couche ne peut pas être chargée pour le moment. Le reste de la page fonctionne.",
     "baseUnavailable": "Le fond de carte ne peut pas être chargé pour le moment. Le reste de la page fonctionne.",
-    "privacy": "Les images de la carte viennent directement d'OpenStreetMap et de RainViewer, qui reçoivent votre adresse IP et la zone affichée.",
+    "privacy": "Les images de la carte viennent directement d'OpenStreetMap, de RainViewer et d'EUMETSAT, qui reçoivent votre adresse IP et la zone affichée.",
     "privacyLink": "Détails sur la confidentialité",
     "noLocation": "Choisissez un lieu pour lire ses nuages et sa pluie sous forme de texte.",
     "radar": {
@@ -462,6 +462,12 @@
         "extreme": "Rose : extrême, grêle possible"
       },
       "note": "Images radar des deux dernières heures, toutes les 20 minutes. Ce n'est pas une prévision, et une zone vide peut être sans radar."
+    },
+    "clouds": {
+      "name": "Nuages",
+      "time": "Image satellite de {{time}}.",
+      "legend": "Image infrarouge : plus une zone est blanche, plus les nuages sont froids et hauts. Les nuages bas paraissent gris, comme le sol, et un sol froid peut ressembler à des nuages.",
+      "coverage": "Meteosat couvre l'Europe, l'Afrique, le Moyen-Orient et l'Atlantique. Rien n'est dessiné ailleurs."
     }
   }
 }

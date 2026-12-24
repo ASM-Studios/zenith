@@ -46,6 +46,7 @@
       "body": "The map page loads its images straight from the services listed here. Each one receives your IP address, your browser user agent, the address of this site and the area shown on the map.",
       "openStreetMap": "OpenStreetMap: the background map, each time the page is open.",
       "rainViewer": "RainViewer: the rain radar, while its layer is on. It is on when the page opens.",
+      "eumetsat": "EUMETSAT: the cloud images, while their layer is on.",
       "account": "No account data is sent to these services."
     },
     "retention": {

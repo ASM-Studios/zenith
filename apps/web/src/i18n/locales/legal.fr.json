@@ -46,6 +46,7 @@
       "body": "La page de la carte charge ses images directement depuis les services listés ici. Chacun reçoit votre adresse IP, le navigateur utilisé, l'adresse de ce site et la zone affichée sur la carte.",
       "openStreetMap": "OpenStreetMap : le fond de carte, dès que la page est ouverte.",
       "rainViewer": "RainViewer : le radar de pluie, tant que sa couche est active. Elle l'est à l'ouverture de la page.",
+      "eumetsat": "EUMETSAT : les images des nuages, tant que leur couche est active.",
       "account": "Aucune donnée de compte n'est envoyée à ces services."
     },
     "retention": {

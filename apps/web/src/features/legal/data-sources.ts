@@ -49,4 +49,11 @@ export const dataSources: readonly DataSource[] = [
     licenseUrl: 'https://www.rainviewer.com/api.html',
     attribution: 'Weather data by RainViewer',
   },
+  {
+    name: 'EUMETSAT',
+    url: 'https://www.eumetsat.int/',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    attribution: 'Contains modified EUMETSAT Meteosat data',
+  },
 ];

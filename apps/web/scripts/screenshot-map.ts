@@ -1,4 +1,4 @@
-import { BASE_MAP, RADAR } from '@zenith/core';
+import { BASE_MAP, CLOUDS, RADAR } from '@zenith/core';
 import type { Page } from 'playwright';
 
 interface Answer {
@@ -45,6 +45,21 @@ const answers: readonly { prefix: string; answer: () => Answer }[] = [
       svgTile(
         RADAR.tileSize,
         '<circle cx="200" cy="220" r="90" fill="#00a3e0"/><circle cx="215" cy="230" r="45" fill="#ffee00"/><circle cx="220" cy="235" r="18" fill="#ff4400"/>',
+      ),
+  },
+  {
+    prefix: CLOUDS.capabilitiesUrl,
+    answer: () => ({
+      contentType: 'text/xml',
+      body: `<Dimension name="time" default="${new Date(sampleSeconds * 1000).toISOString()}"/>`,
+    }),
+  },
+  {
+    prefix: CLOUDS.wmsUrl,
+    answer: () =>
+      svgTile(
+        CLOUDS.tileSize,
+        '<rect width="512" height="512" fill="#555555"/><ellipse cx="300" cy="180" rx="190" ry="70" fill="#eeeeee"/>',
       ),
   },
 ];

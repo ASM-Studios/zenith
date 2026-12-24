@@ -63,6 +63,13 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Attribution: `Weather data by RainViewer`, linked to https://www.rainviewer.com, required
 - Use: precipitation radar layer of the map
 
+### EUMETSAT
+
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [data policy](https://www-cdn.eumetsat.int/files/2026-01/45173%20-%20Data_Policy.pdf) grants it to the "Core" products (article 5.1), which include the Advanced Image Products of the FCI instrument (article 4), defined as "visualisations of individual channels (e.g. used in Web Map Services)" (annex II).
+- Source: https://view.eumetsat.int, layer `mtg_fd:ir105_hrfi` (Meteosat Third Generation, infrared 10.5 μm)
+- Attribution: `Contains modified EUMETSAT Meteosat data <year>` (article 6.3), with the year of the image
+- Use: cloud layer of the map, drawn partly transparent
+
 ### Natural Earth
 
 - Licence: public domain
