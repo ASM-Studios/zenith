@@ -1,3 +1,4 @@
+import { VERSION } from '@zenith/core';
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { renderRoute } from './test/render-route.tsx';
@@ -25,6 +26,12 @@ describe('routes', () => {
     renderRoute('/en/');
     expect(await heading()).toBe('When and where the sky is worth watching');
     expect(hrefOf('Zenith')).toBe('/en/');
+  });
+
+  test('the home shows the version of the shared core package', async () => {
+    renderRoute('/en/');
+    await heading();
+    expect(screen.getByTestId('core-version').textContent).toBe(`Core version ${VERSION}`);
   });
 
   test('the French prefix renders French and sets the document language', async () => {

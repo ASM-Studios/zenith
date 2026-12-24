@@ -23,7 +23,9 @@ zenith/
 │   │   └── tsconfig.json
 │   │
 │   ├── web/                              # FRONTEND · @zenith/web (React + Vite)
+│   │   ├── e2e/                          # Playwright tests against the built app (docs/testing.md)
 │   │   ├── public/
+│   │   ├── scripts/                      # screenshots and the API stub they share with e2e/
 │   │   ├── src/
 │   │   │   ├── features/                 # weather, space, sky, favorites, notifications
 │   │   │   ├── components/               # web UI components

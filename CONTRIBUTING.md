@@ -114,6 +114,14 @@ Runs lint, workflow lint (actionlint), tests and build. It must pass before open
 - External APIs (weather, space weather, etc.) must be mocked in tests; tests never hit the network.
 - Fixtures and HTTP mocking conventions: [docs/testing.md](docs/testing.md).
 
+## Web end-to-end tests
+
+```
+npm run test:e2e --workspace=@zenith/web
+```
+
+Builds the web app and runs the Playwright tests of `apps/web/e2e/` in Chromium, with the API mocked. `npm run check` does not include them; CI runs them in the `Web end-to-end tests` workflow. Browser setup, NixOS included, and how to read the report: [docs/testing.md](docs/testing.md#web-end-to-end-tests).
+
 ## Running CI locally
 
 `Dockerfile.ci` holds a clean copy of the repo with its dependencies installed. `python3 .claude/hooks/ci_local.py` builds it, then runs `npm run check` in a container with the Docker socket mounted, which the database tests need to start Postgres with Testcontainers:
