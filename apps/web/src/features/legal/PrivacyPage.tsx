@@ -26,6 +26,7 @@ export function PrivacyPage() {
         <ul>
           <li>{t('privacy.map.openStreetMap')}</li>
           <li>{t('privacy.map.rainViewer')}</li>
+          <li>{t('privacy.map.eumetsat')}</li>
         </ul>
         <p>{t('privacy.map.account')}</p>
       </section>

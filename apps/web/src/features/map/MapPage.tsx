@@ -5,8 +5,9 @@ import { Link, useSearchParams } from 'react-router';
 import { FavoritePicker } from '../locations/FavoritePicker.tsx';
 import { useFavorites } from '../locations/useFavorites.ts';
 import { weatherLocation } from '../weather/weather-location.ts';
+import { CloudPanel } from './CloudPanel.tsx';
 import { LayerToggles, type EnabledLayers, type MapLayer } from './LayerToggles.tsx';
-import { loadRadarFrames } from './map-feeds.ts';
+import { loadCloudTime, loadRadarFrames } from './map-feeds.ts';
 import type { TileLayerId } from './map-view.ts';
 import { PlaceSummary } from './PlaceSummary.tsx';
 import { RadarPanel } from './RadarPanel.tsx';
@@ -21,11 +22,12 @@ export function MapPage() {
   const [params] = useSearchParams();
   const { favorites, ready } = useFavorites();
   const location = weatherLocation(params, favorites);
-  const [enabled, setEnabled] = useState<EnabledLayers>({ radar: true });
-  const [healthy, setHealthy] = useState<Record<TileLayerId, boolean>>({ base: true, radar: true });
+  const [enabled, setEnabled] = useState<EnabledLayers>({ radar: true, clouds: false });
+  const [healthy, setHealthy] = useState<Record<TileLayerId, boolean>>({ base: true, radar: true, clouds: true });
   const [radarBusy, setRadarBusy] = useState(false);
 
   const radarFeed = useLayerFeed(enabled.radar, loadRadarFrames);
+  const cloudFeed = useLayerFeed(enabled.clouds, loadCloudTime);
   const frames = enabled.radar && radarFeed.kind === 'ready' ? radarFeed.data : NO_FRAMES;
   const playback = usePlayback(frames, radarBusy);
 
@@ -60,6 +62,7 @@ export function MapPage() {
         latitude={location?.latitude ?? null}
         longitude={location?.longitude ?? null}
         radarTileUrl={frames[playback.index]?.tileUrl ?? null}
+        cloudTime={enabled.clouds && cloudFeed.kind === 'ready' ? cloudFeed.data : null}
         onHealth={reportHealth}
         onRadarBusy={setRadarBusy}
         onMoveStart={playback.pause}
@@ -68,6 +71,7 @@ export function MapPage() {
         {t('map.privacy')} <Link to={`/${i18n.language}/privacy`}>{t('map.privacyLink')}</Link>
       </p>
       {enabled.radar && <RadarPanel feed={radarFeed} healthy={healthy.radar} playback={playback} />}
+      {enabled.clouds && <CloudPanel feed={cloudFeed} healthy={healthy.clouds} />}
       <PlaceSummary location={location} />
     </div>
   );
