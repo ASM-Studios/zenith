@@ -68,7 +68,7 @@ Fill every empty value announced by `# openssl rand -hex 32` (database and Redis
 docker compose up -d --build
 ```
 
-The web app is served on `http://localhost:8080` and the API listens on `http://localhost:3000`. Rebuild after every code change. Stop with `docker compose down` (add `-v` to wipe the database).
+For a demo account with sample data, set `DEMO_PASSWORD` in `.env` and run `docker compose run --rm --build seed-demo` once ([details](docs/database.md#demo-account)). The web app is served on `http://localhost:8080` and the API listens on `http://localhost:3000`. Rebuild after every code change. Stop with `docker compose down` (add `-v` to wipe the database).
 
 To work on the code without rebuilding after every change, start the dev stack instead. It mounts the sources and reloads the API, the worker and the web app on change:
 

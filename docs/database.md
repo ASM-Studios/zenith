@@ -118,6 +118,22 @@ Invalid input returns `400` with `{ "error": "invalid_query", "issues": [...] }`
 
 City data comes from GeoNames (https://www.geonames.org/), licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
+## Demo account
+
+The opt-in `seed-demo` service (profile `tools`, so `up` never starts it) creates an account with a verified email, three favourite cities, a weather source preference and three notification rules. On a fresh stack, set `DEMO_PASSWORD` in `.env` (8 to 128 characters), then run:
+
+```sh
+docker compose run --rm --build seed-demo
+```
+
+Sign in with `demo@example.com` and the value of `DEMO_PASSWORD`. On the dev stack, run `docker compose -f docker-compose.dev.yml run --rm seed-demo`. Outside Docker, `npm run db:seed:demo` does the same with `DATABASE_URL`, the auth variables and `DEMO_PASSWORD` set.
+
+A `.env` created by `python3 .claude/scripts/env_file.py` already holds a generated `DEMO_PASSWORD`; add the line by hand to an older `.env`. The script refuses to run without it.
+
+Running it again changes nothing. When an account already uses `demo@example.com`, it is left untouched, so changing `DEMO_PASSWORD` later does not change the password of that account. If seeding fails, the account created by that run is removed and the command can be run again; if the process is killed midway, delete the demo account before running it again.
+
+Anyone who knows the password can sign in to this account: do not create it on a public instance.
+
 ## Auth tables (Better Auth)
 
 The tables `user`, `session`, `account` and `verification` (plus the `username` plugin columns) are defined by Better Auth, not by hand. After changing `apps/api/src/lib/auth.ts` in a way that affects storage, for example adding a plugin:

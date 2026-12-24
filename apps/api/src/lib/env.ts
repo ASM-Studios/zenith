@@ -16,6 +16,10 @@ export const redisEnv = z.object({
   REDIS_URL: z.url(),
 });
 
+export const demoEnv = z.object({
+  DEMO_PASSWORD: z.string().min(8).max(128),
+});
+
 const isOrigin = (value: string) => URL.canParse(value) && new URL(value).origin === value;
 
 export const authEnv = z.object({

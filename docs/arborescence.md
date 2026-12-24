@@ -10,7 +10,8 @@ zenith/
 │   │   │   │   ├── favorites/            # favorite locations
 │   │   │   │   ├── cities/               # GeoNames city index and search
 │   │   │   │   ├── instance/             # instance identity and API contract version
-│   │   │   │   └── notifications/        # rules, devices, push delivery
+│   │   │   │   ├── notifications/        # rules, devices, push delivery
+│   │   │   │   └── demo/                 # opt-in demo account and sample data
 │   │   │   ├── jobs/                     # scheduled jobs (BullMQ)
 │   │   │   ├── db/                       # Drizzle schema, migrations, demo seed
 │   │   │   ├── lib/                      # Redis cache, config, logger, mailer, auth mail texts
