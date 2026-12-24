@@ -21,11 +21,13 @@ export interface IndicatorSources {
   now: Date;
 }
 
+const startOfHour = (date: Date) => Math.floor(date.getTime() / HOUR_MS) * HOUR_MS;
+
 export function buildIndicatorHours(
   point: GeoPoint,
   { hourly, raster, lightPollution, now }: IndicatorSources,
 ): IndicatorHour[] {
-  const currentHour = Math.floor(now.getTime() / HOUR_MS) * HOUR_MS;
+  const currentHour = startOfHour(now);
   const ovationEnd = Date.parse(raster.forecastTime);
   return hourly
     .filter((forecast) => Date.parse(forecast.time) >= currentHour)
@@ -45,4 +47,10 @@ export function buildIndicatorHours(
           : null,
       };
     });
+}
+
+export function currentIndicatorHour(point: GeoPoint, sources: IndicatorSources): IndicatorHour | undefined {
+  const nextHour = startOfHour(sources.now) + HOUR_MS;
+  const hourly = sources.hourly.filter((forecast) => Date.parse(forecast.time) < nextHour);
+  return buildIndicatorHours(point, { ...sources, hourly })[0];
 }

@@ -58,7 +58,14 @@ export function buildApp({ logger, cache, weatherProviders = [], lightPollutionG
   if (notifications) {
     app.register(internalRoutes, {
       token: notifications.internalToken,
-      evaluate: () => runEvaluation({ cache, expo: notifications.expo, logger: app.log }),
+      evaluate: () =>
+        runEvaluation({
+          cache,
+          weather: weatherService,
+          lightPollutionGrid,
+          expo: notifications.expo,
+          logger: app.log,
+        }),
     });
   }
   if (lightPollutionGrid) {

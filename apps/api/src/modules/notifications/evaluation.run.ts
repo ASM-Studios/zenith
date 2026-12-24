@@ -1,15 +1,22 @@
-import { KpSchema } from '@zenith/core';
+import type { LightPollutionGrid } from '@zenith/core';
 import type { Cache } from '@zenith/cache';
+import type { WeatherService } from '@zenith/weather';
 import type { ExpoClient } from './expo.client.ts';
-import { deliverRule, type DeliveryOutcome } from './push.delivery.ts';
-import { kpMessage } from './push.message.ts';
-import { listEnabledKpRules } from './rules.enabled.ts';
-import { kpRuleFires } from './rules.evaluate.ts';
-import { readSpaceWeather } from '../space/space.read.ts';
-import { spaceWeatherSource } from '../space/source.ts';
+import { deliverRule, type DeliveryOutcome, type DeliveryTarget } from './push.delivery.ts';
+import { createRunReadings } from './readings.run.ts';
+import {
+  assessIndicatorRule,
+  assessKpRule,
+  assessWarningRule,
+  type Assessment,
+  type AssessmentContext,
+} from './rules.assess.ts';
+import { listEnabledIndicatorRules, listEnabledKpRules, listEnabledWarningRules } from './rules.enabled.ts';
 
 export interface EvaluationDependencies {
   cache: Cache;
+  weather: WeatherService;
+  lightPollutionGrid?: LightPollutionGrid;
   expo: ExpoClient;
   now?: () => Date;
   logger: { error(obj: object, msg: string): void };
@@ -26,24 +33,48 @@ const emptySummary = (): EvaluationSummary => ({
   skipped: 0,
 });
 
-export async function runEvaluation({ cache, expo, logger, now = () => new Date() }: EvaluationDependencies) {
+export async function runEvaluation({
+  cache,
+  weather,
+  lightPollutionGrid,
+  expo,
+  logger,
+  now = () => new Date(),
+}: EvaluationDependencies) {
   const summary = emptySummary();
-  const reading = await readSpaceWeather({ cache, source: spaceWeatherSource, now }, 'kp', KpSchema);
-  if (!reading || reading.status !== 'fresh') {
-    summary.skipped += 1;
-    return summary;
+  const context = { readings: createRunReadings({ cache, weather, logger, now }), lightPollutionGrid, now: now() };
+
+  async function outcomeOf<Rule extends DeliveryTarget>(
+    rule: Rule,
+    assess: (rule: Rule, context: AssessmentContext) => Promise<Assessment>,
+  ) {
+    try {
+      const assessment = await assess(rule, context);
+      return assessment.status === 'fires' ? await deliverRule(rule, assessment.content, expo) : assessment.status;
+    } catch (error) {
+      logger.error({ err: error, ruleId: rule.id }, 'notification delivery failed');
+      return 'errored';
+    }
   }
-  const readings = { kp: reading.data.current.kp };
-  const firing = (await listEnabledKpRules()).filter((rule) => kpRuleFires(rule, readings));
-  await Promise.all(
-    firing.map(async (rule) => {
-      try {
-        summary[await deliverRule(rule, kpMessage(readings.kp), expo)] += 1;
-      } catch (error) {
-        logger.error({ err: error, ruleId: rule.id }, 'notification delivery failed');
-        summary.errored += 1;
-      }
-    }),
-  );
+
+  async function evaluateKind<Rule extends DeliveryTarget>(
+    listRules: () => PromiseLike<Rule[]>,
+    assess: (rule: Rule, context: AssessmentContext) => Promise<Assessment>,
+  ) {
+    await Promise.all(
+      (await listRules()).map(async (rule) => {
+        const outcome = await outcomeOf(rule, assess);
+        if (outcome !== 'quiet') {
+          summary[outcome] += 1;
+        }
+      }),
+    );
+  }
+
+  await Promise.all([
+    evaluateKind(listEnabledKpRules, assessKpRule),
+    evaluateKind(listEnabledIndicatorRules, assessIndicatorRule),
+    evaluateKind(listEnabledWarningRules, assessWarningRule),
+  ]);
   return summary;
 }

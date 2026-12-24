@@ -1,15 +1,23 @@
 import { createCache } from '@zenith/cache';
-import { stubKp } from '@zenith/core/testing';
+import { rasterizeAuroraGrid, type WeatherProvider } from '@zenith/core';
+import {
+  createStubWeatherProvider,
+  fullAuroraGrid,
+  stubAlerts,
+  stubHourlyForecast,
+  stubKp,
+} from '@zenith/core/testing';
 import { memoryStore } from '@zenith/weather/testing';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { buildApp } from '../../src/app.ts';
 import { client, db } from '../../src/db/index.ts';
-import { notificationDevice, notificationRule } from '../../src/db/schema/index.ts';
+import { location, notificationDevice, notificationRule } from '../../src/db/schema/index.ts';
 import { createLogger } from '../../src/lib/logger.ts';
 import { claimRule, releaseClaim } from '../../src/modules/notifications/rules.claim.ts';
 import { createExpoClient } from '../../src/modules/notifications/expo.client.ts';
 import { spaceWeatherCacheKey } from '../../src/modules/space/space.feeds.ts';
+import { readLightPollutionGrid } from '../../src/modules/sky/light-pollution.grid.ts';
 import { server } from '../../../../test/msw-server.ts';
 import { expoDownHandler, recordingExpoHandler } from '../mocks/expo.handlers.ts';
 import { resetDb } from '../helpers/reset-db.ts';
@@ -182,6 +190,46 @@ describe('notification evaluation', () => {
     const devices = await db.select().from(notificationDevice);
 
     expect(devices.map((device) => device.expoPushToken)).toEqual(['ExpoPushToken[a]']);
+  });
+
+  it('evaluates indicator and warning rules with the weather and the grid of the app', async () => {
+    const hourAgo = new Date(Date.now() - 3600_000).toISOString();
+    const thisHour = new Date(Math.floor(Date.now() / 3600_000) * 3600_000).toISOString();
+    const inAnHour = new Date(Date.now() + 3600_000).toISOString();
+    const provider: WeatherProvider = {
+      ...createStubWeatherProvider(),
+      getHourly: async () => [{ ...stubHourlyForecast[0], time: thisHour }],
+      getAlerts: async () => [{ ...stubAlerts[0], startsAt: hourAgo, endsAt: null }],
+    };
+    const raster = { ...rasterizeAuroraGrid(fullAuroraGrid(() => 60)), forecastTime: inAnHour };
+    await cache.set(spaceWeatherCacheKey('auroraGrid'), raster, 3600);
+    const weatherApp = buildApp({
+      logger,
+      cache,
+      weatherProviders: [provider],
+      lightPollutionGrid: readLightPollutionGrid(),
+      notifications: { internalToken: token, expo: createExpoClient() },
+    });
+    server.use(recordingExpoHandler().handler);
+    await account('ada@example.com', { threshold: 9 }, ['ExpoPushToken[a]']);
+    const [{ userId }] = await db.select().from(notificationRule);
+    const [{ id: locationId }] = await db
+      .insert(location)
+      .values({ userId, name: 'Camp', latitude: 48.85, longitude: 2.35 })
+      .returning();
+    await db.insert(notificationRule).values([
+      { userId, locationId, kind: 'indicator_at_least', threshold: 0 },
+      { userId, locationId, kind: 'warning_at_least', minSeverity: 'moderate' },
+    ]);
+
+    const response = await weatherApp.inject({
+      method: 'POST',
+      url: '/internal/notifications/evaluate',
+      headers: { 'x-internal-token': token },
+    });
+
+    expect(response.json().summary).toMatchObject({ sent: 2, skipped: 0, errored: 0 });
+    await weatherApp.close();
   });
 
   it('skips the run when the cached Kp is stale', async () => {
