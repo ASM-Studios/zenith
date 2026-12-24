@@ -6,11 +6,11 @@ import type { LayerFeed } from './useLayerFeed.tsx';
 interface MapSectionProps<T> {
   title: string;
   feed: LayerFeed<T>;
-  healthy: boolean;
+  healthy?: boolean;
   children: (data: T) => ReactNode;
 }
 
-export function MapSection<T>({ title, feed, healthy, children }: MapSectionProps<T>) {
+export function MapSection<T>({ title, feed, healthy = true, children }: MapSectionProps<T>) {
   const theme = useTheme();
   const failed = feed.kind === 'unavailable' || !healthy;
   return (

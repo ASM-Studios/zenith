@@ -1,8 +1,18 @@
-import { BASE_MAP, cloudCredit, CLOUDS, MAP_MAX_ZOOM, MAP_MIN_ZOOM, RADAR } from '@zenith/core';
+import {
+  AURORA_CREDIT,
+  BASE_MAP,
+  cloudCredit,
+  CLOUDS,
+  MAP_MAX_ZOOM,
+  MAP_MIN_ZOOM,
+  RADAR,
+  type AuroraMercatorImage,
+} from '@zenith/core';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import type { Place } from '../location/place.ts';
+import { AuroraLayer } from './AuroraLayer.tsx';
 import { cloudTiles, cloudTileUrl } from './cloud-tiles.ts';
 import { screenPosition, type MapSize } from './map-camera.ts';
 import { mapLabel } from './map-text.ts';
@@ -22,6 +32,7 @@ interface WeatherMapProps {
   controls: MapControls;
   radarTileUrl: string | null;
   cloudTime: string | null;
+  auroraImage: AuroraMercatorImage | null;
   onHealth: (layer: TileLayerId, healthy: boolean) => void;
   onRadarBusy: (busy: boolean) => void;
   onMoveStart: () => void;
@@ -33,7 +44,7 @@ const RADAR_GRID: TileGrid = { tileSize: RADAR.tileSize, maxTileZoom: RADAR.maxT
 const MARKER_SIZE = 20;
 
 export function WeatherMap(props: WeatherMapProps) {
-  const { place, controls, radarTileUrl, cloudTime, onHealth, onRadarBusy, onMoveStart } = props;
+  const { place, controls, radarTileUrl, cloudTime, auroraImage, onHealth, onRadarBusy, onMoveStart } = props;
   const { camera, setCamera, zoom } = controls;
   const theme = useTheme();
   const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
@@ -50,6 +61,7 @@ export function WeatherMap(props: WeatherMapProps) {
     BASE_MAP.credit,
     ...(radarTileUrl === null ? [] : [RADAR.credit]),
     ...(cloudTime === null ? [] : [cloudCredit(cloudTime)]),
+    ...(auroraImage === null ? [] : [AURORA_CREDIT]),
   ];
 
   return (
@@ -89,6 +101,7 @@ export function WeatherMap(props: WeatherMapProps) {
               onBusy={onRadarBusy}
             />
           )}
+          {auroraImage === null ? null : <AuroraLayer image={auroraImage} camera={camera} size={size} />}
           {marker === null ? null : (
             <View style={[styles.marker, { left: marker.x - MARKER_SIZE / 2, top: marker.y - MARKER_SIZE / 2 }]} />
           )}

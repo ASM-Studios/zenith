@@ -1,4 +1,4 @@
-import type { AuroraGridPoint } from '@zenith/core';
+import type { AuroraGridPoint } from './aurora-grid.ts';
 
 export interface AuroraPeaks {
   north: AuroraGridPoint | null;

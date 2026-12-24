@@ -1,4 +1,4 @@
-import type { AuroraGridPoint } from '@zenith/core';
+import type { AuroraGridPoint } from './aurora-grid.ts';
 import { describe, expect, test } from 'vitest';
 import { auroraPeaks } from './aurora-peaks.ts';
 

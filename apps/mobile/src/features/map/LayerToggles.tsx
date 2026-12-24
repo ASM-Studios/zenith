@@ -5,6 +5,7 @@ import { useTheme } from '../../theme/ThemeProvider.tsx';
 const layers = [
   { id: 'radar', name: 'Rain radar' },
   { id: 'clouds', name: 'Clouds' },
+  { id: 'aurora', name: 'Aurora' },
 ] as const;
 
 export type MapLayer = (typeof layers)[number]['id'];
