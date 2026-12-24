@@ -3,6 +3,7 @@ import { SignInScreen } from '../auth/SignInScreen.tsx';
 import { SignUpScreen } from '../auth/SignUpScreen.tsx';
 import { EphemerisScreen } from '../features/ephemeris/EphemerisScreen.tsx';
 import { LocationSearchScreen } from '../features/location/LocationSearchScreen.tsx';
+import { NotificationsScreen } from '../features/notifications/NotificationsScreen.tsx';
 import { ServerSettingsScreen } from '../settings/ServerSettingsScreen.tsx';
 import type { RootStackParamList } from './routes.ts';
 import { TabsNavigator } from './TabsNavigator.tsx';
@@ -29,6 +30,7 @@ export function RootNavigator() {
         options={{ title: 'Create an account', presentation: 'modal' }}
       />
       <Stack.Screen name="ServerSettings" component={ServerSettingsScreen} options={{ title: 'Server' }} />
+      <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
     </Stack.Navigator>
   );
 }

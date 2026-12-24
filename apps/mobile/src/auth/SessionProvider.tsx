@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { authApi } from '../api/api.ts';
+import { push } from '../features/notifications/push.ts';
 import type { SignInInput, SignUpInput } from './credentials.ts';
 import type { SessionUser } from './session-user.ts';
 
@@ -43,6 +44,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       signIn: async (input) => setState(signedIn(await authApi.signIn(input))),
       signUp: (input) => authApi.signUp(input),
       signOut: async () => {
+        await push.signOut();
         await authApi.signOut();
         setState(signedOut);
       },
