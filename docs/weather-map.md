@@ -25,15 +25,15 @@ Licences and credits are in [ATTRIBUTIONS.md](../ATTRIBUTIONS.md). Each credit i
 
 ## Mobile
 
-The Map tab shows the background from the same source, with the choices above. The map stays outside the scrolling panel, so dragging it never fights with scrolling. Its credit sits in a strip at the bottom of the map and covers none of it.
+The Map tab shows the background and the rain radar from the same sources, with the choices above. The map stays outside the scrolling panel, so dragging it never fights with scrolling. Its credits sit in a strip at the bottom of the map and cover none of it.
 
 - **Own tile view.** The map is React Native `Image` tiles placed by `map-camera.ts` and `tile-grid.ts`. It needs no native module, so it runs in Expo Go without an API key. `react-native-maps` relies on Google or Apple maps. Leaflet in `react-native-webview` also runs in Expo Go, but it adds a native package, a bundled HTML page and a message bridge, for the same images.
 - **User-Agent.** Each request to a tile host names the app, its version and this repository, as the OpenStreetMap policy asks. No `Referer` is set.
 - **Cache.** iOS follows the caching headers of the server. On Android, React Native sends `Cache-Control: no-store` with its default image setting, which the policy forbids, so the tiles use `force-cache`: its image cache removes tiles by size, and its documentation gives no expiry rule.
 - **Only the visible tiles.** Nothing is loaded around the view or while another tab is open, and a drag or a pinch loads its tiles once, when the fingers lift.
 - **Zoom.** The map rests on whole zoom levels, the ones of the web map. A pinch goes to the nearest one.
-- **Without gestures.** Buttons zoom, move and center the map again.
-- **Reduced motion.** Nothing moves by itself: no inertia, no zoom animation, no fade.
+- **Without gestures.** Buttons zoom, move and center the map again, and step through the radar images.
+- **Reduced motion.** Nothing moves by itself: no inertia, no zoom animation, no fade. The radar plays only with its button, and stops when the tab or the app is left.
 
 ## Adding a tile host
 

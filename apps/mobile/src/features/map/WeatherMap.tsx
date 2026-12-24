@@ -1,5 +1,5 @@
-import { BASE_MAP, MAP_MAX_ZOOM, MAP_MIN_ZOOM } from '@zenith/core';
-import { useMemo, useState } from 'react';
+import { BASE_MAP, MAP_MAX_ZOOM, MAP_MIN_ZOOM, RADAR } from '@zenith/core';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import type { Place } from '../location/place.ts';
@@ -8,25 +8,39 @@ import { mapLabel } from './map-text.ts';
 import { MapButton } from './MapButton.tsx';
 import { MapCredits } from './MapCredits.tsx';
 import { MapSurface } from './MapSurface.tsx';
-import { visibleTiles } from './tile-grid.ts';
+import { SwappedTileLayer } from './SwappedTileLayer.tsx';
+import { visibleTiles, type TileGrid } from './tile-grid.ts';
 import { TileLayer } from './TileLayer.tsx';
 import type { MapControls } from './useMapCamera.tsx';
+
+export type TileLayerId = 'base' | 'radar';
 
 interface WeatherMapProps {
   place: Place | null;
   controls: MapControls;
-  onHealth: (healthy: boolean) => void;
+  radarTileUrl: string | null;
+  onHealth: (layer: TileLayerId, healthy: boolean) => void;
+  onRadarBusy: (busy: boolean) => void;
+  onMoveStart: () => void;
 }
 
+const BASE_GRID: TileGrid = { tileSize: 256, maxTileZoom: MAP_MAX_ZOOM };
+const RADAR_GRID: TileGrid = { tileSize: RADAR.tileSize, maxTileZoom: RADAR.maxTileZoom };
 const MARKER_SIZE = 20;
 
-export function WeatherMap({ place, controls, onHealth }: WeatherMapProps) {
+export function WeatherMap(props: WeatherMapProps) {
+  const { place, controls, radarTileUrl, onHealth, onRadarBusy, onMoveStart } = props;
   const { camera, setCamera, zoom } = controls;
   const theme = useTheme();
   const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
 
-  const baseTiles = useMemo(() => visibleTiles(camera, size), [camera, size]);
+  const baseTiles = useMemo(() => visibleTiles(camera, size, BASE_GRID), [camera, size]);
+  const radarTiles = useMemo(() => visibleTiles(camera, size, RADAR_GRID), [camera, size]);
+  const onBaseSettled = useCallback((_source: string, healthy: boolean) => onHealth('base', healthy), [onHealth]);
+  const onRadarHealth = useCallback((healthy: boolean) => onHealth('radar', healthy), [onHealth]);
+
   const marker = place === null ? null : screenPosition(place, camera, size);
+  const credits = [BASE_MAP.credit, ...(radarTileUrl === null ? [] : [RADAR.credit])];
 
   return (
     <View style={styles.frame}>
@@ -36,9 +50,19 @@ export function WeatherMap({ place, controls, onHealth }: WeatherMapProps) {
           camera={camera}
           size={size}
           onCamera={setCamera}
+          onGestureStart={onMoveStart}
           onSize={setSize}
         >
-          <TileLayer source={BASE_MAP.tileUrl} tiles={baseTiles} onSettled={onHealth} />
+          <TileLayer source={BASE_MAP.tileUrl} tiles={baseTiles} opacity={1} onSettled={onBaseSettled} />
+          {radarTileUrl === null ? null : (
+            <SwappedTileLayer
+              source={radarTileUrl}
+              tiles={radarTiles}
+              opacity={0.75}
+              onHealth={onRadarHealth}
+              onBusy={onRadarBusy}
+            />
+          )}
           {marker === null ? null : (
             <View style={[styles.marker, { left: marker.x - MARKER_SIZE / 2, top: marker.y - MARKER_SIZE / 2 }]} />
           )}
@@ -48,7 +72,7 @@ export function WeatherMap({ place, controls, onHealth }: WeatherMapProps) {
           <MapButton label="Zoom out" icon="remove" disabled={camera.zoom <= MAP_MIN_ZOOM} onPress={() => zoom(-1)} />
         </View>
       </View>
-      <MapCredits credits={[BASE_MAP.credit]} />
+      <MapCredits credits={credits} />
     </View>
   );
 }
