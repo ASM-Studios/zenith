@@ -1,5 +1,3 @@
-import { MathUtils } from 'three';
-
 export type Rgba = readonly [red: number, green: number, blue: number, alpha: number];
 
 export const NO_ACTIVITY_PERCENT = 2;
@@ -36,7 +34,7 @@ const SEGMENTS: readonly Segment[] = [
 ];
 
 function blendChannel(from: number, to: number, weight: number): number {
-  return Math.round(MathUtils.lerp(from, to, weight));
+  return Math.round(from + (to - from) * weight);
 }
 
 function blend({ from, to }: Segment, percent: number): Rgba {
@@ -50,7 +48,7 @@ function blend({ from, to }: Segment, percent: number): Rgba {
 }
 
 export function auroraColor(probabilityPercent: number): Rgba {
-  const percent = MathUtils.clamp(probabilityPercent, 0, 100);
+  const percent = Math.min(100, Math.max(0, probabilityPercent));
   if (percent < NO_ACTIVITY_PERCENT) return TRANSPARENT;
   const segment = SEGMENTS.find(({ to }) => percent < to.percent);
   return segment === undefined ? RED.rgba : blend(segment, percent);

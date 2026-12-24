@@ -1,5 +1,6 @@
 import { MAP_MAX_ZOOM, MAP_MIN_ZOOM, type GeoPoint } from '@zenith/core';
 import { circleMarker, control, map as createMap, type Layer } from 'leaflet';
+import { auroraLayer } from './aurora-layer.ts';
 import { baseLayer } from './base-layer.ts';
 import { cloudLayer } from './cloud-layer.ts';
 import { radarLayer } from './radar-layer.ts';
@@ -21,6 +22,7 @@ export interface MapView {
   showPlace: (place: GeoPoint | null) => void;
   showRadar: (tileUrl: string | null) => void;
   showClouds: (time: string | null) => void;
+  showAurora: (imageUrl: string | null) => void;
   dispose: () => void;
 }
 
@@ -56,6 +58,7 @@ export function mountMapView(container: HTMLElement, options: MapViewOptions): M
     onHealth: (healthy) => options.onHealth('clouds', healthy),
     onBusy: () => undefined,
   });
+  let aurora: Layer | null = null;
   let marker: Layer | null = null;
 
   map.on('movestart', options.onMoveStart);
@@ -77,6 +80,10 @@ export function mountMapView(container: HTMLElement, options: MapViewOptions): M
     },
     showRadar: (tileUrl) => radar.show(tileUrl === null ? null : radarLayer(tileUrl)),
     showClouds: (time) => clouds.show(time === null ? null : cloudLayer(time)),
+    showAurora(imageUrl) {
+      aurora?.remove();
+      aurora = imageUrl === null ? null : auroraLayer(imageUrl).addTo(map);
+    },
     dispose: () => {
       map.remove();
     },

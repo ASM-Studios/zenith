@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { CurrentWeather } from '../weather/CurrentWeather.tsx';
 import type { WeatherLocation } from '../weather/weather-location.ts';
+import { PlaceAurora } from './PlaceAurora.tsx';
 
 export function PlaceSummary({ location }: { location: WeatherLocation | null }) {
   const { t, i18n } = useTranslation();
@@ -13,5 +14,11 @@ export function PlaceSummary({ location }: { location: WeatherLocation | null })
       </section>
     );
   }
-  return <CurrentWeather location={location} />;
+  const { latitude, longitude } = location;
+  return (
+    <>
+      <CurrentWeather location={location} />
+      <PlaceAurora key={`${latitude},${longitude}`} latitude={latitude} longitude={longitude} />
+    </>
+  );
 }

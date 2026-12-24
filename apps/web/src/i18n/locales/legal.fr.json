@@ -47,6 +47,7 @@
       "openStreetMap": "OpenStreetMap : le fond de carte, dès que la page est ouverte.",
       "rainViewer": "RainViewer : le radar de pluie, tant que sa couche est active. Elle l'est à l'ouverture de la page.",
       "eumetsat": "EUMETSAT : les images des nuages, tant que leur couche est active.",
+      "aurora": "La couche des aurores vient de ce serveur Zenith.",
       "account": "Aucune donnée de compte n'est envoyée à ces services."
     },
     "retention": {

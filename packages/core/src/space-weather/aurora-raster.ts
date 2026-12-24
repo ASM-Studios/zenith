@@ -18,7 +18,7 @@ export function signedLongitude(longitude: number): number {
   return column > COLUMNS / 2 ? column - COLUMNS : column;
 }
 
-export function auroraCell(raster: AuroraRaster, latitude: number, longitude: number): number {
+export function auroraCell(raster: Pick<AuroraRaster, 'probabilities'>, latitude: number, longitude: number): number {
   const column = ((longitude % COLUMNS) + COLUMNS) % COLUMNS;
   return raster.probabilities[(latitude + 90) * COLUMNS + column] ?? 0;
 }

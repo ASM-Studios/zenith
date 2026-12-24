@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-const mapLayers = ['radar', 'clouds'] as const;
+const mapLayers = ['radar', 'clouds', 'aurora'] as const;
 export type MapLayer = (typeof mapLayers)[number];
 export type EnabledLayers = Record<MapLayer, boolean>;
 

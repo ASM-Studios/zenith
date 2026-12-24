@@ -47,6 +47,7 @@
       "openStreetMap": "OpenStreetMap: the background map, each time the page is open.",
       "rainViewer": "RainViewer: the rain radar, while its layer is on. It is on when the page opens.",
       "eumetsat": "EUMETSAT: the cloud images, while their layer is on.",
+      "aurora": "The aurora layer comes from this Zenith server.",
       "account": "No account data is sent to these services."
     },
     "retention": {

@@ -447,7 +447,7 @@
     "baseUnavailable": "The background map cannot be loaded right now. The rest of the page keeps working.",
     "privacy": "The map images come straight from OpenStreetMap, RainViewer and EUMETSAT, which receive your IP address and the area shown.",
     "privacyLink": "Privacy details",
-    "noLocation": "Choose a place to read its clouds and rain as text.",
+    "noLocation": "Choose a place to read its clouds, rain and aurora chance as text.",
     "radar": {
       "name": "Rain radar",
       "play": "Play",
@@ -468,6 +468,13 @@
       "time": "Satellite image from {{time}}.",
       "legend": "Infrared image: the whiter an area, the colder and higher the clouds. Low clouds look gray, like the ground, and cold ground can look like clouds.",
       "coverage": "Meteosat covers Europe, Africa, the Middle East and the Atlantic. Nothing is drawn elsewhere."
+    },
+    "aurora": {
+      "name": "Aurora"
+    },
+    "placeAurora": {
+      "title": "Aurora chance here",
+      "chance": "{{value}} % chance of an aurora overhead, forecast for {{time}}."
     }
   }
 }

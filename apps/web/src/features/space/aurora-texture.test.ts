@@ -1,5 +1,5 @@
+import { auroraColor } from '@zenith/core';
 import { describe, expect, test } from 'vitest';
-import { auroraColor } from './aurora-scale.ts';
 import { AURORA_TEXTURE_HEIGHT, AURORA_TEXTURE_WIDTH, auroraTexture } from './aurora-texture.ts';
 
 const STRONG_PERCENT = 95;

@@ -1,3 +1,5 @@
+export * from './aurora-mercator.ts';
+export * from './aurora-source.ts';
 export * from './cloud-source.ts';
 export * from './cloud-time.ts';
 export * from './map-sources.ts';

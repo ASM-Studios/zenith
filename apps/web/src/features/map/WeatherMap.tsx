@@ -8,6 +8,7 @@ interface WeatherMapProps {
   longitude: number | null;
   radarTileUrl: string | null;
   cloudTime: string | null;
+  auroraUrl: string | null;
   onHealth: (layer: TileLayerId, healthy: boolean) => void;
   onRadarBusy: (busy: boolean) => void;
   onMoveStart: () => void;
@@ -44,6 +45,7 @@ export function WeatherMap(props: WeatherMapProps) {
   useEffect(() => view?.showPlace(placeOf(latitude, longitude)), [view, latitude, longitude]);
   useEffect(() => view?.showRadar(props.radarTileUrl), [view, props.radarTileUrl]);
   useEffect(() => view?.showClouds(props.cloudTime), [view, props.cloudTime]);
+  useEffect(() => view?.showAurora(props.auroraUrl), [view, props.auroraUrl]);
 
   return (
     <div>
