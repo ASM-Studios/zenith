@@ -84,6 +84,7 @@ services:
       BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://localhost:5173,http://localhost:8080,http://10.0.2.2:8080}
       MET_NORWAY_CONTACT: ${MET_NORWAY_CONTACT:-https://github.com/ASM-Studios/zenith}
       METEO_FRANCE_API_KEY: ${METEO_FRANCE_API_KEY:-}
+      OFFLINE_MODE: ${OFFLINE_MODE:-false}
       SMTP_URL: smtp://mailpit:1025
       MAIL_FROM: "${MAIL_FROM:-Zenith <no-reply@localhost>}"
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
@@ -120,6 +121,7 @@ services:
     environment:
       REDIS_URL: *redis-url
       API_URL: http://api:${API_PORT:-3000}
+      OFFLINE_MODE: ${OFFLINE_MODE:-false}
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     networks:

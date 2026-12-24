@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createJobs, jobs } from './registry.ts';
+import { createSpaceWeatherSource } from '../modules/space/source.ts';
+import { createJobs } from './registry.ts';
+
+const spaceWeatherSource = createSpaceWeatherSource();
+const jobs = createJobs({ spaceWeatherSource });
 
 describe('job registry', () => {
   it('gives every job a unique name and a positive interval', () => {
@@ -29,13 +33,15 @@ describe('job registry', () => {
 
 describe('createJobs', () => {
   it('adds the notification job once the API URL and token are set', () => {
-    const names = createJobs({ apiUrl: 'http://api:3000', token: 't'.repeat(32) }).map((job) => job.name);
+    const names = createJobs({ spaceWeatherSource, apiUrl: 'http://api:3000', token: 't'.repeat(32) }).map(
+      (job) => job.name,
+    );
 
     expect(names).toContain('notification-rules');
   });
 
   it('leaves the notification job out without a token', () => {
-    const names = createJobs({ apiUrl: 'http://api:3000' }).map((job) => job.name);
+    const names = createJobs({ spaceWeatherSource, apiUrl: 'http://api:3000' }).map((job) => job.name);
 
     expect(names).not.toContain('notification-rules');
   });

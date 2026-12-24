@@ -22,6 +22,7 @@ describe('loadConfig', () => {
         secret: validEnv.BETTER_AUTH_SECRET,
         url: validEnv.BETTER_AUTH_URL,
       },
+      offline: false,
       weather: { metNorwayContact: 'https://github.com/ASM-Studios/zenith' },
       mail: { smtpUrl: validEnv.SMTP_URL, from: validEnv.MAIL_FROM },
       notifications: { internalToken: undefined, expoAccessToken: undefined },
@@ -129,6 +130,7 @@ describe('loadWorkerConfig', () => {
     expect(loadWorkerConfig({ REDIS_URL: validEnv.REDIS_URL })).toEqual({
       server: { env: 'development', logLevel: 'info' },
       redis: { url: validEnv.REDIS_URL },
+      offline: false,
       notifications: { apiUrl: 'http://api:3000', internalToken: undefined },
     });
   });
@@ -149,6 +151,29 @@ describe('loadWorkerConfig', () => {
 
   it('rejects a missing REDIS_URL', () => {
     expect(() => loadWorkerConfig({})).toThrow(/REDIS_URL/);
+  });
+});
+
+describe.each([
+  ['loadConfig', loadConfig],
+  ['loadWorkerConfig', loadWorkerConfig],
+])('OFFLINE_MODE in %s', (_name, load) => {
+  it.each([
+    ['true', true],
+    ['false', false],
+  ])('reads %s', (value, offline) => {
+    expect(load({ ...validEnv, OFFLINE_MODE: value }).offline).toBe(offline);
+  });
+
+  it.each(['yes', '1', 'TRUE', ''])('rejects "%s"', (value) => {
+    expect(() => load({ ...validEnv, OFFLINE_MODE: value })).toThrow(/OFFLINE_MODE/);
+  });
+
+  it('turns the notifications off so demo readings are never pushed', () => {
+    const env = { ...validEnv, INTERNAL_API_TOKEN: 't'.repeat(32) };
+
+    expect(load(env).notifications.internalToken).toBe(env.INTERNAL_API_TOKEN);
+    expect(load({ ...env, OFFLINE_MODE: 'true' }).notifications.internalToken).toBeUndefined();
   });
 });
 

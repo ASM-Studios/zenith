@@ -70,6 +70,8 @@ docker compose up -d --build
 
 The web app is served on `http://localhost:8080` and the API listens on `http://localhost:3000`. Rebuild after every code change. Stop with `docker compose down` (add `-v` to wipe the database).
 
+To run it for a demo with no network and no API key, set `OFFLINE_MODE=true` in `.env`: the weather and space weather are then demo data, labelled as such (see [docs/offline-mode.md](docs/offline-mode.md)).
+
 To work on the code without rebuilding after every change, start the dev stack instead. It mounts the sources and reloads the API, the worker and the web app on change:
 
 ```sh
@@ -114,6 +116,7 @@ npm ci
 - [Aurora index](docs/aurora_index.md)
 - [Mobile setup](docs/mobile-setup.md)
 - [Night-sky index](docs/night_sky_index.md)
+- [Offline mode](docs/offline-mode.md)
 - [Database](docs/database.md)
 - [Literature references](docs/literature_references.md)
 

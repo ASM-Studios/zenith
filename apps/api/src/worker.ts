@@ -6,18 +6,29 @@ import { scheduleJobs } from './jobs/scheduler.ts';
 import { createCache } from '@zenith/cache';
 import { loadWorkerConfig } from './lib/env.ts';
 import { createLogger } from './lib/logger.ts';
+import { redisNamespace } from './lib/redis-namespace.ts';
 import { createRedis } from './lib/redis.ts';
+import { createSpaceWeatherSource } from './modules/space/source.ts';
 
 const config = loadWorkerConfig(process.env);
 const logger = createLogger({ level: config.server.logLevel });
 const log = logger.child({ module: 'worker' });
 const redis = createRedis(config.redis.url, logger);
-const cache = createCache(redis, { logger: logger.child({ module: 'cache' }) });
+const namespace = redisNamespace(config);
+const cache = createCache(redis, { logger: logger.child({ module: 'cache' }), prefix: namespace });
 
-const jobs = createJobs({ apiUrl: config.notifications.apiUrl, token: config.notifications.internalToken });
+const jobs = createJobs({
+  spaceWeatherSource: createSpaceWeatherSource(config),
+  apiUrl: config.notifications.apiUrl,
+  token: config.notifications.internalToken,
+});
 
-const queue = new Queue(QUEUE_NAME, queueOptions(config.redis.url));
-const worker = new Worker(QUEUE_NAME, createProcessor(jobs, { logger: log, cache }), workerOptions(config.redis.url));
+const queue = new Queue(QUEUE_NAME, queueOptions(config.redis.url, namespace));
+const worker = new Worker(
+  QUEUE_NAME,
+  createProcessor(jobs, { logger: log, cache }),
+  workerOptions(config.redis.url, namespace),
+);
 
 worker.on('completed', (job) => log.debug({ job: job.name, id: job.id }, 'job completed'));
 worker.on('failed', (job, err) => log.error({ err, job: job?.name, id: job?.id }, 'job failed'));

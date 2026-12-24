@@ -1,4 +1,4 @@
-import type { LightPollutionGrid, WeatherProvider } from '@zenith/core';
+import type { LightPollutionGrid, SpaceWeatherProvider, WeatherProvider } from '@zenith/core';
 import Fastify from 'fastify';
 import type { Logger } from 'pino';
 import { accountExportRoutes } from './modules/account/account-export.routes.ts';
@@ -17,7 +17,7 @@ import { preferenceRoutes } from './modules/preferences/preferences.routes.ts';
 import { indicatorRoutes } from './modules/indicator/indicator.routes.ts';
 import { skyRoutes } from './modules/sky/sky.routes.ts';
 import { spaceWeatherRoutes } from './modules/space/space.routes.ts';
-import { spaceWeatherSource } from './modules/space/source.ts';
+import { createSpaceWeatherSource } from './modules/space/source.ts';
 import { sessionSourcePreferences } from './modules/weather/weather.source-preferences.ts';
 import { weatherRoutes } from './modules/weather/weather.routes.ts';
 import { weatherSourceRoutes } from './modules/weather/weather.sources.routes.ts';
@@ -28,11 +28,19 @@ export interface AppDependencies {
   logger: Logger;
   cache: Cache;
   weatherProviders?: readonly WeatherProvider[];
+  spaceWeatherSource?: SpaceWeatherProvider;
   lightPollutionGrid?: LightPollutionGrid;
   notifications?: { internalToken: string; expo: ExpoClient };
 }
 
-export function buildApp({ logger, cache, weatherProviders = [], lightPollutionGrid, notifications }: AppDependencies) {
+export function buildApp({
+  logger,
+  cache,
+  weatherProviders = [],
+  spaceWeatherSource = createSpaceWeatherSource(),
+  lightPollutionGrid,
+  notifications,
+}: AppDependencies) {
   const app = Fastify({ loggerInstance: logger });
   const weatherService = createWeatherService({
     cache,
@@ -58,7 +66,7 @@ export function buildApp({ logger, cache, weatherProviders = [], lightPollutionG
   if (notifications) {
     app.register(internalRoutes, {
       token: notifications.internalToken,
-      evaluate: () => runEvaluation({ cache, expo: notifications.expo, logger: app.log }),
+      evaluate: () => runEvaluation({ cache, source: spaceWeatherSource, expo: notifications.expo, logger: app.log }),
     });
   }
   if (lightPollutionGrid) {

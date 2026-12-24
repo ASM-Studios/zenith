@@ -80,9 +80,7 @@ describe('aurora legend', () => {
   test('shows the forecast time, the update time and the NOAA source', () => {
     renderLegend(readyState([]));
 
-    expect(
-      screen.getByText(`Forecast for ${formatTime(auroraForecastTime, 'en')}, from the OVATION model.`),
-    ).toBeTruthy();
+    expect(screen.getByText(`Forecast for ${formatTime(auroraForecastTime, 'en')}.`)).toBeTruthy();
     expect(screen.getByText(`Updated ${formatTime(auroraUpdatedAt, 'en')}`)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'NOAA SWPC' }).getAttribute('href')).toBe('https://www.swpc.noaa.gov');
   });

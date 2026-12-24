@@ -31,6 +31,12 @@ describe('createWeatherProviders', () => {
     ]);
   });
 
+  it('registers only the demo source offline, even with a Meteo-France key', () => {
+    const providers = createWeatherProviders({ metNorwayContact, meteoFranceApiKey: 'key', offline: true });
+
+    expect(providers.map(({ id }) => id)).toEqual(['zenith-demo']);
+  });
+
   it('answers alerts with the national source of the point by default', () => {
     expect(alertsSourceAt({ latitude: 69.65, longitude: 18.96 }, 'key')).toBe('met-norway-alerts');
     expect(alertsSourceAt({ latitude: 48.85, longitude: 2.35 }, 'key')).toBe('meteo-france-vigilance');

@@ -5,7 +5,7 @@ export type IndicatorBar = { time: string; visibilityPercent: number; auroraScor
 
 const NO_DATA = 'No data';
 const LEGEND =
-  'Tall bars show how much of the sky is usable once clouds, Sun, Moon and city lights are counted. The narrow bar is the aurora score, given only for the hours covered by the NOAA forecast.';
+  'Tall bars show how much of the sky is usable once clouds, Sun, Moon and city lights are counted. The narrow bar is the aurora score, given only for the hours covered by the aurora forecast.';
 
 function percent(value: number | null): string {
   return value === null ? NO_DATA : `${formatDecimal(value)} %`;
