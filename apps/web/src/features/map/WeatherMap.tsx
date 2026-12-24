@@ -1,19 +1,23 @@
 import type { GeoPoint } from '@zenith/core';
 import { useCallback, useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { mountMapView, type MapView } from './map-view.ts';
+import { mountMapView, type MapView, type TileLayerId } from './map-view.ts';
 
 interface WeatherMapProps {
   latitude: number | null;
   longitude: number | null;
-  onHealth: (healthy: boolean) => void;
+  radarTileUrl: string | null;
+  onHealth: (layer: TileLayerId, healthy: boolean) => void;
+  onRadarBusy: (busy: boolean) => void;
+  onMoveStart: () => void;
 }
 
 function placeOf(latitude: number | null, longitude: number | null): GeoPoint | null {
   return latitude === null || longitude === null ? null : { latitude, longitude };
 }
 
-export function WeatherMap({ latitude, longitude, onHealth }: WeatherMapProps) {
+export function WeatherMap(props: WeatherMapProps) {
+  const { latitude, longitude, onHealth, onRadarBusy, onMoveStart } = props;
   const { t } = useTranslation();
   const hintId = useId();
   const [view, setView] = useState<MapView | null>(null);
@@ -27,14 +31,17 @@ export function WeatherMap({ latitude, longitude, onHealth }: WeatherMapProps) {
         zoomOutLabel,
         animated: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         onHealth,
+        onRadarBusy,
+        onMoveStart,
       });
       setView(mounted);
       return () => mounted.dispose();
     },
-    [zoomInLabel, zoomOutLabel, onHealth],
+    [zoomInLabel, zoomOutLabel, onHealth, onRadarBusy, onMoveStart],
   );
 
   useEffect(() => view?.showPlace(placeOf(latitude, longitude)), [view, latitude, longitude]);
+  useEffect(() => view?.showRadar(props.radarTileUrl), [view, props.radarTileUrl]);
 
   return (
     <div>

@@ -1,12 +1,12 @@
 import { fireEvent, waitFor } from '@testing-library/react';
 import { map as createMap, type GridLayer, type LatLngTuple } from 'leaflet';
 import { expect, vi } from 'vitest';
-import { json, stubApi } from '../../test/stub-api.ts';
+import { json, stubApi, type Reply } from '../../test/stub-api.ts';
 
 export const mapPath = '/en/map?lat=65&lon=20&name=Lule%C3%A5';
 
-export function stubMapApi() {
-  return stubApi({ '/api/auth/get-session': json(200, null) });
+export function stubMapApi(replies: Record<string, Reply> = {}) {
+  return stubApi({ '/api/auth/get-session': json(200, null), ...replies });
 }
 
 export function stubMapBrowser() {
@@ -15,7 +15,7 @@ export function stubMapBrowser() {
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
 }
 
-function tilesFrom(source: string): HTMLImageElement[] {
+export function tilesFrom(source: string): HTMLImageElement[] {
   return [...document.querySelectorAll('img')].filter((image) => image.src.includes(source));
 }
 

@@ -442,9 +442,26 @@
     "hint": "Quand la carte est sélectionnée, utilisez les flèches pour la déplacer et + ou - pour zoomer. Appuyez sur Tab pour en sortir.",
     "zoomIn": "Zoomer",
     "zoomOut": "Dézoomer",
+    "layers": "Couches de la carte",
+    "layerUnavailable": "Cette couche ne peut pas être chargée pour le moment. Le reste de la page fonctionne.",
     "baseUnavailable": "Le fond de carte ne peut pas être chargé pour le moment. Le reste de la page fonctionne.",
-    "privacy": "Les images de la carte viennent directement d'OpenStreetMap, qui reçoit votre adresse IP et la zone affichée.",
+    "privacy": "Les images de la carte viennent directement d'OpenStreetMap et de RainViewer, qui reçoivent votre adresse IP et la zone affichée.",
     "privacyLink": "Détails sur la confidentialité",
-    "noLocation": "Choisissez un lieu pour lire ses nuages et sa pluie sous forme de texte."
+    "noLocation": "Choisissez un lieu pour lire ses nuages et sa pluie sous forme de texte.",
+    "radar": {
+      "name": "Radar de pluie",
+      "play": "Lecture",
+      "pause": "Pause",
+      "time": "Heure du radar",
+      "scale": "Couleurs du radar",
+      "stops": {
+        "veryLight": "Beige : très faible",
+        "light": "Bleu : faible",
+        "moderate": "Jaune : modérée",
+        "heavy": "Rouge : forte",
+        "extreme": "Rose : extrême, grêle possible"
+      },
+      "note": "Images radar des deux dernières heures, toutes les 20 minutes. Ce n'est pas une prévision, et une zone vide peut être sans radar."
+    }
   }
 }

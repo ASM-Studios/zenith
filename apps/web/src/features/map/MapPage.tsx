@@ -1,18 +1,44 @@
-import { useState } from 'react';
+import type { RadarFrame } from '@zenith/core';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { FavoritePicker } from '../locations/FavoritePicker.tsx';
 import { useFavorites } from '../locations/useFavorites.ts';
 import { weatherLocation } from '../weather/weather-location.ts';
+import { LayerToggles, type EnabledLayers, type MapLayer } from './LayerToggles.tsx';
+import { loadRadarFrames } from './map-feeds.ts';
+import type { TileLayerId } from './map-view.ts';
 import { PlaceSummary } from './PlaceSummary.tsx';
+import { RadarPanel } from './RadarPanel.tsx';
+import { useLayerFeed } from './useLayerFeed.ts';
+import { usePlayback } from './usePlayback.ts';
 import { WeatherMap } from './WeatherMap.tsx';
+
+const NO_FRAMES: RadarFrame[] = [];
 
 export function MapPage() {
   const { t, i18n } = useTranslation();
   const [params] = useSearchParams();
   const { favorites, ready } = useFavorites();
   const location = weatherLocation(params, favorites);
-  const [healthy, setHealthy] = useState(true);
+  const [enabled, setEnabled] = useState<EnabledLayers>({ radar: true });
+  const [healthy, setHealthy] = useState<Record<TileLayerId, boolean>>({ base: true, radar: true });
+  const [radarBusy, setRadarBusy] = useState(false);
+
+  const radarFeed = useLayerFeed(enabled.radar, loadRadarFrames);
+  const frames = enabled.radar && radarFeed.kind === 'ready' ? radarFeed.data : NO_FRAMES;
+  const playback = usePlayback(frames, radarBusy);
+
+  const reportHealth = useCallback(
+    (layer: TileLayerId, ok: boolean) =>
+      setHealthy((current) => (current[layer] === ok ? current : { ...current, [layer]: ok })),
+    [],
+  );
+
+  function toggleLayer(layer: MapLayer) {
+    playback.pause();
+    setEnabled((current) => ({ ...current, [layer]: !current[layer] }));
+  }
 
   if (!location && !ready) {
     return null;
@@ -24,15 +50,24 @@ export function MapPage() {
     <div className="weather-page">
       <h1>{name === null ? t('map.title') : t('map.titleAround', { name })}</h1>
       {location && <FavoritePicker favorites={favorites} location={location} />}
-      {!healthy && (
+      <LayerToggles enabled={enabled} onToggle={toggleLayer} />
+      {!healthy.base && (
         <p className="weather-unavailable" role="alert">
           {t('map.baseUnavailable')}
         </p>
       )}
-      <WeatherMap latitude={location?.latitude ?? null} longitude={location?.longitude ?? null} onHealth={setHealthy} />
+      <WeatherMap
+        latitude={location?.latitude ?? null}
+        longitude={location?.longitude ?? null}
+        radarTileUrl={frames[playback.index]?.tileUrl ?? null}
+        onHealth={reportHealth}
+        onRadarBusy={setRadarBusy}
+        onMoveStart={playback.pause}
+      />
       <p className="weather-map__note">
         {t('map.privacy')} <Link to={`/${i18n.language}/privacy`}>{t('map.privacyLink')}</Link>
       </p>
+      {enabled.radar && <RadarPanel feed={radarFeed} healthy={healthy.radar} playback={playback} />}
       <PlaceSummary location={location} />
     </div>
   );

@@ -1,17 +1,24 @@
 import { MAP_MAX_ZOOM, MAP_MIN_ZOOM, type GeoPoint } from '@zenith/core';
 import { circleMarker, control, map as createMap, type Layer } from 'leaflet';
 import { baseLayer } from './base-layer.ts';
+import { radarLayer } from './radar-layer.ts';
+import { createSwappedLayer } from './swapped-layer.ts';
 import { watchTiles } from './tile-health.ts';
+
+export type TileLayerId = 'base' | 'radar';
 
 interface MapViewOptions {
   zoomInLabel: string;
   zoomOutLabel: string;
   animated: boolean;
-  onHealth: (healthy: boolean) => void;
+  onHealth: (layer: TileLayerId, healthy: boolean) => void;
+  onRadarBusy: (busy: boolean) => void;
+  onMoveStart: () => void;
 }
 
 export interface MapView {
   showPlace: (place: GeoPoint | null) => void;
+  showRadar: (tileUrl: string | null) => void;
   dispose: () => void;
 }
 
@@ -36,10 +43,16 @@ export function mountMapView(container: HTMLElement, options: MapViewOptions): M
   control.zoom({ zoomInTitle: options.zoomInLabel, zoomOutTitle: options.zoomOutLabel }).addTo(map);
 
   const base = baseLayer();
-  watchTiles(base, options.onHealth);
+  watchTiles(base, (healthy) => options.onHealth('base', healthy));
   base.addTo(map);
 
+  const radar = createSwappedLayer(map, {
+    onHealth: (healthy) => options.onHealth('radar', healthy),
+    onBusy: options.onRadarBusy,
+  });
   let marker: Layer | null = null;
+
+  map.on('movestart', options.onMoveStart);
 
   return {
     showPlace(place) {
@@ -56,6 +69,7 @@ export function mountMapView(container: HTMLElement, options: MapViewOptions): M
       }).addTo(map);
       map.setView([place.latitude, place.longitude], PLACE_ZOOM, { animate: false });
     },
+    showRadar: (tileUrl) => radar.show(tileUrl === null ? null : radarLayer(tileUrl)),
     dispose: () => {
       map.remove();
     },
