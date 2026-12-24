@@ -67,7 +67,13 @@ E2E_CHROMIUM_PATH="$(which chromium)" npm run test:e2e --workspace=@zenith/web
 
 ### Network
 
-Specs import `test` and `expect` from `apps/web/e2e/fixtures.ts`, never from `playwright/test`: the fixture is what mocks the network. API calls get the responses of `apps/web/scripts/stub-response.ts`, shared with the screenshots, as a signed-out visitor. A test fails and lists the request when the page calls an API path without a stub, another host or a WebSocket. Add the missing response to the stub. `stubResponse` takes a path, a method and a session and needs no browser, so another client can serve it.
+Specs import `test` and `expect` from `apps/web/e2e/fixtures.ts`, never from `playwright/test`: the fixture is what mocks the network. API calls get the responses of `apps/web/scripts/stub-response.ts`, shared with the screenshots, as a signed-out visitor unless the spec sets `test.use({ session: 'member' })`. A test fails and lists the request when the page calls an API path without a stub, another host or a WebSocket. Add the missing response to the stub. `stubResponse` takes a path, a method and a session and needs no browser, so another client can serve it.
+
+### Accessibility
+
+`apps/web/e2e/accessibility.spec.ts` runs [axe](https://github.com/dequelabs/axe-core) with its WCAG 2.0, 2.1 and 2.2 A and AA rules on every target of `apps/web/src/dev/screenshot-plan.ts`, in English, light and dark, signed out and signed in. A new page is checked as soon as it has its screenshot target. A failure lists the rule, the selector of the element, what to fix and a link to the rule. Fix the cause, with the tokens of `apps/web/src/styles/tokens.css`. No rule or element is excluded.
+
+Axe finds only part of the problems. It does not judge the content of the globe and map drawings, SVG text contrast, states reached by an interaction, phone widths, or whether a page makes sense read aloud. Keyboard and TalkBack reviews stay manual ([#56](https://github.com/ASM-Studios/zenith/issues/56)).
 
 ### Reading a failure
 

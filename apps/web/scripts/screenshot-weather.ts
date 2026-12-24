@@ -65,7 +65,23 @@ const sampleProvider = {
   },
 };
 
+const sampleSources = [
+  sampleProvider,
+  {
+    id: 'met-norway',
+    attribution: {
+      name: 'MET Norway',
+      url: 'https://api.met.no',
+      licence: 'CC BY 4.0',
+      licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    },
+  },
+];
+
 export function weatherReading(pathname: string): unknown {
+  if (pathname === '/api/weather/sources') {
+    return { sources: sampleSources };
+  }
   const data = sampleData[pathname];
   if (data === undefined) {
     return undefined;

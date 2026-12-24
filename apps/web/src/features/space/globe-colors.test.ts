@@ -21,7 +21,7 @@ describe('globe colors', () => {
   test('falls back to the light colours when a token is missing', () => {
     document.documentElement.style.setProperty('--page', '#0f1115');
 
-    expect(readGlobeColors()).toEqual({ ocean: '#0f1115', land: '#6b7585', graticule: '#e3e7ee' });
+    expect(readGlobeColors()).toEqual({ ocean: '#0f1115', land: '#646e7e', graticule: '#e3e7ee' });
   });
 
   test('calls back when the colour scheme changes and stops after unsubscribe', () => {

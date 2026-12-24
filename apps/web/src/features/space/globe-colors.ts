@@ -6,7 +6,7 @@ export interface GlobeColors {
 
 const LIGHT_COLORS: GlobeColors = {
   ocean: '#f5f7fa',
-  land: '#6b7585',
+  land: '#646e7e',
   graticule: '#e3e7ee',
 };
 
