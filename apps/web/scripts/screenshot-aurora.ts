@@ -1,7 +1,7 @@
-const sampleTime = new Date(Date.UTC(2026, 0, 15, 21, 0, 0)).toISOString();
+export const sampleTime = new Date(Date.UTC(2026, 0, 15, 21, 0, 0)).toISOString();
 const forecastTime = new Date(Date.UTC(2026, 0, 15, 21, 40, 0)).toISOString();
 
-const noaa = {
+export const noaa = {
   id: 'noaa-swpc',
   attribution: {
     name: 'NOAA Space Weather Prediction Center',

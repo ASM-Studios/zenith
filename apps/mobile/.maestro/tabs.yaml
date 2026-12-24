@@ -1,0 +1,18 @@
+appId: host.exp.exponent
+name: The tabs open their screens
+---
+- runFlow: common/open-app.yaml
+- tapOn: Space weather
+- extendedWaitUntil:
+    visible: '.*Kp 4\.3: active.*'
+    timeout: 30000
+- takeScreenshot: space-weather
+- tapOn: Favorites
+- assertVisible: No favorites yet.*
+- takeScreenshot: favorites
+- tapOn: Account
+- assertVisible: You use Zenith without an account.*
+- assertVisible: "Server: ${SERVER_URL}"
+- takeScreenshot: account
+- tapOn: Home
+- assertVisible: No place selected

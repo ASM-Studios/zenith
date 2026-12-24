@@ -1,0 +1,7 @@
+appId: host.exp.exponent
+name: Home shows the core version
+---
+- runFlow: common/open-app.yaml
+- assertVisible: Zenith
+- assertVisible: Core version \d+\.\d+\.\d+
+- takeScreenshot: home

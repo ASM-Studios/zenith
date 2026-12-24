@@ -80,6 +80,50 @@ The terminal lists each failed test with its error and the paths of its files, r
 
 In CI, the `Web end-to-end tests` workflow runs on pull requests that touch `apps/web/**` or `packages/**`. It uploads both folders as the `web-e2e-report` artifact: download it with `gh run download <run-id> -n web-e2e-report`.
 
+## Mobile end-to-end tests
+
+Maestro drives the app in Expo Go on an Android emulator. One command boots the emulator, serves the API stub, opens the app and runs the flows of `apps/mobile/.maestro/`:
+
+```
+npm run test:e2e --workspace=@zenith/mobile
+```
+
+It needs no API, database, `.env` or account. `npm run check` does not run this suite.
+
+### Setup
+
+1. Install the Android tooling of [mobile-setup.md](mobile-setup.md#tooling). With devenv there is nothing to install.
+2. Run `bash apps/mobile/scripts/dev-env/install-maestro.sh` and add the `PATH` line it prints to your shell profile. It downloads the pinned Maestro CLI, checks its checksum and needs Java 17 or newer. To upgrade, change the version and the checksum in that script.
+3. Stop any other Expo server: the run needs port 8081. The stub takes a free port, so the development stack can stay up.
+
+The run uses the emulator already open, or starts the `zenith` one without a window and leaves it running: stop it with `adb emu kill`. Unplug any phone first. Each flow clears the data of Expo Go on it, so a saved place, server or session does not change the result.
+
+### Network
+
+- `apps/mobile/scripts/stub-server.ts` answers with `apps/web/scripts/stub-response.ts`, the stub of the web tests, as a signed-out visitor.
+- A route without a stub gets a 501 and makes the run fail, even when every flow passed. The end of the output lists these routes: add the missing response to the stub.
+- Once the app is open, the runner puts the emulator in airplane mode. The app then reaches only Metro and the stub, through `adb reverse`. The mode is turned off at the end. After a killed run, turn it off with `adb shell cmd connectivity airplane-mode disable`.
+- Setup does use the network: Expo installs Expo Go on the emulator before the flows start.
+
+### Writing a flow
+
+- Add one YAML file per scenario in `apps/mobile/.maestro/` and start it with `- runFlow: common/open-app.yaml`.
+- Select by visible text or accessible label. Add a `testID` only where neither is stable.
+- A selector is a regular expression that must match the whole text: escape `.` and `(`, and end with `.*` to match a prefix.
+- The tab labels are always on screen, so assert a text that only the target screen shows.
+- Check the syntax without a device with `maestro check-syntax apps/mobile/.maestro/*.yaml`.
+
+### Reading a failure
+
+The terminal names the failed step. The files are in `apps/mobile/test-results/`, replaced on each run:
+
+- `report.xml`: the JUnit report, with the error of each failed flow. The quickest thing for an agent to read.
+- The screenshots of the flows and of the failed step.
+- The Maestro logs.
+- In CI only, `emulator-at-failure.png`, `logcat.txt` and `emulator.txt`: the screen and the logs of the emulator, also there when the app never opened.
+
+In CI, the `Mobile end-to-end tests` workflow runs on pull requests that touch `apps/mobile/**` or `packages/**`. It uploads the folder as the `mobile-e2e-report` artifact: download it with `gh run download <run-id> -n mobile-e2e-report`.
+
 ## CI report on pull requests
 
 Each run of `CI`, `Web screenshots` and `Dev environment` ends with a `PR report` job. It posts a new comment on the pull request with the status of every job and a link to each screenshot, grouped by platform, then deletes the earlier report comments. Pull requests from forks get no comment, because their token cannot write.

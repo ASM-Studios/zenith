@@ -1,0 +1,7 @@
+appId: host.exp.exponent
+---
+- clearState
+- openLink: ${APP_URL}
+- extendedWaitUntil:
+    visible: No place selected
+    timeout: 180000

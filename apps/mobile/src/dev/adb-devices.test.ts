@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { choosePhone, hasReadyEmulator, parseAdbDevices } from './adb-devices.ts';
+import { choosePhone, hasReadyEmulator, parseAdbDevices, readyEmulatorSerial } from './adb-devices.ts';
 
 const header = 'List of devices attached\n';
 
@@ -27,6 +27,18 @@ describe('hasReadyEmulator', () => {
     expect(hasReadyEmulator([{ serial: 'emulator-5554', state: 'device' }])).toBe(true);
     expect(hasReadyEmulator([{ serial: 'emulator-5554', state: 'offline' }])).toBe(false);
     expect(hasReadyEmulator([{ serial: 'R58M123', state: 'device' }])).toBe(false);
+  });
+});
+
+describe('readyEmulatorSerial', () => {
+  it('names the connected emulator and never a phone or an emulator still starting', () => {
+    const devices = [
+      { serial: 'R58M123', state: 'device' },
+      { serial: 'emulator-5554', state: 'offline' },
+      { serial: 'emulator-5556', state: 'device' },
+    ];
+    expect(readyEmulatorSerial(devices)).toBe('emulator-5556');
+    expect(readyEmulatorSerial(devices.slice(0, 2))).toBeUndefined();
   });
 });
 

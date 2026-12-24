@@ -25,7 +25,7 @@ zenith/
 │   ├── web/                              # FRONTEND · @zenith/web (React + Vite)
 │   │   ├── e2e/                          # Playwright tests against the built app (docs/testing.md)
 │   │   ├── public/
-│   │   ├── scripts/                      # screenshots and the API stub they share with e2e/
+│   │   ├── scripts/                      # screenshots and the API stub they share with e2e/ and the mobile flows
 │   │   ├── src/
 │   │   │   ├── features/                 # weather, space, sky, favorites, notifications
 │   │   │   ├── components/               # web UI components
@@ -38,6 +38,7 @@ zenith/
 │   │   └── vite.config.ts
 │   │
 │   └── mobile/                           # FRONTEND · @zenith/mobile (Expo / React Native)
+│       ├── .maestro/                     # Maestro end-to-end flows (docs/testing.md)
 │       ├── assets/
 │       ├── src/
 │       │   ├── features/                 # same split as web, own screens
@@ -45,7 +46,8 @@ zenith/
 │       │   ├── navigation/               # React Navigation stack
 │       │   ├── api/                      # HTTP client for apps/api
 │       │   └── dev/                      # adb parsing for the android:* commands
-│       ├── scripts/                      # dev:all, android:emulator and android:phone runners (docs/mobile-setup.md)
+│       ├── scripts/                      # dev:all, android:emulator, android:phone and test:e2e runners (docs/mobile-setup.md)
+│       ├── test/                         # API stub server and its contract with the Space tab
 │       ├── App.tsx
 │       ├── app.json
 │       ├── metro.config.cjs                  # resolves @zenith/core from source
