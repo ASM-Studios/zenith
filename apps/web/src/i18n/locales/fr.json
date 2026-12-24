@@ -360,7 +360,7 @@
     },
     "aurora": {
       "title": "Prévision d’aurores",
-      "forecast": "Prévision pour {{time}}, d’après le modèle OVATION.",
+      "forecast": "Prévision pour {{time}}.",
       "scale": "Probabilité d’une aurore au zénith",
       "stops": {
         "noActivity": "Moins de 2 % : aucune activité, non dessiné",
@@ -425,7 +425,7 @@
       "title": "Chances d'aurore heure par heure",
       "best": "Meilleur ciel : {{time}}, {{value}} % du ciel exploitable.",
       "noDarkHour": "Aucun ciel sombre exploitable dans les 48 prochaines heures.",
-      "legend": "Les grandes barres montrent la part du ciel exploitable une fois comptés nuages, Soleil, Lune et lumières de la ville. La barre étroite est le score d'aurore, donné seulement pour les heures couvertes par la prévision NOAA.",
+      "legend": "Les grandes barres montrent la part du ciel exploitable une fois comptés nuages, Soleil, Lune et lumières de la ville. La barre étroite est le score d'aurore, donné seulement pour les heures couvertes par la prévision d'aurores.",
       "tableSummary": "Afficher les valeurs heure par heure",
       "hour": "Heure",
       "visibility": "Ciel exploitable",

@@ -5,11 +5,11 @@ import { deliverRule, type DeliveryOutcome } from './push.delivery.ts';
 import { kpMessage } from './push.message.ts';
 import { listEnabledKpRules } from './rules.enabled.ts';
 import { kpRuleFires } from './rules.evaluate.ts';
-import { readSpaceWeather } from '../space/space.read.ts';
-import { spaceWeatherSource } from '../space/source.ts';
+import { readSpaceWeather, type SpaceWeatherReadOptions } from '../space/space.read.ts';
 
 export interface EvaluationDependencies {
   cache: Cache;
+  source: SpaceWeatherReadOptions['source'];
   expo: ExpoClient;
   now?: () => Date;
   logger: { error(obj: object, msg: string): void };
@@ -26,9 +26,9 @@ const emptySummary = (): EvaluationSummary => ({
   skipped: 0,
 });
 
-export async function runEvaluation({ cache, expo, logger, now = () => new Date() }: EvaluationDependencies) {
+export async function runEvaluation({ cache, source, expo, logger, now = () => new Date() }: EvaluationDependencies) {
   const summary = emptySummary();
-  const reading = await readSpaceWeather({ cache, source: spaceWeatherSource, now }, 'kp', KpSchema);
+  const reading = await readSpaceWeather({ cache, source, now }, 'kp', KpSchema);
   if (!reading || reading.status !== 'fresh') {
     summary.skipped += 1;
     return summary;

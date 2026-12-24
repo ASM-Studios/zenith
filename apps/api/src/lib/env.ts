@@ -40,6 +40,13 @@ export const weatherEnv = z.object({
     .transform((key) => key || undefined),
 });
 
+export const offlineEnv = z.object({
+  OFFLINE_MODE: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
+});
+
 const optionalSecret = (minLength: number) =>
   z.preprocess((value) => (value === '' ? undefined : value), z.string().min(minLength).optional());
 
@@ -60,6 +67,7 @@ const appEnv = z
     ...redisEnv.shape,
     ...authEnv.shape,
     ...weatherEnv.shape,
+    ...offlineEnv.shape,
     ...mailEnv.shape,
     ...notificationEnv.shape,
   })
@@ -72,6 +80,16 @@ const appEnv = z
       });
     }
   });
+
+function notificationToken({
+  OFFLINE_MODE,
+  INTERNAL_API_TOKEN,
+}: {
+  OFFLINE_MODE: boolean;
+  INTERNAL_API_TOKEN?: string;
+}) {
+  return OFFLINE_MODE ? undefined : INTERNAL_API_TOKEN;
+}
 
 export type Env = Record<string, string | undefined>;
 
@@ -103,9 +121,10 @@ export function loadConfig(env: Env) {
       secret: parsed.BETTER_AUTH_SECRET,
       url: parsed.BETTER_AUTH_URL,
     },
+    offline: parsed.OFFLINE_MODE,
     weather: { metNorwayContact: parsed.MET_NORWAY_CONTACT, meteoFranceApiKey: parsed.METEO_FRANCE_API_KEY },
     mail: { smtpUrl: parsed.SMTP_URL, from: parsed.MAIL_FROM },
-    notifications: { internalToken: parsed.INTERNAL_API_TOKEN, expoAccessToken: parsed.EXPO_ACCESS_TOKEN },
+    notifications: { internalToken: notificationToken(parsed), expoAccessToken: parsed.EXPO_ACCESS_TOKEN },
   };
 }
 
@@ -114,6 +133,7 @@ export type Config = ReturnType<typeof loadConfig>;
 const workerEnv = z.object({
   ...serverEnv.pick({ NODE_ENV: true, LOG_LEVEL: true }).shape,
   ...redisEnv.shape,
+  ...offlineEnv.shape,
   API_URL: z.url().default('http://api:3000'),
   INTERNAL_API_TOKEN: notificationEnv.shape.INTERNAL_API_TOKEN,
 });
@@ -123,6 +143,7 @@ export function loadWorkerConfig(env: Env) {
   return {
     server: { env: parsed.NODE_ENV, logLevel: parsed.LOG_LEVEL },
     redis: { url: parsed.REDIS_URL },
-    notifications: { apiUrl: parsed.API_URL, internalToken: parsed.INTERNAL_API_TOKEN },
+    offline: parsed.OFFLINE_MODE,
+    notifications: { apiUrl: parsed.API_URL, internalToken: notificationToken(parsed) },
   };
 }

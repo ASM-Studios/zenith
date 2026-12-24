@@ -36,7 +36,7 @@ Providers throw only the errors from `@zenith/core`, as described in [weather-pr
 
 ## NOAA SWPC
 
-`createSwpcProvider` (`apps/api/src/modules/space/swpc`) is the source in use. SWPC times without a zone are UTC.
+`createSwpcProvider` (`apps/api/src/modules/space/swpc`) is the source in use, unless `OFFLINE_MODE=true` replaces it with demo data (see [offline-mode.md](offline-mode.md)). SWPC times without a zone are UTC.
 
 | Data | Product | Notes |
 |---|---|---|

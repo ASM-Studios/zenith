@@ -8,6 +8,11 @@ describe('queueOptions', () => {
       prefix: 'zenith:bull',
     });
   });
+
+  it('keeps the jobs of another namespace apart', () => {
+    expect(queueOptions('redis://redis:6379', 'zenith:demo:').prefix).toBe('zenith:demo:bull');
+    expect(workerOptions('redis://redis:6379', 'zenith:demo:').prefix).toBe('zenith:demo:bull');
+  });
 });
 
 describe('workerOptions', () => {

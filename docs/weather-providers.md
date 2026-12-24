@@ -55,7 +55,7 @@ Every error extends `ProviderError` and carries the `providerId`. The API reads 
 
 `packages/weather` holds the providers and the stale logic, `packages/cache` the cache they store into, and `apps/api/src/modules/weather` serves them to the clients. It depends only on `WeatherProvider`, so a new source needs no change there.
 
-- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway, then Meteo-France vigilance when `METEO_FRANCE_API_KEY` is set, then MET Norway alerts, then MeteoAlarm (built in `apps/api/src/modules/weather/weather.providers.ts`). National alert sources come before the European ones.
+- **Registration.** `buildApp` takes `weatherProviders`, the list built at app start in `server.ts`. The order of the list is the default order of selection. Open-Meteo is registered first, so it is the default, then MET Norway, then Meteo-France vigilance when `METEO_FRANCE_API_KEY` is set, then MET Norway alerts, then MeteoAlarm (built in `apps/api/src/modules/weather/weather.providers.ts`). National alert sources come before the European ones. With `OFFLINE_MODE=true` the demo provider is the only one registered (see [offline-mode.md](offline-mode.md)).
 - **Selection.** For each request, the first provider for which `offersDataType` holds wins, trying first the `provider` query parameter, then the signed-in user's source preference for the data type (`sourcePreferences.current`, `sourcePreferences.airQuality`...), then their `sourcePreferences.weather`, then the registration order. An unknown or unfit preference is skipped.
 - **Cache.** Entries live in the Redis cache under `weather:<provider id>:<data type>:<latitude>:<longitude>`, the location rounded to 2 decimals (about 1 km); the provider is queried at that rounded location. A second request in the same cell inside the freshness TTL does not call the provider.
 - **Freshness.** `current` 10 min, `hourly` 30 min, `daily` 3 h, `airQuality` 1 h, `pollen` 3 h, `alerts` 5 min. Redis keeps each entry 24 h longer so it can be served stale.
@@ -107,7 +107,7 @@ A provider response that does not match the data schema counts as `invalid-respo
 
 ## Example provider
 
-`@zenith/core/testing` exports `createStubWeatherProvider`, a complete provider with fixed data. It is the reference implementation and the provider to use in tests and in demo mode. It is not exported from `@zenith/core`, so the web and mobile bundles never include it.
+`@zenith/core/testing` exports `createStubWeatherProvider`, a complete provider with fixed data. It is the reference implementation and the provider to use in tests. The demo stack uses another one, see [offline-mode.md](offline-mode.md). It is not exported from `@zenith/core`, so the web and mobile bundles never include it.
 
 ```ts
 import { createStubWeatherProvider } from '@zenith/core/testing';

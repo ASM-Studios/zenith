@@ -360,7 +360,7 @@
     },
     "aurora": {
       "title": "Aurora forecast",
-      "forecast": "Forecast for {{time}}, from the OVATION model.",
+      "forecast": "Forecast for {{time}}.",
       "scale": "Chance of an aurora overhead",
       "stops": {
         "noActivity": "Under 2 %: no activity, not drawn",
@@ -425,7 +425,7 @@
       "title": "Hourly aurora chances",
       "best": "Best sky: {{time}}, {{value}} % of the sky usable.",
       "noDarkHour": "No usable dark sky in the next 48 hours.",
-      "legend": "Tall bars show how much of the sky is usable once clouds, Sun, Moon and city lights are counted. The narrow bar is the aurora score, given only for the hours covered by the NOAA forecast.",
+      "legend": "Tall bars show how much of the sky is usable once clouds, Sun, Moon and city lights are counted. The narrow bar is the aurora score, given only for the hours covered by the aurora forecast.",
       "tableSummary": "Show the values hour by hour",
       "hour": "Hour",
       "visibility": "Sky usable",
