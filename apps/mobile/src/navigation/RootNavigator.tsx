@@ -3,6 +3,7 @@ import { SignInScreen } from '../auth/SignInScreen.tsx';
 import { SignUpScreen } from '../auth/SignUpScreen.tsx';
 import { EphemerisScreen } from '../features/ephemeris/EphemerisScreen.tsx';
 import { LocationSearchScreen } from '../features/location/LocationSearchScreen.tsx';
+import { SkyScreen } from '../features/sky/SkyScreen.tsx';
 import { ServerSettingsScreen } from '../settings/ServerSettingsScreen.tsx';
 import type { RootStackParamList } from './routes.ts';
 import { TabsNavigator } from './TabsNavigator.tsx';
@@ -22,6 +23,7 @@ export function RootNavigator() {
         })}
       />
       <Stack.Screen name="Ephemeris" component={EphemerisScreen} options={{ title: 'Ephemeris' }} />
+      <Stack.Screen name="Sky" component={SkyScreen} options={{ title: 'Sky map' }} />
       <Stack.Screen name="SignIn" component={SignInScreen} options={{ title: 'Sign in', presentation: 'modal' }} />
       <Stack.Screen
         name="SignUp"

@@ -6,6 +6,7 @@ export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
   LocationSearch: { mode: 'favorite' } | undefined;
   Ephemeris: undefined;
+  Sky: undefined;
   SignIn: undefined;
   SignUp: undefined;
   ServerSettings: undefined;

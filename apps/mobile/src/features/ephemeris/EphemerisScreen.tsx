@@ -1,26 +1,16 @@
 import { dayBounds, localDay, localMidnight, referenceInstant, skyOver, skySnapshot, timeZoneAt } from '@zenith/core';
 import type { SkyDay } from '@zenith/core';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { PrimaryButton } from '../../components/PrimaryButton.tsx';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
+import { useNow } from '../../time/useNow.tsx';
 import type { Place } from '../location/place.ts';
 import { usePlace } from '../location/PlaceProvider.tsx';
 import { ephemerisSections } from './ephemeris-rows.ts';
 import { EphemerisSectionView } from './EphemerisSectionView.tsx';
 import { SkyChart } from './SkyChart.tsx';
 import { shiftDay } from './shift-day.ts';
-
-const MINUTE_MS = 60_000;
-
-function useNow(): Date {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), MINUTE_MS);
-    return () => clearInterval(timer);
-  }, []);
-  return now;
-}
 
 function EphemerisBody({ place }: { place: Place }) {
   const theme = useTheme();
