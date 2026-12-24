@@ -10,7 +10,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Zenith uses your position to show the sky above you. It stays on your device."
+          "locationWhenInUsePermission": "Zenith uses your position to show the sky above you. It is sent to your Zenith server to compute forecasts."
         }
       ],
       "expo-secure-store"

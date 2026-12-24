@@ -14,6 +14,7 @@ const redis = createRedis(config.redis.url, logger);
 const app = buildApp({
   logger,
   cache: createCache(redis, { logger: logger.child({ module: 'cache' }) }),
+  legal: config.legal,
   weatherProviders: createWeatherProviders(config.weather),
   lightPollutionGrid: readLightPollutionGrid(),
   notifications: config.notifications.internalToken

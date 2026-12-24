@@ -1,4 +1,4 @@
-import type { LightPollutionGrid, WeatherProvider } from '@zenith/core';
+import type { LegalIdentity, LightPollutionGrid, WeatherProvider } from '@zenith/core';
 import Fastify from 'fastify';
 import type { Logger } from 'pino';
 import { accountExportRoutes } from './modules/account/account-export.routes.ts';
@@ -30,9 +30,17 @@ export interface AppDependencies {
   weatherProviders?: readonly WeatherProvider[];
   lightPollutionGrid?: LightPollutionGrid;
   notifications?: { internalToken: string; expo: ExpoClient };
+  legal?: LegalIdentity;
 }
 
-export function buildApp({ logger, cache, weatherProviders = [], lightPollutionGrid, notifications }: AppDependencies) {
+export function buildApp({
+  logger,
+  cache,
+  weatherProviders = [],
+  lightPollutionGrid,
+  notifications,
+  legal = {},
+}: AppDependencies) {
   const app = Fastify({ loggerInstance: logger });
   const weatherService = createWeatherService({
     cache,
@@ -44,7 +52,7 @@ export function buildApp({ logger, cache, weatherProviders = [], lightPollutionG
   app.setErrorHandler(handleError);
   app.decorate('cache', cache);
   app.get('/ping', async () => 'pong');
-  app.register(instanceRoutes);
+  app.register(instanceRoutes, { legal });
   app.register(authRoutes);
   app.register(cityRoutes);
   app.register(locationRoutes);

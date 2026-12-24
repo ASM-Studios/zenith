@@ -9,7 +9,7 @@ zenith/
 │   │   │   │   ├── auth/                 # user accounts (Better Auth)
 │   │   │   │   ├── favorites/            # favorite locations
 │   │   │   │   ├── cities/               # GeoNames city index and search
-│   │   │   │   ├── instance/             # instance identity and API contract version
+│   │   │   │   ├── instance/             # instance identity, API contract version and legal notices (LEGAL_* variables)
 │   │   │   │   └── notifications/        # rules, devices, push delivery
 │   │   │   ├── jobs/                     # scheduled jobs (BullMQ)
 │   │   │   ├── db/                       # Drizzle schema, migrations, demo seed
@@ -58,7 +58,7 @@ zenith/
 │       │   ├── aurora-index/             # hourly 0-100 aurora score (clouds, Sun, Moon, light pollution, OVATION)
 │       │   ├── constellations/           # visibility, sky map projection, data/ (star catalog, constellation lines)
 │       │   ├── types/                    # shared types (HourlyForecast…)
-│       │   ├── legal/                    # sources and libraries shown on the sources page (mirrors ATTRIBUTIONS.md)
+│       │   ├── legal/                    # legal texts, identity schema, sources and libraries shown by web and mobile (mirrors ATTRIBUTIONS.md)
 │       │   └── index.ts
 │       ├── package.json
 │       └── tsconfig.json

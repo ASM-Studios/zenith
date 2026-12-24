@@ -23,6 +23,7 @@ describe('loadConfig', () => {
         url: validEnv.BETTER_AUTH_URL,
       },
       weather: { metNorwayContact: 'https://github.com/ASM-Studios/zenith' },
+      legal: {},
       mail: { smtpUrl: validEnv.SMTP_URL, from: validEnv.MAIL_FROM },
       notifications: { internalToken: undefined, expoAccessToken: undefined },
     });
@@ -40,6 +41,12 @@ describe('loadConfig', () => {
     const config = loadConfig({ ...validEnv, MET_NORWAY_CONTACT: 'ops@example.org' });
 
     expect(config.weather.metNorwayContact).toBe('ops@example.org');
+  });
+
+  it('reads the legal identity of the instance from the LEGAL_ variables, leaving blank ones out', () => {
+    const env = { ...validEnv, LEGAL_PUBLISHER_NAME: ' Star Club ', LEGAL_HOST_NAME: '' };
+
+    expect(loadConfig(env).legal).toEqual({ publisherName: 'Star Club' });
   });
 
   it('reads the Meteo-France API key from METEO_FRANCE_API_KEY', () => {

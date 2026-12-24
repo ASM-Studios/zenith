@@ -1,3 +1,4 @@
+import { LegalIdentitySchema } from '@zenith/core';
 import { z } from 'zod';
 import { isSecureAuthUrl } from './https-policy.ts';
 
@@ -53,6 +54,16 @@ export const mailEnv = z.object({
   MAIL_FROM: z.string().min(3),
 });
 
+export const legalEnv = z.object({
+  LEGAL_PUBLISHER_NAME: z.string().optional(),
+  LEGAL_PUBLISHER_STATUS: z.string().optional(),
+  LEGAL_PUBLISHER_ADDRESS: z.string().optional(),
+  LEGAL_DIRECTOR: z.string().optional(),
+  LEGAL_CONTACT_EMAIL: z.string().optional(),
+  LEGAL_HOST_NAME: z.string().optional(),
+  LEGAL_HOST_ADDRESS: z.string().optional(),
+});
+
 const appEnv = z
   .object({
     ...serverEnv.shape,
@@ -62,6 +73,7 @@ const appEnv = z
     ...weatherEnv.shape,
     ...mailEnv.shape,
     ...notificationEnv.shape,
+    ...legalEnv.shape,
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production' && !isSecureAuthUrl(env.BETTER_AUTH_URL)) {
@@ -105,6 +117,15 @@ export function loadConfig(env: Env) {
     },
     weather: { metNorwayContact: parsed.MET_NORWAY_CONTACT, meteoFranceApiKey: parsed.METEO_FRANCE_API_KEY },
     mail: { smtpUrl: parsed.SMTP_URL, from: parsed.MAIL_FROM },
+    legal: LegalIdentitySchema.parse({
+      publisherName: parsed.LEGAL_PUBLISHER_NAME,
+      publisherStatus: parsed.LEGAL_PUBLISHER_STATUS,
+      publisherAddress: parsed.LEGAL_PUBLISHER_ADDRESS,
+      director: parsed.LEGAL_DIRECTOR,
+      contactEmail: parsed.LEGAL_CONTACT_EMAIL,
+      hostName: parsed.LEGAL_HOST_NAME,
+      hostAddress: parsed.LEGAL_HOST_ADDRESS,
+    }),
     notifications: { internalToken: parsed.INTERNAL_API_TOKEN, expoAccessToken: parsed.EXPO_ACCESS_TOKEN },
   };
 }

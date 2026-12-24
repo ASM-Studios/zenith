@@ -1,6 +1,6 @@
-import { zenithApiContractVersion } from '@zenith/core';
+import { zenithApiContractVersion, type LegalIdentity } from '@zenith/core';
 import type { FastifyPluginAsync } from 'fastify';
 
-export const instanceRoutes: FastifyPluginAsync = async (app) => {
-  app.get('/api/instance', async () => ({ service: 'zenith', apiVersion: zenithApiContractVersion }));
+export const instanceRoutes: FastifyPluginAsync<{ legal: LegalIdentity }> = async (app, { legal }) => {
+  app.get('/api/instance', async () => ({ service: 'zenith', apiVersion: zenithApiContractVersion, legal }));
 };
