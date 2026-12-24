@@ -1,14 +1,16 @@
+import {
+  ALERT_SEVERITIES,
+  inputOf,
+  isRuleKind,
+  isRuleSeverity,
+  newDraft,
+  type NotificationRuleInput,
+  type RuleDraft,
+  type RuleKind,
+} from '@zenith/core';
 import { type ReactNode, type SubmitEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  isRuleKind,
-  isSeverity,
-  type NotificationRuleInput,
-  type RuleKind,
-  severities,
-} from '../../api/notification-rules.ts';
 import type { Favorite } from '../../api/locations.ts';
-import { inputOf, newDraft, type RuleDraft } from './rule-draft.ts';
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -73,12 +75,12 @@ export function RuleForm({ initial, kinds, favorites, busy, onSubmit, onCancel }
             value={draft.minSeverity}
             onChange={(event) => {
               const { value } = event.target;
-              if (isSeverity(value)) {
+              if (isRuleSeverity(value)) {
                 change({ minSeverity: value });
               }
             }}
           >
-            {severities.map((severity) => (
+            {ALERT_SEVERITIES.map((severity) => (
               <option key={severity} value={severity}>
                 {t(`settings.rules.severities.${severity}`)}
               </option>

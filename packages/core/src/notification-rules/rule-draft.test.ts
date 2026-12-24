@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import type { NotificationRule } from '../../api/notification-rules.ts';
+import type { NotificationRule } from './notification-rule.ts';
 import { draftOf, inputOf, newDraft } from './rule-draft.ts';
 import type { RuleDraft } from './rule-draft.ts';
 
@@ -69,6 +69,10 @@ describe('rule draft', () => {
     });
   });
 
+  test('inputOf reads the decimal comma of a French keyboard', () => {
+    expect(inputOf({ ...kpDraft, threshold: '5,5' })).toMatchObject({ threshold: 5.5 });
+  });
+
   test('inputOf rejects a Kp threshold above 9', () => {
     expect(inputOf({ ...kpDraft, threshold: '9.5' })).toBeNull();
   });
@@ -89,6 +93,16 @@ describe('rule draft', () => {
   test('inputOf rejects a cooldown above 1440 minutes or a fractional one', () => {
     expect(inputOf({ ...kpDraft, cooldownMinutes: '1441' })).toBeNull();
     expect(inputOf({ ...kpDraft, cooldownMinutes: '30.5' })).toBeNull();
+  });
+
+  test('inputOf builds an indicator rule with its location', () => {
+    expect(inputOf({ ...indicatorDraft, locationId: ' l1 ' })).toEqual({
+      kind: 'indicator_at_least',
+      threshold: 70,
+      locationId: 'l1',
+      cooldownMinutes: 180,
+      enabled: true,
+    });
   });
 
   test('inputOf requires a location for an indicator rule', () => {
