@@ -1,8 +1,8 @@
+import type { NotificationRule } from '@zenith/core';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { Fetch } from './client.ts';
 import { ApiError } from './api-error.ts';
 import { createRule, fetchRules, removeRule, ruleErrorCode, updateRule } from './notification-rules.ts';
-import type { NotificationRule } from './notification-rules.ts';
 
 afterEach(() => {
   vi.unstubAllGlobals();

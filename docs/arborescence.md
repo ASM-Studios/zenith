@@ -57,6 +57,7 @@ zenith/
 │       │   ├── indicator/                # stargazing indicator
 │       │   ├── aurora-index/             # hourly 0-100 aurora score (clouds, Sun, Moon, light pollution, OVATION)
 │       │   ├── constellations/           # visibility, sky map projection, data/ (star catalog, constellation lines)
+│       │   ├── notification-rules/       # notification rule types, parsing and form validation
 │       │   ├── types/                    # shared types (HourlyForecast…)
 │       │   └── index.ts
 │       ├── package.json

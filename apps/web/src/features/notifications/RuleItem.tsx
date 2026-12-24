@@ -1,6 +1,6 @@
+import type { NotificationRule } from '@zenith/core';
 import { useTranslation } from 'react-i18next';
 import type { Favorite } from '../../api/locations.ts';
-import type { NotificationRule } from '../../api/notification-rules.ts';
 
 type Props = {
   rule: NotificationRule;

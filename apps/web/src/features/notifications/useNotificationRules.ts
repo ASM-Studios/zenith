@@ -1,13 +1,6 @@
+import type { NotificationRule, NotificationRuleInput } from '@zenith/core';
 import { useEffect, useState } from 'react';
-import {
-  createRule,
-  fetchRules,
-  type NotificationRule,
-  type NotificationRuleInput,
-  removeRule,
-  ruleErrorCode,
-  updateRule,
-} from '../../api/notification-rules.ts';
+import { createRule, fetchRules, removeRule, ruleErrorCode, updateRule } from '../../api/notification-rules.ts';
 
 export type RulesError = 'load' | 'limit' | 'save';
 

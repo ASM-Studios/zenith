@@ -1,10 +1,17 @@
+import {
+  draftOf,
+  inputOf,
+  newDraft,
+  type NotificationRule,
+  type NotificationRuleInput,
+  type RuleDraft,
+  ruleKinds,
+} from '@zenith/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type NotificationRule, type NotificationRuleInput, ruleKinds } from '../../api/notification-rules.ts';
 import { useFavorites } from '../locations/useFavorites.ts';
 import { RuleForm } from './RuleForm.tsx';
 import { RuleItem } from './RuleItem.tsx';
-import { draftOf, inputOf, newDraft, type RuleDraft } from './rule-draft.ts';
 import { useNotificationRules } from './useNotificationRules.ts';
 
 const errorKeys = {

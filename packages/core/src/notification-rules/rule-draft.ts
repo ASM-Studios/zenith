@@ -1,9 +1,10 @@
-import type { NotificationRule, NotificationRuleInput, RuleKind, Severity } from '../../api/notification-rules.ts';
+import type { AlertSeverity } from '../weather/alert.ts';
+import type { NotificationRule, NotificationRuleInput, RuleKind } from './notification-rule.ts';
 
 export type RuleDraft = {
   kind: RuleKind;
   threshold: string;
-  minSeverity: Severity;
+  minSeverity: AlertSeverity;
   locationId: string;
   cooldownMinutes: string;
   enabled: boolean;
@@ -38,7 +39,7 @@ export function draftOf(rule: NotificationRule): RuleDraft {
 }
 
 function parseNumber(text: string): number | undefined {
-  const trimmed = text.trim();
+  const trimmed = text.trim().replace(',', '.');
   if (trimmed === '') {
     return undefined;
   }
