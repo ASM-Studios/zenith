@@ -10,7 +10,7 @@ export interface MapSize {
   readonly height: number;
 }
 
-interface ScreenPoint {
+export interface ScreenPoint {
   readonly x: number;
   readonly y: number;
 }

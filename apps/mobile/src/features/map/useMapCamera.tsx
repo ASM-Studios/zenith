@@ -5,6 +5,7 @@ import { cameraFor, moveCamera, zoomCamera, type MapCamera } from './map-camera.
 
 export interface MapControls {
   camera: MapCamera;
+  setCamera: (camera: MapCamera) => void;
   move: (dx: number, dy: number) => void;
   zoom: (steps: number) => void;
   recenter: () => void;
@@ -22,6 +23,7 @@ export function useMapCamera(place: Place | null): MapControls {
 
   return {
     camera,
+    setCamera,
     move: (dx, dy) => setCamera(moveCamera(camera, dx, dy)),
     zoom: (steps) => setCamera(zoomCamera(camera, steps)),
     recenter: () => setCamera(cameraFor(place)),

@@ -21,7 +21,7 @@ interface WeatherMapProps {
 const MARKER_SIZE = 20;
 
 export function WeatherMap({ place, controls, onHealth }: WeatherMapProps) {
-  const { camera, zoom } = controls;
+  const { camera, setCamera, zoom } = controls;
   const theme = useTheme();
   const [size, setSize] = useState<MapSize>({ width: 0, height: 0 });
 
@@ -31,7 +31,13 @@ export function WeatherMap({ place, controls, onHealth }: WeatherMapProps) {
   return (
     <View style={styles.frame}>
       <View style={[styles.map, { backgroundColor: theme.border }]}>
-        <MapSurface label={mapLabel(place?.name ?? null, camera)} onSize={setSize}>
+        <MapSurface
+          label={mapLabel(place?.name ?? null, camera)}
+          camera={camera}
+          size={size}
+          onCamera={setCamera}
+          onSize={setSize}
+        >
           <TileLayer source={BASE_MAP.tileUrl} tiles={baseTiles} onSettled={onHealth} />
           {marker === null ? null : (
             <View style={[styles.marker, { left: marker.x - MARKER_SIZE / 2, top: marker.y - MARKER_SIZE / 2 }]} />
