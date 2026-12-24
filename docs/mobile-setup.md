@@ -106,7 +106,7 @@ The devenv `android` profile is the Linux path. It is tested on Ubuntu and Fedor
 | `Xcode was not found` or `Only the Command Line Tools are selected` | Install Xcode from the App Store, then run `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`. |
 | `Xcode is not set up yet`            | Run `sudo xcodebuild -runFirstLaunch` (it needs an admin password).                                  |
 | `No iPhone simulator found`          | Run `xcodebuild -downloadPlatform iOS`, or download the iOS platform in Xcode, Settings, Components. |
-| The app starts but shows API errors  | Start the stack (port 8080) or set the server in Account, Server. A release build needs https.      |
+| The app starts but shows API errors  | Start the stack (port 8080) or set the server in Account, Server. A release build needs https, see [Android release](android-release.md). |
 | The iOS app shows API errors         | Start the stack (port 8080). `localhost` is the Mac, so the stack must run on this machine.         |
 | Metro serves a stale bundle          | `npm run dev:mobile -- --clear`.                                                                     |
 
