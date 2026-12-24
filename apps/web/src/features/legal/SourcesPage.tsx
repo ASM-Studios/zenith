@@ -1,5 +1,5 @@
+import { dataSources, softwareLibraries } from '@zenith/core';
 import { useTranslation } from 'react-i18next';
-import { dataSources } from './data-sources.ts';
 
 export function SourcesPage() {
   const { t } = useTranslation();
@@ -17,16 +17,38 @@ export function SourcesPage() {
           <dl className="legal-page__facts">
             <dt>{t('sources.license')}</dt>
             <dd>
-              <a href={source.licenseUrl} rel="noreferrer">
-                {source.license}
-              </a>
+              {source.licenseUrl ? (
+                <a href={source.licenseUrl} rel="noreferrer">
+                  {source.license}
+                </a>
+              ) : (
+                source.license
+              )}
             </dd>
             <dt>{t('sources.attribution')}</dt>
-            <dd>{source.attribution}</dd>
+            <dd lang="en">{source.attribution}</dd>
           </dl>
+          {source.notices?.map((notice) => (
+            <p key={notice} lang="en">
+              {notice}
+            </p>
+          ))}
         </section>
       ))}
-      <p>{t('sources.more')}</p>
+      <section>
+        <h2>{t('sources.software')}</h2>
+        <ul lang="en">
+          {softwareLibraries.map((library) => (
+            <li key={library.name}>
+              <a href={library.url} rel="noreferrer">
+                {library.name}
+              </a>
+              {` (${library.license}): ${library.use}`}
+            </li>
+          ))}
+        </ul>
+        <p>{t('sources.softwareNote')}</p>
+      </section>
     </article>
   );
 }

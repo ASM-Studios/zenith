@@ -1,8 +1,8 @@
+import { dataSources } from '@zenith/core';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { renderRoute } from '../../test/render-route.tsx';
 import { json, stubApi } from '../../test/stub-api.ts';
-import { dataSources } from './data-sources.ts';
 
 beforeEach(() => {
   stubApi({ '/api/auth/get-session': json(200, null) });
@@ -42,6 +42,9 @@ describe('legal pages', () => {
     await heading();
     for (const source of dataSources) {
       expect(screen.getByRole('link', { name: source.name }).getAttribute('href')).toBe(source.url);
+      for (const notice of source.notices ?? []) {
+        expect(screen.getByText(notice)).toBeTruthy();
+      }
     }
   });
 

@@ -1,6 +1,12 @@
 import type { IndicatorHour } from '@zenith/core';
 import { describe, expect, it } from 'vitest';
-import { indicatorBars, indicatorLabel, indicatorRows, indicatorSummary } from './indicator-content.ts';
+import {
+  indicatorBars,
+  indicatorCredits,
+  indicatorLabel,
+  indicatorRows,
+  indicatorSummary,
+} from './indicator-content.ts';
 
 const hours: IndicatorHour[] = [
   { time: '2026-12-08T20:00:00.000Z', visibilityPercent: 0, auroraScore: null },
@@ -46,5 +52,14 @@ describe('indicatorLabel', () => {
 
     expect(label.startsWith('Hourly aurora chances. Best sky: ')).toBe(true);
     expect(label).toContain('The narrow bar is the aurora score');
+  });
+});
+
+describe('indicatorCredits', () => {
+  it('credits the weather source, the aurora source and the light pollution data', () => {
+    const credits = indicatorCredits('Open-Meteo', 'NOAA SWPC');
+
+    expect(credits.slice(0, 2)).toEqual(['Source: Open-Meteo', 'Aurora: NOAA SWPC']);
+    expect(credits[2]).toContain('Earth Observation Group');
   });
 });

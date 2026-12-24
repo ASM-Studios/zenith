@@ -5,6 +5,7 @@ import type { Place } from '../location/place.ts';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import {
   indicatorBars,
+  indicatorCredits,
   indicatorLabel,
   indicatorLegend,
   indicatorRows,
@@ -35,14 +36,14 @@ export function IndicatorChart({ place }: { place: Pick<Place, 'latitude' | 'lon
       ) : null}
       {state.kind === 'ready' ? (
         <View style={styles.body}>
-          <Text style={{ color: theme.text }}>{indicatorSummary(state.reading.data)}</Text>
+          <Text style={{ color: theme.text }}>{indicatorSummary(state.reading.data.hours)}</Text>
           <View
             accessible
             accessibilityRole="image"
-            accessibilityLabel={indicatorLabel(state.reading.data)}
+            accessibilityLabel={indicatorLabel(state.reading.data.hours)}
             style={[styles.chart, { borderColor: theme.border }]}
           >
-            {indicatorBars(state.reading.data).map((bar) => (
+            {indicatorBars(state.reading.data.hours).map((bar) => (
               <View key={bar.time} style={styles.column}>
                 <View
                   style={[
@@ -72,7 +73,7 @@ export function IndicatorChart({ place }: { place: Pick<Place, 'latitude' | 'lon
             </Text>
           </Pressable>
           {showRows
-            ? indicatorRows(state.reading.data).map((row) => (
+            ? indicatorRows(state.reading.data.hours).map((row) => (
                 <Text key={row} style={[styles.note, { color: theme.text }]}>
                   {row}
                 </Text>
@@ -81,7 +82,11 @@ export function IndicatorChart({ place }: { place: Pick<Place, 'latitude' | 'lon
           {state.reading.status === 'stale' ? (
             <Text style={[styles.note, { color: theme.mutedText }]}>This reading is out of date.</Text>
           ) : null}
-          <Text style={[styles.note, { color: theme.mutedText }]}>{`Source: ${state.reading.attributionName}`}</Text>
+          {indicatorCredits(state.reading.attributionName, state.reading.data.spaceAttributionName).map((credit) => (
+            <Text key={credit} style={[styles.note, { color: theme.mutedText }]}>
+              {credit}
+            </Text>
+          ))}
         </View>
       ) : null}
     </View>

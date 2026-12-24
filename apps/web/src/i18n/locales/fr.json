@@ -163,7 +163,8 @@
       "results": "Villes trouvées",
       "loading": "Recherche...",
       "empty": "Aucune ville trouvée.",
-      "error": "La recherche de ville a échoué, réessayez."
+      "error": "La recherche de ville a échoué, réessayez.",
+      "credit": "Données des villes : GeoNames, CC BY 4.0"
     },
     "picker": {
       "label": "Lieu",
@@ -348,7 +349,8 @@
       "hideAll": "Tout masquer",
       "onMap": "Carte",
       "showOnMap": "Afficher {{name}} sur la carte"
-    }
+    },
+    "credit": "Étoiles : Yale Bright Star Catalogue. Tracés des constellations : Dominic Ford (dcf21), CC BY 4.0, modifiés."
   },
   "space": {
     "title": "Météo spatiale",
@@ -356,7 +358,8 @@
       "label": "Globe terrestre",
       "hint": "Faites glisser pour tourner le globe, faites défiler ou pincez pour zoomer. Quand le globe a le focus, les flèches le tournent et les touches + et - zooment.",
       "unsupported": "Ce navigateur ne peut pas dessiner le globe 3D car WebGL n’est pas disponible.",
-      "labelWithAurora": "Globe terrestre avec la prévision d’aurores pour {{time}}"
+      "labelWithAurora": "Globe terrestre avec la prévision d’aurores pour {{time}}",
+      "credit": "Contours des terres : Natural Earth."
     },
     "aurora": {
       "title": "Prévision d’aurores",
@@ -431,7 +434,8 @@
       "visibility": "Ciel exploitable",
       "score": "Score d'aurore",
       "percent": "{{value}} %",
-      "noLocation": "Choisissez un lieu pour voir ses chances d'aurore heure par heure."
+      "noLocation": "Choisissez un lieu pour voir ses chances d'aurore heure par heure.",
+      "lightPollution": "Pollution lumineuse : Earth Observation Group, Colorado School of Mines (CC BY 4.0), modifiée. Modèle de halo : Duriscoe et al. (2018)."
     }
   }
 }

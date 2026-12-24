@@ -30,6 +30,7 @@ export function SkyPage() {
       <h1>{t('sky.title', { name })}</h1>
       <FavoritePicker favorites={favorites} location={location} />
       <SkyView location={location} now={now} />
+      <p className="weather-attribution">{t('sky.credit')}</p>
     </div>
   );
 }

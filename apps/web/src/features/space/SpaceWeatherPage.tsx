@@ -24,6 +24,7 @@ export function SpaceWeatherPage() {
     <div className="weather-page space-page">
       <h1>{t('space.title')}</h1>
       <EarthGlobe overlay={overlay} label={label} />
+      <p className="weather-attribution">{t('space.globe.credit')}</p>
       <AuroraLegend state={aurora} />
       <HourlyAuroraSection />
       <KpPanel />

@@ -58,6 +58,7 @@ zenith/
 │       │   ├── aurora-index/             # hourly 0-100 aurora score (clouds, Sun, Moon, light pollution, OVATION)
 │       │   ├── constellations/           # visibility, sky map projection, data/ (star catalog, constellation lines)
 │       │   ├── types/                    # shared types (HourlyForecast…)
+│       │   ├── legal/                    # sources and libraries shown on the sources page (mirrors ATTRIBUTIONS.md)
 │       │   └── index.ts
 │       ├── package.json
 │       └── tsconfig.json

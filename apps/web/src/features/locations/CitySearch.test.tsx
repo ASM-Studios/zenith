@@ -46,6 +46,12 @@ describe('city search', () => {
     expect(screen.getByText('Quebec, Canada')).toBeTruthy();
   });
 
+  test('it credits GeoNames for the city data', () => {
+    renderSearch();
+
+    expect(screen.getByText('City data: GeoNames, CC BY 4.0')).toBeTruthy();
+  });
+
   test('it does not search below two characters', async () => {
     const fetch = stubApi({});
     renderSearch();

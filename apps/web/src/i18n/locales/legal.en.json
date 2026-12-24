@@ -63,6 +63,7 @@
     "intro": "Zenith combines open data. Each source keeps its license, and each data screen credits the source it shows.",
     "license": "License",
     "attribution": "Attribution",
-    "more": "The full list, including the star catalog, constellation lines and light pollution data, is in the ATTRIBUTIONS file of the source code."
+    "software": "Software",
+    "softwareNote": "Other dependencies keep the licenses of their packages."
   }
 }
