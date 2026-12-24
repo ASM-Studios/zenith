@@ -1,4 +1,4 @@
-import type { SkyMap } from '@zenith/core';
+import type { SkyMap } from '../constellations/sky-map.ts';
 
 export const skyMapFixture: SkyMap = {
   stars: [

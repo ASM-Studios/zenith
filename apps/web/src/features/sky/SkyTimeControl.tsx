@@ -1,6 +1,6 @@
+import { fromLocalInputValue, toLocalInputValue } from '@zenith/core';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { fromLocalInputValue, toLocalInputValue } from './sky-instant.ts';
 
 const HOUR_MS = 3_600_000;
 

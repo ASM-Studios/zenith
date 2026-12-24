@@ -1,9 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { orionVisibility } from '@zenith/core/testing';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
 import { ConstellationRow } from './ConstellationRow.tsx';
-import { orionVisibility } from './constellation-visibility-fixture.ts';
 
 afterEach(cleanup);
 

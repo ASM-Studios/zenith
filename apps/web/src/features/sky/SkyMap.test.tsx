@@ -1,11 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { SkyMap as SkyMapData } from '@zenith/core';
+import { linesByConstellation, type SkyMap as SkyMapData } from '@zenith/core';
+import { skyMapFixture, skyMapWithoutMoon } from '@zenith/core/testing';
 import { I18nextProvider } from 'react-i18next';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { i18nFor } from '../../i18n/i18n.ts';
-import { linesByConstellation } from './constellation-lines.ts';
 import { SkyMap } from './SkyMap.tsx';
-import { skyMapFixture, skyMapWithoutMoon } from './sky-map-fixture.ts';
 
 afterEach(cleanup);
 

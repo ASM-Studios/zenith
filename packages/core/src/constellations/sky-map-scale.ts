@@ -1,4 +1,4 @@
-import type { SkyPoint } from '@zenith/core';
+import type { SkyPoint } from './stereographic.ts';
 
 export const SKY_MAP_VIEW = { size: 400, center: 200, radius: 180 } as const;
 

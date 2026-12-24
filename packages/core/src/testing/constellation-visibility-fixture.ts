@@ -1,4 +1,4 @@
-import type { ConstellationVisibility } from '@zenith/core';
+import type { ConstellationVisibility } from '../constellations/visibility.ts';
 
 export const orionVisibility: ConstellationVisibility = {
   constellation: 'Ori',

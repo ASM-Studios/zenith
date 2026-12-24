@@ -1,13 +1,13 @@
-import type { ConstellationVisibility } from '@zenith/core';
+import type { ConstellationVisibility } from './visibility.ts';
 
-export type Selection = { highlighted: string | null; instant?: Date };
+export type ConstellationSelection = { highlighted: string | null; instant?: Date };
 
 export function selectConstellation(input: {
   constellation: string;
   highlighted: string | null;
   onMap: ReadonlySet<string>;
   visibilities: readonly ConstellationVisibility[];
-}): Selection {
+}): ConstellationSelection {
   const { constellation, highlighted, onMap, visibilities } = input;
   const toggled = { highlighted: highlighted === constellation ? null : constellation };
   const visibility = visibilities.find((entry) => entry.constellation === constellation);
