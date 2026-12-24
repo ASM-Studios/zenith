@@ -1,11 +1,10 @@
-import { auroraLegendStops } from '@zenith/core';
+import { auroraLegendStops, auroraPeaks } from '@zenith/core';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ReadingState } from '../weather/reading-state.ts';
 import { WeatherSection } from '../weather/WeatherSection.tsx';
 import { formatTime } from '../weather/weather-format.ts';
 import type { AuroraOval } from './aurora-oval.ts';
-import { auroraPeaks } from './aurora-peaks.ts';
 
 function AuroraScale() {
   const { t } = useTranslation();

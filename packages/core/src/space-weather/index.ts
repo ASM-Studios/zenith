@@ -1,4 +1,5 @@
 export * from './aurora-grid.ts';
+export * from './aurora-peaks.ts';
 export * from './aurora-raster.ts';
 export * from './aurora-sample.ts';
 export * from './aurora-scale.ts';

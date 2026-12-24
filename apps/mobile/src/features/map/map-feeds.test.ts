@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadCloudTime, loadRadarFrames } from './map-feeds.ts';
+import { loadAuroraOval, loadCloudTime, loadPlaceAurora, loadRadarFrames } from './map-feeds.ts';
 
 const USER_AGENT = expect.stringMatching(/^Zenith\/\d+\.\d+\.\d+ \(\+https:\/\/github\.com\/ASM-Studios\/zenith\)$/);
 
@@ -12,6 +12,24 @@ function answerWith(response: Response) {
   const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(async () => response);
   vi.stubGlobal('fetch', fetch);
   return fetch;
+}
+
+function apiAnswering(data: unknown) {
+  const asked: string[] = [];
+  const attribution = {
+    name: 'NOAA SWPC',
+    url: 'https://www.swpc.noaa.gov',
+    licence: 'Public domain',
+    licenceUrl: 'https://www.weather.gov/disclaimer',
+  };
+  const body = { data, provider: { id: 'noaa', attribution }, updatedAt: '2026-12-24T10:00:00.000Z', status: 'fresh' };
+  return {
+    asked,
+    get: async <T>(path: string, parse: (data: unknown) => T) => {
+      asked.push(path);
+      return parse(body);
+    },
+  };
 }
 
 describe('loadRadarFrames', () => {
@@ -50,5 +68,21 @@ describe('loadCloudTime', () => {
   it('reads the time of the latest satellite image', async () => {
     answerWith(new Response('<Dimension name="time" default="2026-12-24T10:00:00Z">x</Dimension>'));
     expect(await loadCloudTime()).toBe('2026-12-24T10:00:00Z');
+  });
+});
+
+describe('aurora feeds', () => {
+  const forecastTime = '2026-12-24T10:30:00.000Z';
+
+  it('reads the oval, even with no active point', async () => {
+    const api = apiAnswering({ forecastTime, points: [] });
+    expect((await loadAuroraOval(api)).data).toEqual({ forecastTime, points: [] });
+    expect(api.asked).toEqual(['/api/space-weather/aurora/oval']);
+  });
+
+  it('reads the chance at the coordinates of the place', async () => {
+    const api = apiAnswering({ forecastTime, probabilityPercent: 12 });
+    expect((await loadPlaceAurora(api, { latitude: 69.6, longitude: 18.9 })).data.probabilityPercent).toBe(12);
+    expect(api.asked).toEqual(['/api/space-weather/aurora/probability?latitude=69.6&longitude=18.9']);
   });
 });
