@@ -22,9 +22,41 @@ Each command below starts the Expo dev server (Metro, port 8081) and opens the a
 
 The server is the web entry point: it serves the web app and forwards `/api` to the API, and the verification link mailed at sign-up opens its `/en/verify-email` page. Start the stack first (`docker compose up -d`): the web app listens on port 8080. For hot reload use `docker compose -f docker-compose.dev.yml up`, which serves the web app on the same port 8080. `npm run dev` binds to the host loopback only, so the emulator cannot reach it.
 
-Change the server on the device in Account, Server. The URL is an origin (`https://zenith.example`, no path), it is kept on the device, and changing it signs you out. Before switching, the app calls `GET /api/instance` on the new server, which answers `{ "service": "zenith", "apiVersion": <n> }`. It refuses a server that does not answer within 5 seconds, that is not Zenith, that is a Zenith server too old to have this route, or whose `apiVersion` differs from `zenithApiContractVersion` in `packages/core`. Bump that constant only on a breaking API change, since every installed app then refuses servers on the other version. Returning to the default server is never checked, so the fallback always works. Account and Server show the server in use. Accounts and synced favorites live on that server: switching signs you out and removes the synced favorites from the device, and favorites saved while signed out go to the next account you sign in to. The app has no push notifications yet. When they come, the device will register with the server in use and that server will send them, so a self-hosted instance needs its own push credentials and a switch means registering again. `EXPO_PUBLIC_API_URL` replaces the default of the build; it must be a web entry point origin, not the API on port 3000, because the verification link is built from it. The server must list its own web origin in `BETTER_AUTH_TRUSTED_ORIGINS`, or sign-up and sign-in answer "This server does not trust the server URL set in the app.". An existing `.env` is never rewritten, so add `http://10.0.2.2:8080` to it and run `docker compose up -d` again.
+Change the server on the device in Account, Server. The URL is an origin (`https://zenith.example`, no path), it is kept on the device, and changing it signs you out. Before switching, the app calls `GET /api/instance` on the new server, which answers `{ "service": "zenith", "apiVersion": <n> }`. It refuses a server that does not answer within 5 seconds, that is not Zenith, that is a Zenith server too old to have this route, or whose `apiVersion` differs from `zenithApiContractVersion` in `packages/core`. Bump that constant only on a breaking API change, since every installed app then refuses servers on the other version. Returning to the default server is never checked, so the fallback always works. Account and Server show the server in use. Accounts and synced favorites live on that server: switching signs you out and removes the synced favorites from the device, and favorites saved while signed out go to the next account you sign in to. The device is registered for push notifications on the server in use, and switching removes it from there (see [Push notifications](#push-notifications)). `EXPO_PUBLIC_API_URL` replaces the default of the build; it must be a web entry point origin, not the API on port 3000, because the verification link is built from it. The server must list its own web origin in `BETTER_AUTH_TRUSTED_ORIGINS`, or sign-up and sign-in answer "This server does not trust the server URL set in the app.". An existing `.env` is never rewritten, so add `http://10.0.2.2:8080` to it and run `docker compose up -d` again.
 
 To finish a sign-up on the emulator, open the mail catcher (`http://10.0.2.2:8025`, started by `npm run dev:all`) in the emulator browser (a link to `10.0.2.2` only resolves inside the emulator), follow the mailed link, then sign in.
+
+## Push notifications
+
+The app asks for the notification permission only when the user taps Account, Notifications, Turn on notifications.
+
+### Set up a build that receives them
+
+The repository holds no Expo account, so push stays off until someone does this once:
+
+1. Create an Expo account, then run `npx eas-cli init` in `apps/mobile`. It writes the project id to `expo.extra.eas.projectId` in `app.json`. Without it the screen says "Push notifications are not configured on this build".
+2. Android: create a Firebase project with an app named `org.zenith.mobile`, set the path of its `google-services.json` in `expo.android.googleServicesFile`, and upload an FCM V1 service account key with `npx eas-cli credentials` ([guide](https://docs.expo.dev/push-notifications/fcm-credentials/)). The service account key is a secret: never commit it.
+3. iOS: set `expo.ios.bundleIdentifier` and let `npx eas-cli credentials` create the APNs key. It needs a paid Apple Developer account.
+4. Make a development or release build (`npx eas-cli build`). Expo Go on Android cannot receive remote notifications since SDK 53, and the screen says so.
+
+The push credentials belong to the build of the app, not to the server: every Zenith server the app registers with can send to it through Expo. If enhanced push security is turned on in the Expo project, the server also needs its access token in `EXPO_ACCESS_TOKEN`.
+
+Android shows the notifications in the channel `alerts`, which `app.json` names as the default channel and `push.ts` creates.
+
+### What the device does with its push token
+
+| Moment | Effect |
+| ------ | ------ |
+| Turn on, then permission granted | The app gets an Expo push token and sends it to the server with the platform |
+| Sign-in or app start, when the user had turned notifications on | The token is sent again, without a prompt |
+| The system changes the token | The new token replaces the old one on the server |
+| Turn off, sign-out, change of server, or permission withdrawn in the phone settings | The token is deleted from the server and from the device |
+
+The token and the choice are kept in the secure storage of the phone. The app never shows or logs the token. If the server cannot be reached, sign-out goes on after 5 seconds at most and the app asks the system to stop the pushes of this device. That request also needs the network on Android, so a sign-out made offline can leave the device registered on that server. Turning notifications on again moves the token on the same server only. After a change of server, sign in to the old one and turn notifications off, or delete the account there.
+
+### Tapping a notification
+
+The tap opens Space for the Kp and indicator rules and Home for the weather warnings, whether the app was open, in the background or closed. The app reads the rule kind from the `kind` field of the notification data. The API does not send it yet, so every notification opens Space for now.
 
 ## Tooling
 

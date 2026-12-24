@@ -16,8 +16,9 @@ export function AccountScreen() {
   const { serverUrl } = useServer();
   const theme = useTheme();
 
-  const serverEntry = (
+  const sharedEntries = (
     <>
+      <PrimaryButton label="Notifications" onPress={() => navigation.navigate('Notifications')} />
       <PrimaryButton label="Server" onPress={() => navigation.navigate('ServerSettings')} />
       <Text style={[styles.server, { color: theme.mutedText }]}>Server: {serverUrl}</Text>
     </>
@@ -25,7 +26,7 @@ export function AccountScreen() {
   if (state.status === 'loading') {
     return (
       <Screen title="Account" caption="Checking your account">
-        <View style={styles.actions}>{serverEntry}</View>
+        <View style={styles.actions}>{sharedEntries}</View>
       </Screen>
     );
   }
@@ -34,7 +35,7 @@ export function AccountScreen() {
       <Screen title="Account" caption={`${state.user.name}, ${state.user.email}`}>
         <View style={styles.actions}>
           <PrimaryButton label="Sign out" onPress={() => void signOut()} />
-          {serverEntry}
+          {sharedEntries}
         </View>
       </Screen>
     );
@@ -44,7 +45,7 @@ export function AccountScreen() {
       <View style={styles.actions}>
         <PrimaryButton label="Sign in" onPress={() => navigation.navigate('SignIn')} />
         <PrimaryButton label="Create an account" onPress={() => navigation.navigate('SignUp')} />
-        {serverEntry}
+        {sharedEntries}
       </View>
     </Screen>
   );

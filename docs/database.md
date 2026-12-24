@@ -80,7 +80,7 @@ A check constraint fixes which columns each kind fills: a Kp rule has a threshol
 
 The `notification_device` table (`apps/api/src/db/schema/notification-devices.ts`) holds the Expo push tokens of a user's devices. Columns: `id`, `user_id` (cascade on user delete), `expo_push_token` (unique), `platform` (`ios` or `android`), `created_at` and `updated_at`.
 
-The token is unique across users. Registering a token already held by another account moves it to the account that registers it last.
+The token is unique across users. Registering a token already held by another account moves it to the account that registers it last. A row holds personal data: it identifies one phone, and Expo, then Apple (APNs) or Google (FCM), receive the token with the text of each notification. The mobile app creates the row when the user turns notifications on and deletes it at opt-out and sign-out. The API deletes it when Expo reports the device as no longer registered.
 
 ## City index (GeoNames)
 
