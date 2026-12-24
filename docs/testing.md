@@ -1,6 +1,6 @@
 # Testing
 
-`npm test` runs Vitest across the workspaces and works fully offline. `npm run check` adds lint, format, coverage and build.
+`npm test` runs Vitest across the workspaces without reaching external APIs. The [database tests](#database-tests) need Docker. `npm run check` adds lint, format, coverage and build.
 
 ## Mocking external APIs
 

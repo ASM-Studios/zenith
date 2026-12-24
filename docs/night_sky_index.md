@@ -2,6 +2,8 @@
 
 Hourly score from 0 to 100 for astronomical observation at one site. It is the product of a clear-sky factor and the residual darkness of the sky. References are in [literature_references.md](literature_references.md).
 
+Status: not implemented yet. The apps compute the [aurora index](aurora_index.md) only.
+
 ## Inputs
 
 | Symbol | Meaning | Range | Source |
@@ -87,7 +89,7 @@ B_urban = ALR / (1 + ALR)
 
 `ALR` is artificial all-sky luminance divided by the natural reference of 250 μcd/m². The constant 562.72 was fit by linear regression on 24 NPS field sites in the western United States. Absolute ALR may shift ±30 % in Europe due to different aerosol and spectral conditions; site ranking within a region remains reliable.
 
-The ratio is precomputed from the annual masked VNL grid (CC BY 4.0, EOG), each pixel weighted by its ground area, and read locally (see [light-pollution.md](light-pollution.md)). EOG attribution is shown on the Sources screen.
+The ratio is precomputed from the annual masked VNL grid (CC BY 4.0, EOG), each pixel weighted by its ground area, and read locally (see [light-pollution.md](light-pollution.md)). EOG is credited in [ATTRIBUTIONS.md](../ATTRIBUTIONS.md), which the web Sources page refers to.
 
 ## Score
 

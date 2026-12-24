@@ -1,6 +1,6 @@
 # Zenith
 
-Zenith tells you when and where the sky is worth watching. It combines terrestrial weather, space weather and light pollution into two hourly scores from 0 to 100: the **aurora index** and the **night-sky index**.
+Zenith tells you when and where the sky is worth watching. It combines terrestrial weather, space weather and light pollution into an hourly **aurora score** from 0 to 100, on the web and on mobile.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/ASM-Studios/zenith/ci.yml?branch=dev&style=flat-square&label=CI)](https://github.com/ASM-Studios/zenith/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/codecov/c/github/ASM-Studios/zenith?style=flat-square&label=coverage)](https://codecov.io/gh/ASM-Studios/zenith)
@@ -13,19 +13,14 @@ Zenith tells you when and where the sky is worth watching. It combines terrestri
 
 ## Features
 
-Available:
+- Weather: current conditions, 48 h and 7 day forecasts, choice of source (web)
+- Space weather: Kp, solar wind, flares, auroral power, aurora forecast
+- Hourly usable sky and aurora score, light pollution included
+- Sun and Moon times; sky map and constellations (web)
+- Favorite places, and an optional account with data export and deletion
+- Notification rules (the apps receive no push notification yet)
 
-- Account authentication API (Better Auth, Argon2 password hashing)
-- Scheduled jobs worker (BullMQ on Redis)
-- Documented aurora and night-sky index methodology
-
-Planned:
-
-- Terrestrial weather with cloud cover per layer
-- Space weather: Kp, OVATION aurora probability, solar wind, solar flares
-- Light pollution from VIIRS night-time radiance
-- Hourly aurora and night-sky indexes per location
-- Favorite locations and notifications
+See the [user guide](docs/user-guide.md) and the [architecture](docs/architecture.md).
 
 ## Stack
 
@@ -33,6 +28,7 @@ Planned:
 | --- | --- |
 | Language | TypeScript, Node.js 24 |
 | Web | React, Vite |
+| Mobile | Expo, React Native |
 | API | Fastify, Zod, Better Auth |
 | Data | PostgreSQL, Drizzle ORM, Redis |
 | Jobs | BullMQ worker |
@@ -45,10 +41,13 @@ Planned:
 | --- | --- |
 | `apps/api` | HTTP API and scheduled-jobs worker |
 | `apps/web` | Web app (React, Vite) |
+| `apps/mobile` | Mobile app (Expo, React Native) |
 | `packages/core` | Pure shared logic and types |
-| `docs` | Index methodology, database, references |
+| `packages/cache` | Cache used by the API and the web app |
+| `packages/weather` | Weather providers used by the API and the web app |
+| `docs` | User and technical documentation |
 
-The full target tree is in [docs/arborescence.md](docs/arborescence.md).
+The full tree is in [docs/arborescence.md](docs/arborescence.md).
 
 ## Data sources and licences
 
@@ -62,13 +61,21 @@ Prerequisites: [Docker](https://docs.docker.com/get-docker/) with the Compose pl
 cp .env.example .env
 ```
 
-Fill every empty value announced by `# openssl rand -hex 32` (database and Redis passwords, `PASSWORD_PEPPER`, `BETTER_AUTH_SECRET`) with that command, or run `python3 .claude/scripts/env_file.py` instead of `cp` to generate them; the stack refuses to start without them. `SMTP_URL` and `MAIL_FROM` point to an SMTP server (Mailpit locally, a provider relay in production), where sign-up sends its verification link. Then:
+Fill every empty value announced by `# openssl rand -hex 32` (database and Redis passwords, `PASSWORD_PEPPER`, `BETTER_AUTH_SECRET`) with that command, or run `python3 .claude/scripts/env_file.py` instead of `cp` to generate them; the stack refuses to start without them. `SMTP_URL` and `MAIL_FROM` point to the SMTP server that sends the sign-up verification link. `docker-compose.yml` has no mail server, and the `localhost:1025` of `.env.example` is not reachable from its containers: set a real relay, or use the dev stack below, which includes Mailpit. `INTERNAL_API_TOKEN` (same command) is optional and enables the notification job. Then:
 
 ```sh
 docker compose up -d --build
 ```
 
 The web app is served on `http://localhost:8080` and the API listens on `http://localhost:3000`. Rebuild after every code change. Stop with `docker compose down` (add `-v` to wipe the database).
+
+The city search is empty until you load the city list once (it downloads from GeoNames):
+
+```sh
+docker compose run --rm --build seed-cities
+```
+
+With the dev stack, add `-f docker-compose.dev.yml` after `docker compose`.
 
 To work on the code without rebuilding after every change, start the dev stack instead. It mounts the sources and reloads the API, the worker and the web app on change:
 
@@ -97,24 +104,25 @@ npm ci
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the API in watch mode (needs Postgres and Redis) |
+| `npm run dev` | Start the API in watch mode (needs `DATABASE_URL` and `REDIS_URL` of a Postgres and a Redis you run; the compose files publish neither) |
 | `npm run dev:web` | Start the web app on `http://localhost:5173` |
 | `npm run dev:stack` | Start the whole stack in Docker with hot reload |
 | `npm run dev:all` | Start the dev stack with Mailpit and the city data, then the mobile app (`--ios` or `--phone` to replace the Android emulator) |
 | `npm run dev:down` | Stop the dev stack |
 | `npm run lint` | Lint with oxlint |
 | `npm run format:check` | Check formatting with Prettier |
-| `npm test` | Run the tests |
+| `npm test` | Run the tests (database tests need Docker) |
 | `npm run test:coverage` | Run the tests with coverage |
 | `npm run build` | Build every workspace |
-| `npm run check` | Lint, format, coverage and build, as in CI |
+| `npm run check` | Lint (workflows too, needs `actionlint`), format, coverage and build, as in CI |
 
 ## Documentation
 
-- [Aurora index](docs/aurora_index.md)
-- [Mobile setup](docs/mobile-setup.md)
-- [Night-sky index](docs/night_sky_index.md)
-- [Database](docs/database.md)
+- [User guide](docs/user-guide.md)
+- [Architecture](docs/architecture.md)
+- [Weather providers](docs/weather-providers.md) and [space weather providers](docs/space-weather-providers.md)
+- [Aurora index](docs/aurora_index.md), [night-sky index](docs/night_sky_index.md), [light pollution](docs/light-pollution.md)
+- [Database](docs/database.md), [testing](docs/testing.md), [mobile setup](docs/mobile-setup.md)
 - [Literature references](docs/literature_references.md)
 
 ## Data sources
