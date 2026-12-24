@@ -3,8 +3,9 @@ import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import { usePlace } from '../location/PlaceProvider.tsx';
+import { CloudPanel } from './CloudPanel.tsx';
 import { LayerToggles, type EnabledLayers, type MapLayer } from './LayerToggles.tsx';
-import { loadRadarFrames } from './map-feeds.ts';
+import { loadCloudTime, loadRadarFrames } from './map-feeds.ts';
 import { MoveButtons } from './MoveButtons.tsx';
 import { RadarPanel } from './RadarPanel.tsx';
 import { useLayerFeed } from './useLayerFeed.tsx';
@@ -17,11 +18,12 @@ const NO_FRAMES: RadarFrame[] = [];
 export function MapScreen() {
   const theme = useTheme();
   const { place } = usePlace();
-  const [enabled, setEnabled] = useState<EnabledLayers>({ radar: true });
-  const [healthy, setHealthy] = useState<Record<TileLayerId, boolean>>({ base: true, radar: true });
+  const [enabled, setEnabled] = useState<EnabledLayers>({ radar: true, clouds: false });
+  const [healthy, setHealthy] = useState<Record<TileLayerId, boolean>>({ base: true, radar: true, clouds: true });
   const [radarBusy, setRadarBusy] = useState(false);
 
   const radarFeed = useLayerFeed(enabled.radar, loadRadarFrames);
+  const cloudFeed = useLayerFeed(enabled.clouds, loadCloudTime);
   const frames = enabled.radar && radarFeed.kind === 'ready' ? radarFeed.data : NO_FRAMES;
   const playback = usePlayback(frames, radarBusy);
   const controls = useMapCamera(place, playback.pause);
@@ -43,6 +45,7 @@ export function MapScreen() {
         place={place}
         controls={controls}
         radarTileUrl={frames[playback.index]?.tileUrl ?? null}
+        cloudTime={enabled.clouds && cloudFeed.kind === 'ready' ? cloudFeed.data : null}
         onHealth={reportHealth}
         onRadarBusy={setRadarBusy}
         onMoveStart={playback.pause}
@@ -56,9 +59,10 @@ export function MapScreen() {
         <LayerToggles enabled={enabled} onToggle={toggleLayer} />
         <MoveButtons move={controls.move} recenter={controls.recenter} />
         {enabled.radar ? <RadarPanel feed={radarFeed} healthy={healthy.radar} playback={playback} /> : null}
+        {enabled.clouds ? <CloudPanel feed={cloudFeed} healthy={healthy.clouds} /> : null}
         <Text style={{ color: theme.mutedText }}>
-          The map images come straight from OpenStreetMap and RainViewer, which receive your IP address and the area
-          shown.
+          The map images come straight from OpenStreetMap, RainViewer and EUMETSAT, which receive your IP address and
+          the area shown.
         </Text>
       </ScrollView>
     </View>

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadRadarFrames } from './map-feeds.ts';
+import { loadCloudTime, loadRadarFrames } from './map-feeds.ts';
 
 const USER_AGENT = expect.stringMatching(/^Zenith\/\d+\.\d+\.\d+ \(\+https:\/\/github\.com\/ASM-Studios\/zenith\)$/);
 
@@ -43,5 +43,12 @@ describe('loadRadarFrames', () => {
     const failure = loadRadarFrames().catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync(10_000);
     expect(await failure).toEqual(new Error('aborted'));
+  });
+});
+
+describe('loadCloudTime', () => {
+  it('reads the time of the latest satellite image', async () => {
+    answerWith(new Response('<Dimension name="time" default="2026-12-24T10:00:00Z">x</Dimension>'));
+    expect(await loadCloudTime()).toBe('2026-12-24T10:00:00Z');
   });
 });

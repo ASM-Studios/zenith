@@ -3,7 +3,7 @@ import { TileLayer, type TileLayerProps } from './TileLayer.tsx';
 
 interface SwappedTileLayerProps extends Omit<TileLayerProps, 'onSettled'> {
   onHealth: (healthy: boolean) => void;
-  onBusy: (busy: boolean) => void;
+  onBusy?: (busy: boolean) => void;
 }
 
 export function SwappedTileLayer({ source, opacity, onHealth, onBusy, ...layer }: SwappedTileLayerProps) {
@@ -21,8 +21,8 @@ export function SwappedTileLayer({ source, opacity, onHealth, onBusy, ...layer }
   );
 
   useEffect(() => {
-    onBusy(busy);
-    return () => onBusy(false);
+    onBusy?.(busy);
+    return () => onBusy?.(false);
   }, [busy, onBusy]);
 
   useEffect(() => () => onHealth(true), [onHealth]);

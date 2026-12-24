@@ -25,7 +25,7 @@ Licences and credits are in [ATTRIBUTIONS.md](../ATTRIBUTIONS.md). Each credit i
 
 ## Mobile
 
-The Map tab shows the background and the rain radar from the same sources, with the choices above. The map stays outside the scrolling panel, so dragging it never fights with scrolling. Its credits sit in a strip at the bottom of the map and cover none of it.
+The Map tab shows the background, the rain radar and the clouds from the same sources, with the choices above. The map stays outside the scrolling panel, so dragging it never fights with scrolling. Its credits sit in a strip at the bottom of the map and cover none of it.
 
 - **Own tile view.** The map is React Native `Image` tiles placed by `map-camera.ts` and `tile-grid.ts`. It needs no native module, so it runs in Expo Go without an API key. `react-native-maps` relies on Google or Apple maps. Leaflet in `react-native-webview` also runs in Expo Go, but it adds a native package, a bundled HTML page and a message bridge, for the same images.
 - **User-Agent.** Each request to a tile host names the app, its version and this repository, as the OpenStreetMap policy asks. No `Referer` is set.
