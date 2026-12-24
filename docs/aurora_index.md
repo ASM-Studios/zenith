@@ -31,9 +31,9 @@ OVATION Prime 2013 maps a four-hour history of the Newell coupling function (v, 
 P_aurora = min(100, max(0, 10 + 8 * E_electron))    # E_electron in erg/cm²/s
 ```
 
-Ion precipitation is excluded (does not produce the visible green aurora). One erg/cm²/s = 18 % = visible threshold (Machol et al., 2012). Scores below 2 are shown as a "no activity" chip rather than a bar.
+Ion precipitation is excluded (does not produce the visible green aurora). One erg/cm²/s = 18 % = visible threshold (Machol et al., 2012). The web globe does not draw probabilities under 2 %.
 
-L1-to-Earth propagation gives 30–60 min of warning. Beyond that window, the three-day Kp forecast drives a separate alert; it does not feed into `I_aurora`.
+L1-to-Earth propagation gives 30–60 min of warning. Beyond that window no score is given; the Kp forecast is shown separately and does not feed into `I_aurora`.
 
 ## Visibility
 
