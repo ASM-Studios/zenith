@@ -31,6 +31,16 @@ export const routes: RouteObject[] = [
           { path: 'locations', element: <LocationsPage /> },
           { path: 'weather', element: <WeatherPage /> },
           {
+            path: 'map',
+            lazy: async () => {
+              const [{ MapPage }] = await Promise.all([
+                import('./features/map/MapPage.tsx'),
+                import('leaflet/dist/leaflet.css'),
+              ]);
+              return { Component: MapPage };
+            },
+          },
+          {
             path: 'sky',
             lazy: () => import('./features/sky/SkyPage.tsx').then(({ SkyPage }) => ({ Component: SkyPage })),
           },

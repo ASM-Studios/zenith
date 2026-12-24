@@ -53,6 +53,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Source: https://www.openstreetmap.org
 - Terms: https://www.openstreetmap.org/copyright and the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
 - Attribution: `© OpenStreetMap contributors`, linked to the copyright page, visible on every map
+- Use: the web app loads the standard tiles of `tile.openstreetmap.org` directly, only for the area on screen. The policy asks for the exact tile address, a visible credit, a valid `Referer`, normal HTTP caching and no bulk download or offline copy. It gives no guarantee and can block a site with heavy traffic: a large instance should run its own tiles.
 
 ### Natural Earth
 
@@ -120,6 +121,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 | [Astronomy Engine](https://github.com/cosinekitty/astronomy) | MIT | Sun, Moon and planet positions |
 | [aacgmv2](https://github.com/aburrell/aacgmv2) | MIT | Geographic to AACGM coordinates for OVATION |
 | [three.js](https://github.com/mrdoob/three.js) | MIT | Interactive Earth globe |
+| [Leaflet](https://github.com/Leaflet/Leaflet) | BSD-2-Clause | Weather map |
 | [world-atlas](https://github.com/topojson/world-atlas) | ISC | Natural Earth land outlines as TopoJSON |
 | [topojson-client](https://github.com/topojson/topojson-client) | ISC | TopoJSON to line geometry |
 

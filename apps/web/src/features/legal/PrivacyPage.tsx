@@ -21,6 +21,14 @@ export function PrivacyPage() {
         <p>{t('privacy.purpose.body')}</p>
       </section>
       <section>
+        <h2>{t('privacy.map.title')}</h2>
+        <p>{t('privacy.map.body')}</p>
+        <ul>
+          <li>{t('privacy.map.openStreetMap')}</li>
+        </ul>
+        <p>{t('privacy.map.account')}</p>
+      </section>
+      <section>
         <h2>{t('privacy.retention.title')}</h2>
         <p>{t('privacy.retention.body')}</p>
       </section>

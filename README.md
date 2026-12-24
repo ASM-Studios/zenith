@@ -114,6 +114,7 @@ npm ci
 - [Aurora index](docs/aurora_index.md)
 - [Mobile setup](docs/mobile-setup.md)
 - [Night-sky index](docs/night_sky_index.md)
+- [Weather map](docs/weather-map.md)
 - [Database](docs/database.md)
 - [Literature references](docs/literature_references.md)
 

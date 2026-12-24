@@ -17,6 +17,7 @@
     "label": "Principale",
     "locations": "Lieux",
     "weather": "Météo",
+    "map": "Carte",
     "sky": "Ciel",
     "spaceWeather": "Météo spatiale"
   },
@@ -433,5 +434,17 @@
       "percent": "{{value}} %",
       "noLocation": "Choisissez un lieu pour voir ses chances d'aurore heure par heure."
     }
+  },
+  "map": {
+    "title": "Carte météo",
+    "titleAround": "Carte météo autour de {{name}}",
+    "label": "Carte météo",
+    "hint": "Quand la carte est sélectionnée, utilisez les flèches pour la déplacer et + ou - pour zoomer. Appuyez sur Tab pour en sortir.",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "baseUnavailable": "Le fond de carte ne peut pas être chargé pour le moment. Le reste de la page fonctionne.",
+    "privacy": "Les images de la carte viennent directement d'OpenStreetMap, qui reçoit votre adresse IP et la zone affichée.",
+    "privacyLink": "Détails sur la confidentialité",
+    "noLocation": "Choisissez un lieu pour lire ses nuages et sa pluie sous forme de texte."
   }
 }

@@ -1,1 +1,1 @@
-export const indexablePaths: readonly string[] = ['/', '/legal', '/privacy', '/sources'];
+export const indexablePaths: readonly string[] = ['/', '/map', '/legal', '/privacy', '/sources'];
