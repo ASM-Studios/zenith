@@ -38,3 +38,11 @@ export function indicatorLabel(hours: readonly IndicatorHour[]): string {
 }
 
 export const indicatorLegend = LEGEND;
+
+export function indicatorCredits(weatherName: string, spaceName: string): string[] {
+  return [
+    `Source: ${weatherName}`,
+    `Aurora: ${spaceName}`,
+    'Light pollution: Earth Observation Group, Colorado School of Mines (CC BY 4.0), modified. Skyglow model: Duriscoe et al. (2018).',
+  ];
+}

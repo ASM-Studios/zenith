@@ -1,6 +1,6 @@
 # Attributions
 
-Zenith is released under the GPL-3.0 (see [LICENSE](LICENSE)). The data, models and libraries below keep their own licences. Each entry gives the licence, the source and the wording to show in the apps. Scientific references are in [docs/literature_references.md](docs/literature_references.md).
+Zenith is released under the GPL-3.0 (see [LICENSE](LICENSE)). The data, models and libraries below keep their own licences. Each entry gives the licence, the source and the wording to show in the apps. Scientific references are in [docs/literature_references.md](docs/literature_references.md). The sources pages of the web and mobile apps show the entries of `packages/core/src/legal`, and a test fails when they differ from this file.
 
 ## Weather providers
 
@@ -21,7 +21,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Attribution: `Data from MET Norway`
 - Data: Locationforecast, served by `met-norway`, and MetAlerts, served by `met-norway-alerts`
 
-### Meteo-France
+### Météo-France
 
 - Licence: [Licence Ouverte Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/)
 - Source: https://portail-api.meteofrance.fr
@@ -53,6 +53,14 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Source: https://www.openstreetmap.org
 - Terms: https://www.openstreetmap.org/copyright and the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
 - Attribution: `© OpenStreetMap contributors`, linked to the copyright page, visible on every map
+- Use: time zone boundaries, built from OpenStreetMap by [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) and packaged in `tz-lookup`
+
+### GeoNames
+
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Source: https://www.geonames.org
+- Attribution: `City data: GeoNames, CC BY 4.0`, shown with the city search
+- Use: city search and offline city lists (`cities500` dump)
 
 ### Natural Earth
 
@@ -87,6 +95,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Source: Dominic Ford, constellation stick figures, https://github.com/dcf21/constellation-stick-figures
 - Attribution: `Constellation lines: Dominic Ford (dcf21), CC BY 4.0`, with a note when the lines are modified
+- Notice of changes: `Lines modified for Zenith: Serpens merged and segments without a catalogued star dropped.`
 - Licence note: the README grants CC BY 4.0 and the data file header carries GPL-3; both are compatible with Zenith.
 - Modifications: `scripts/sky_catalog.py` maps the Hipparcos numbers to BSC5 HR numbers through the HD-DM-GC-HR-HIP-Bayer-Flamsteed cross index (VizieR IV/27A), merges Serpens Caput and Cauda, and drops the segments whose endpoints are not in BSC5. The result is `packages/core/src/constellations/data/constellation-lines.json`.
 
@@ -99,6 +108,7 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Product page: https://eogdata.mines.edu/products/vnl/
 - Attribution: `Nighttime lights: Earth Observation Group, Colorado School of Mines (Elvidge et al., 2021), CC BY 4.0`, shown on the Sources screen
 - Notice required by EOG: `This product was made utilizing VIIRS Nighttime Lights (VNL) data produced by the Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines.` Short form where space is tight: `Source: EOG, Colorado School of Mines.`
+- Notice of changes: `The light pollution grid is derived from this data and modified.`
 - Changes: the light pollution grid is derived from this data (weighted by pixel area, convolved with the skyglow model, resampled, quantized and masked to land, see [docs/light-pollution.md](docs/light-pollution.md))
 
 ### Skyglow model (Duriscoe et al. 2018)
@@ -122,5 +132,6 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 | [three.js](https://github.com/mrdoob/three.js) | MIT | Interactive Earth globe |
 | [world-atlas](https://github.com/topojson/world-atlas) | ISC | Natural Earth land outlines as TopoJSON |
 | [topojson-client](https://github.com/topojson/topojson-client) | ISC | TopoJSON to line geometry |
+| [tz-lookup](https://github.com/darkskyapp/tz-lookup) | CC0-1.0 | Time zone of a place |
 
 The licences of the npm dependencies are those of each package.

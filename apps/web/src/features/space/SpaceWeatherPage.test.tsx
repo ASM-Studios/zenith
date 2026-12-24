@@ -51,6 +51,12 @@ describe('space weather page', () => {
     expect(screen.getByRole('link', { name: 'Space weather' }).getAttribute('href')).toBe('/en/space-weather');
   });
 
+  test('credits Natural Earth for the land outlines of the globe', async () => {
+    renderRoute('/en/space-weather');
+
+    expect(await screen.findByText('Land outlines: made with Natural Earth.')).toBeTruthy();
+  });
+
   test('names the globe after the aurora forecast time and lists the peaks once the oval arrives', async () => {
     stubResizeObserver();
     stubColorScheme();

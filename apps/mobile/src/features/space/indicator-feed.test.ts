@@ -15,7 +15,7 @@ describe('indicatorPath', () => {
 });
 
 describe('loadIndicator', () => {
-  it('reads the hours and the source name from the indicator endpoint', async () => {
+  it('reads the hours and both source names from the indicator endpoint', async () => {
     const asked: string[] = [];
     const api = {
       get: async <T>(path: string, parse: (data: unknown) => T) => {
@@ -23,6 +23,7 @@ describe('loadIndicator', () => {
         return parse({
           data: [{ time: '2026-12-08T23:00:00.000Z', visibilityPercent: 72.5, auroraScore: 31 }],
           provider: { id: 'open-meteo', attribution },
+          spaceProvider: { id: 'swpc', attribution: { ...attribution, name: 'NOAA SWPC' } },
           updatedAt: '2026-12-08T22:05:00.000Z',
           status: 'stale',
         });
@@ -33,6 +34,7 @@ describe('loadIndicator', () => {
 
     expect(asked).toEqual(['/api/indicator?latitude=48.85&longitude=2.35']);
     expect(reading).toMatchObject({ status: 'stale', attributionName: 'Open-Meteo' });
-    expect(reading.data).toHaveLength(1);
+    expect(reading.data.spaceAttributionName).toBe('NOAA SWPC');
+    expect(reading.data.hours).toHaveLength(1);
   });
 });

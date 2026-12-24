@@ -50,6 +50,7 @@ export function CitySearch({ onPick }: Props) {
             ))}
           </ul>
         ))}
+      <p className="city-search__status">{t('locations.citySearch.credit')}</p>
     </div>
   );
 }

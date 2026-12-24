@@ -163,7 +163,8 @@
       "results": "Cities found",
       "loading": "Searching...",
       "empty": "No city found.",
-      "error": "The city search failed, try again."
+      "error": "The city search failed, try again.",
+      "credit": "City data: GeoNames, CC BY 4.0"
     },
     "picker": {
       "label": "Place",
@@ -348,7 +349,8 @@
       "hideAll": "Hide all",
       "onMap": "Map",
       "showOnMap": "Show {{name}} on the map"
-    }
+    },
+    "credit": "Stars: Yale Bright Star Catalogue. Constellation lines: Dominic Ford (dcf21), CC BY 4.0, modified."
   },
   "space": {
     "title": "Space weather",
@@ -356,7 +358,8 @@
       "label": "Earth globe",
       "hint": "Drag to turn the globe, scroll or pinch to zoom. When the globe has focus, the arrow keys turn it and the + and - keys zoom.",
       "unsupported": "This browser cannot draw the 3D globe because WebGL is not available.",
-      "labelWithAurora": "Earth globe with the aurora forecast for {{time}}"
+      "labelWithAurora": "Earth globe with the aurora forecast for {{time}}",
+      "credit": "Land outlines: made with Natural Earth."
     },
     "aurora": {
       "title": "Aurora forecast",
@@ -431,7 +434,8 @@
       "visibility": "Sky usable",
       "score": "Aurora score",
       "percent": "{{value}} %",
-      "noLocation": "Choose a place to see its hourly aurora chances."
+      "noLocation": "Choose a place to see its hourly aurora chances.",
+      "lightPollution": "Light pollution: Earth Observation Group, Colorado School of Mines (CC BY 4.0), modified. Skyglow model: Duriscoe et al. (2018)."
     }
   }
 }

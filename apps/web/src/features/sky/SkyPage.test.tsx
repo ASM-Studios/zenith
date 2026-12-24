@@ -44,6 +44,12 @@ describe('sky page', () => {
     expect(screen.getByRole('img', { name: /Sky map/ })).toBeTruthy();
   });
 
+  test('credits the star catalog and the modified constellation lines', async () => {
+    renderRoute('/en/sky');
+
+    expect(await screen.findByText(/Constellation lines: Dominic Ford \(dcf21\), CC BY 4\.0, modified/)).toBeTruthy();
+  });
+
   test('gives a text legend of the map', async () => {
     renderRoute('/en/sky');
 

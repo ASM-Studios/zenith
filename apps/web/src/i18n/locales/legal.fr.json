@@ -63,6 +63,7 @@
     "intro": "Zenith combine des données ouvertes. Chaque source garde sa licence, et chaque écran de données crédite la source affichée.",
     "license": "Licence",
     "attribution": "Attribution",
-    "more": "La liste complète, avec le catalogue d'étoiles, les tracés des constellations et les données de pollution lumineuse, se trouve dans le fichier ATTRIBUTIONS du code source."
+    "software": "Logiciels",
+    "softwareNote": "Les autres dépendances gardent la licence de leur paquet."
   }
 }

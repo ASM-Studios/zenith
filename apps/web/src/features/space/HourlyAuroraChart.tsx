@@ -1,6 +1,7 @@
 import { bestHour, type IndicatorHour } from '@zenith/core';
 import { useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SourceAttribution } from '../weather/SourceAttribution.tsx';
 import { WeatherSection } from '../weather/WeatherSection.tsx';
 import { formatDecimal, formatHour } from '../weather/weather-format.ts';
 import type { WeatherLocation } from '../weather/weather-location.ts';
@@ -105,7 +106,13 @@ export function HourlyAuroraChart({ location }: { location: Pick<WeatherLocation
 
   return (
     <WeatherSection title={t('space.indicator.title')} state={state}>
-      {(hours) => <ChartBody hours={hours} />}
+      {({ hours, spaceAttribution }) => (
+        <>
+          <ChartBody hours={hours} />
+          <SourceAttribution attribution={spaceAttribution} />
+          <p className="weather-attribution">{t('space.indicator.lightPollution')}</p>
+        </>
+      )}
     </WeatherSection>
   );
 }
