@@ -55,6 +55,14 @@ The API returns the attribution of each provider with its data (`ProviderAttribu
 - Attribution: `© OpenStreetMap contributors`, linked to the copyright page, visible on every map
 - Use: the web app loads the standard tiles of `tile.openstreetmap.org` directly, only for the area on screen. The policy asks for the exact tile address, a visible credit, a valid `Referer`, normal HTTP caching and no bulk download or offline copy. It gives no guarantee and can block a site with heavy traffic: a large instance should run its own tiles.
 
+### RainViewer
+
+- Licence: no open licence. "The API is free for personal or educational use", extended by its FAQ to "small-scale community use". A commercial or high-volume instance needs an agreement with RainViewer, or must remove the radar layer.
+- Source: https://www.rainviewer.com
+- Terms: https://www.rainviewer.com/api.html, limits at https://www.rainviewer.com/api/transition-faq.html (since January 2026: past two hours only, zoom 7 at most, one color scheme, 100 requests per address per minute)
+- Attribution: `Weather data by RainViewer`, linked to https://www.rainviewer.com, required
+- Use: precipitation radar layer of the map
+
 ### Natural Earth
 
 - Licence: public domain

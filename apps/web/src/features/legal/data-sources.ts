@@ -42,4 +42,11 @@ export const dataSources: readonly DataSource[] = [
     licenseUrl: 'https://opendatacommons.org/licenses/odbl/1-0/',
     attribution: '© OpenStreetMap contributors',
   },
+  {
+    name: 'RainViewer',
+    url: 'https://www.rainviewer.com/',
+    license: 'Free for personal, educational and small community use',
+    licenseUrl: 'https://www.rainviewer.com/api.html',
+    attribution: 'Weather data by RainViewer',
+  },
 ];

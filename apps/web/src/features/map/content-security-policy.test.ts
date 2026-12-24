@@ -1,4 +1,4 @@
-import { BASE_MAP } from '@zenith/core';
+import { BASE_MAP, RADAR } from '@zenith/core';
 import { expect, test } from 'vitest';
 import headers from '../../../nginx/security-headers.conf?raw';
 
@@ -11,9 +11,9 @@ function sourcesOf(directive: string): string[] {
 const origins = (...urls: string[]) => urls.map((url) => new URL(url).origin);
 
 test('images may come from this site, data addresses and the map tile hosts only', () => {
-  expect(sourcesOf('img-src')).toEqual(["'self'", 'data:', ...origins(BASE_MAP.tileUrl)]);
+  expect(sourcesOf('img-src')).toEqual(["'self'", 'data:', ...origins(BASE_MAP.tileUrl, RADAR.tileHost)]);
 });
 
 test('scripts may call this site and the hosts that list the map images only', () => {
-  expect(sourcesOf('connect-src')).toEqual(["'self'"]);
+  expect(sourcesOf('connect-src')).toEqual(["'self'", ...origins(RADAR.framesUrl)]);
 });
