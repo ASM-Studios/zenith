@@ -11,6 +11,7 @@ import {
   type Viewport,
 } from '../src/dev/screenshot-plan.ts';
 import { mockApi } from './screenshot-api.ts';
+import { mockMapHosts } from './screenshot-map.ts';
 
 const webDir = fileURLToPath(new URL('..', import.meta.url));
 const outDir = resolve(process.argv[2] ?? 'screenshots');
@@ -24,6 +25,7 @@ async function capture(browser: Browser, baseUrl: string, viewport: Viewport, ta
   });
   try {
     await mockApi(page, target.session);
+    await mockMapHosts(page);
     await page.goto(new URL(target.path, baseUrl).href, { waitUntil: 'networkidle' });
     const file = screenshotFile(viewport, target);
     await page.screenshot({ path: join(outDir, file), fullPage: true });

@@ -25,7 +25,7 @@ zenith/
 │   ├── web/                              # FRONTEND · @zenith/web (React + Vite)
 │   │   ├── public/
 │   │   ├── src/
-│   │   │   ├── features/                 # weather, space, sky, favorites, notifications
+│   │   │   ├── features/                 # weather, space, sky, map, favorites, notifications
 │   │   │   ├── components/               # web UI components
 │   │   │   ├── api/                      # HTTP client for apps/api
 │   │   │   └── main.tsx
@@ -57,6 +57,7 @@ zenith/
 │       │   ├── indicator/                # stargazing indicator
 │       │   ├── aurora-index/             # hourly 0-100 aurora score (clouds, Sun, Moon, light pollution, OVATION)
 │       │   ├── constellations/           # visibility, sky map projection, data/ (star catalog, constellation lines)
+│       │   ├── map/                      # weather map, without browser API
 │       │   ├── types/                    # shared types (HourlyForecast…)
 │       │   └── index.ts
 │       ├── package.json

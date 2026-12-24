@@ -58,6 +58,7 @@ describe('screenshot plan', () => {
     const members = screenshotTargets.filter((target) => target.session === 'member');
     expect(routesOf(members)).toEqual([
       'locations',
+      'map',
       'settings',
       'settings/delete-account',
       'sky',
