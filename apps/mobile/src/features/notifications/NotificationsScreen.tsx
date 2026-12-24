@@ -6,6 +6,7 @@ import { PrimaryButton } from '../../components/PrimaryButton.tsx';
 import type { RootStackParamList } from '../../navigation/routes.ts';
 import { useTheme } from '../../theme/ThemeProvider.tsx';
 import { PushSection } from './PushSection.tsx';
+import { RulesSection } from './RulesSection.tsx';
 
 export function NotificationsScreen({ navigation }: NativeStackScreenProps<RootStackParamList, 'Notifications'>) {
   const theme = useTheme();
@@ -13,17 +14,26 @@ export function NotificationsScreen({ navigation }: NativeStackScreenProps<RootS
   const { state } = useSession();
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
       contentContainerStyle={[styles.content, { paddingBottom: 24 + bottom }]}
+      keyboardShouldPersistTaps="handled"
       style={{ backgroundColor: theme.background }}
     >
       {state.status === 'loading' ? <Text style={{ color: theme.mutedText }}>Checking your account</Text> : null}
       {state.status === 'signedOut' ? (
         <>
-          <Text style={{ color: theme.text }}>Sign in to receive notifications on this device.</Text>
+          <Text style={{ color: theme.text }}>
+            Sign in to receive notifications and to edit your rules. They are kept with your account.
+          </Text>
           <PrimaryButton label="Sign in" onPress={() => navigation.navigate('SignIn')} />
         </>
       ) : null}
-      {state.status === 'signedIn' ? <PushSection key={`push-${state.user.id}`} /> : null}
+      {state.status === 'signedIn' ? (
+        <>
+          <PushSection key={`push-${state.user.id}`} />
+          <RulesSection key={`rules-${state.user.id}`} />
+        </>
+      ) : null}
     </ScrollView>
   );
 }

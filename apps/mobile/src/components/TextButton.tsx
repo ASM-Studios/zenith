@@ -1,12 +1,13 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider.tsx';
 
-type TextButtonProps = { label: string; onPress: () => void; disabled?: boolean };
+type TextButtonProps = { label: string; accessibilityLabel?: string; onPress: () => void; disabled?: boolean };
 
-export function TextButton({ label, onPress, disabled = false }: TextButtonProps) {
+export function TextButton({ label, accessibilityLabel = label, onPress, disabled = false }: TextButtonProps) {
   const theme = useTheme();
   return (
     <Pressable
+      accessibilityLabel={accessibilityLabel}
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       disabled={disabled}

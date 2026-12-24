@@ -28,7 +28,7 @@ To finish a sign-up on the emulator, open the mail catcher (`http://10.0.2.2:802
 
 ## Push notifications
 
-The app asks for the notification permission only when the user taps Account, Notifications, Turn on notifications.
+The app asks for the notification permission only when the user taps Account, Notifications, Turn on notifications. The same screen edits the notification rules of the account.
 
 ### Set up a build that receives them
 
