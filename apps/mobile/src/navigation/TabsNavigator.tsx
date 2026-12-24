@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { AccountScreen } from '../features/account/AccountScreen.tsx';
 import { FavoritesScreen } from '../features/favorites/FavoritesScreen.tsx';
 import { HomeScreen } from '../features/home/HomeScreen.tsx';
+import { MapScreen } from '../features/map/MapScreen.tsx';
 import { SpaceScreen } from '../features/space/SpaceScreen.tsx';
 import { tabIcons } from './tab-icons.ts';
 import { initialRoute, type TabParamList } from './routes.ts';
@@ -23,6 +24,7 @@ export function TabsNavigator() {
     >
       <Tabs.Screen name="Home" component={HomeScreen} />
       <Tabs.Screen name="Space" component={SpaceScreen} options={{ title: 'Space weather' }} />
+      <Tabs.Screen name="Map" component={MapScreen} />
       <Tabs.Screen name="Favorites" component={FavoritesScreen} />
       <Tabs.Screen name="Account" component={AccountScreen} />
     </Tabs.Navigator>
