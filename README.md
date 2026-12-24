@@ -126,6 +126,26 @@ npm ci
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or a pull request. Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
+## AI usage
+
+AI coding assistance is used on Zenith. This list is built from what the repository configures.
+
+| Tool | Used for | Configured in |
+| --- | --- | --- |
+| [Claude Code](https://www.anthropic.com/claude-code) | Planning, writing, testing and reviewing changes, preparing commits and pull requests | [CLAUDE.md](CLAUDE.md), [.claude/settings.json](.claude/settings.json) |
+| Claude Code skills and commands | Pull request, review, regression fix, security advisory and guideline workflows | [.claude/skills](.claude/skills), [.claude/commands](.claude/commands) |
+| Claude Code subagents | Delegated implementation, review of large changes, pull request and CI lookups | [.claude/agents](.claude/agents), [zenith-pr skill](.claude/skills/zenith-pr/SKILL.md) |
+| Claude Code advisor (Opus model) | Second opinion on blockers and sensitive choices | [CLAUDE.md](CLAUDE.md), [.claude/settings.json](.claude/settings.json) |
+| `zenith-gh` MCP server | Gives the assistant the open pull requests and CI failures | [.mcp.json](.mcp.json), [.claude/mcp](.claude/mcp) |
+
+Each member confirms and completes this list with the AI tools they use, including those the repository does not configure.
+
+The project controls what the assistant produces with its rules and the [hooks](.claude/hooks) of its sessions, which also lint each edited TypeScript file:
+
+- Review before commit: the staged changes get a `zenith-review` pass, run by the assistant, and a hook blocks its commit without a matching report.
+- Local CI before push: a hook blocks the assistant's push until `npm run check` passes on the commit, and GitHub Actions runs the checks on pull requests.
+- Human review: the assistant opens pull requests as drafts, and every pull request must be approved by another team member before merge (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
 ## License
 
 Zenith is released under the [GNU GPL v3](LICENSE).
