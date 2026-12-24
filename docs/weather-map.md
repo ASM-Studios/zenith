@@ -1,6 +1,6 @@
 # Weather map
 
-The page `/<lang>/map` of the web app shows the chosen place on an OpenStreetMap background, with its layers and its current weather. The sources and the layer logic live in `packages/core/src/map`, without any browser API, so the mobile app can reuse them. The web part is `apps/web/src/features/map`.
+The page `/<lang>/map` of the web app shows the chosen place on an OpenStreetMap background, with its layers and its current weather. The sources and the layer logic live in `packages/core/src/map`, without any browser API, so the web and mobile apps share them. The web part is `apps/web/src/features/map`, the mobile one `apps/mobile/src/features/map`.
 
 | Layer | Source | Images | On at opening |
 | --- | --- | --- | --- |
@@ -22,6 +22,18 @@ Licences and credits are in [ATTRIBUTIONS.md](../ATTRIBUTIONS.md). Each credit i
 - **No automatic motion.** The radar animation only starts with its button, and stops when the tab is hidden.
 - **Failures.** A layer that cannot load shows a message, and the rest of the page keeps working.
 - **Text alternative.** The page gives the current weather and the aurora chance of the chosen place as text.
+
+## Mobile
+
+The Map tab shows the background from the same source, with the choices above. The map stays outside the scrolling panel, and its credit sits in a strip at its bottom and covers none of it.
+
+- **Own tile view.** The map is React Native `Image` tiles placed by `map-camera.ts` and `tile-grid.ts`. It needs no native module, so it runs in Expo Go without an API key. `react-native-maps` relies on Google or Apple maps. Leaflet in `react-native-webview` also runs in Expo Go, but it adds a native package, a bundled HTML page and a message bridge, for the same images.
+- **User-Agent.** Each request to a tile host names the app, its version and this repository, as the OpenStreetMap policy asks. No `Referer` is set.
+- **Cache.** iOS follows the caching headers of the server. On Android, React Native sends `Cache-Control: no-store` with its default image setting, which the policy forbids, so the tiles use `force-cache`: its image cache removes tiles by size, and its documentation gives no expiry rule.
+- **Only the visible tiles.** Nothing is loaded around the view or while another tab is open.
+- **Zoom.** The map rests on whole zoom levels, the ones of the web map.
+- **Buttons.** Buttons zoom, move and center the map again.
+- **Reduced motion.** Nothing moves by itself: no zoom animation, no fade.
 
 ## Adding a tile host
 

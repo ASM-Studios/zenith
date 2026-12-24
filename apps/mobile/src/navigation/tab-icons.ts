@@ -7,6 +7,7 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 export const tabIcons: Record<keyof TabParamList, IconName> = {
   Home: 'planet',
   Space: 'flash',
+  Map: 'map',
   Favorites: 'star',
   Account: 'person-circle',
 };
