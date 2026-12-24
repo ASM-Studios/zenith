@@ -49,11 +49,34 @@ npx vitest run --project unit
 
 ## CI report on pull requests
 
-Each run of `CI`, `Web screenshots` and `Dev environment` ends with a `PR report` job. It posts a new comment on the pull request with the status of every job and a link to each screenshot, grouped by platform, then deletes the earlier report comments. Pull requests from forks get no comment, because their token cannot write.
+Each run of `CI`, `Web screenshots`, `Mobile screenshots` and `Dev environment` ends with a `PR report` job. It posts a new comment on the pull request with the status of every job and a link to each screenshot, grouped by platform, then deletes the earlier report comments. Pull requests from forks get no comment, because their token cannot write.
 
 - `Web screenshots` runs only on pull requests that touch `apps/web/**`, `packages/**` or the report code. `apps/web/scripts/screenshot.ts` captures every target of `apps/web/src/dev/screenshot-plan.ts` at a desktop (1280px) and a phone (390px) viewport, as `web-desktop-<screen>.png` and `web-phone-<screen>.png`, with the API mocked by `apps/web/scripts/screenshot-api.ts`. The plan has one target per route of `routes.tsx`, in English, and a test fails when a route has none. Pages behind a session are captured signed in.
-- Every screenshot is uploaded as its own artifact with `archive: false`, so a link opens the image in the browser and not a zip. `Web screenshots` does it in a loop with `.github/scripts/upload-screenshots/`, a small package of its own that only this job installs, because `upload-artifact` takes one file at a time; `Dev environment` uses one `upload-artifact` step per file. The links need a GitHub login.
+- `Mobile screenshots` runs only on pull requests that touch `apps/mobile/**` or `packages/**`. It captures every screen as `android-<screen>.png` and `ios-<screen>.png`, see [Mobile screenshots](#mobile-screenshots).
+- Every screenshot is uploaded as its own artifact with `archive: false`, so a link opens the image in the browser and not a zip. `Web screenshots` and `Mobile screenshots` do it in a loop with `.github/scripts/upload-screenshots/`, a small package of its own that only these jobs install, because `upload-artifact` takes one file at a time; `Dev environment` uses one `upload-artifact` step per file. The links need a GitHub login.
 - The comment groups the screenshots as Web desktop, Web phone, Android and iOS, four per row.
 - `.github/scripts/pr-report/` holds the code: `collect.mjs` reads the runs of the commit, `render.mjs` builds the markdown, `comments.mjs` posts and deletes. Its tests run with the unit project and use no network.
 - Each screenshot is also uploaded as an asset of the `ci-screenshots` prerelease, named `pr-<number>-<commit>-<artifact id>-<file>`, so the comment embeds the image inline. The assets of earlier commits of the same pull request, and every asset older than 30 days, are deleted on each run, and a failed upload leaves the plain link. `contents: write` is granted to the report job only.
 - The report only deletes comments written by a bot that carry its marker, and only older ones, so two reports finishing together leave one.
+
+## Mobile screenshots
+
+`apps/mobile/scripts/screenshot.ts` boots one device, opens the app in Expo Go and captures every screen in the same session.
+
+- **Plan.** `apps/mobile/src/navigation/screen-paths.ts` gives each screen of the navigators its deep link path, and the path names the file. `apps/mobile/src/dev/screenshot-plan.ts` builds the targets from it. When you add a screen, add its path there: `apps/mobile/test/navigator-screens.test.ts` reads the navigators and names every screen that has none.
+- **Deep links.** `exp://<host>:8081/--/<path>` opens a screen in Expo Go. A link only navigates: its query and fragment are dropped, so no parameter reaches a screen, and an unknown path is ignored. The app declares no URL scheme of its own, and the link mailed at sign-up still opens the web app.
+- **Data.** `ZENITH_SCREENSHOTS=1` makes Metro load `src/screenshots/ScreenshotApp.tsx` in place of `App.tsx`. It saves a sample place and favorites on the device, then renders the app signed out. Without the variable, none of this is in the bundle. A local server on port 8080 answers the API calls from `src/dev/sample-api.ts`, so the app calls no external service. A path without a sample gets a 404 and a line in the job log. The Ephemeris screen uses the current date, so its image changes from day to day.
+- **Checks.** The run waits for the space weather link to reach the sample server, then keeps an image once two captures in a row are equal. A screen that stays blank, keeps moving or shows an earlier screen fails the job, and its image is still in the report.
+- **One macOS run.** Only `Mobile screenshots` uses macOS. Its `apps/mobile/**` filter covers the mobile scripts, and it starts the simulator with the script behind `npm run ios:simulator`, so it checks that script too. `Dev environment` keeps the clean Ubuntu and Fedora checks. Do not add a macOS job to another pull request workflow.
+
+To take them on your machine, stop the stack first, because the sample server needs port 8080. On a Mac:
+
+```
+npm run screenshots -w @zenith/mobile -- ios /tmp/zenith-screenshots
+```
+
+On Linux, with Docker and `/dev/kvm`:
+
+```
+bash apps/mobile/scripts/dev-env/run-in-docker.sh ubuntu:24.04 /tmp/zenith-screenshots
+```
