@@ -1,0 +1,75 @@
+name: Mobile end-to-end tests
+
+on:
+  pull_request:
+    paths:
+      - apps/mobile/**
+      - packages/**
+      - .github/workflows/mobile-e2e.yml
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Maestro
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Allow the runner to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install the emulator libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libpulse0 libgl1 libnss3 libxcomposite1 libxdamage1 libxkbfile1 libxcursor1 libxi6 libasound2t64
+
+      - name: Install the Android SDK
+        run: |
+          sudo chown -R "$USER" "$ANDROID_HOME"
+          bash apps/mobile/scripts/dev-env/install-sdk.sh
+          mkdir -p "$HOME/.android/avd"
+          echo "ANDROID_AVD_HOME=$HOME/.android/avd" >> "$GITHUB_ENV"
+          printf '%s\n' "$ANDROID_HOME/cmdline-tools/latest/bin" "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+
+      - name: Install Maestro
+        run: |
+          bash apps/mobile/scripts/dev-env/install-maestro.sh "$RUNNER_TEMP/maestro"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run the end-to-end tests
+        run: npm run test:e2e -w @zenith/mobile
+
+      - name: Capture the state of the emulator
+        if: ${{ failure() }}
+        run: |
+          mkdir -p apps/mobile/test-results
+          cd apps/mobile/test-results
+          timeout 30 adb exec-out screencap -p > emulator-at-failure.png || true
+          timeout 30 adb logcat -d > logcat.txt || true
+          cp /tmp/zenith-emulator.log emulator.txt || true
+
+      - name: Upload the report and the screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mobile-e2e-report
+          path: apps/mobile/test-results/
+          if-no-files-found: ignore

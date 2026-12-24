@@ -1,3 +1,4 @@
+import { VERSION } from '@zenith/core';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { StyleSheet, Text, View } from 'react-native';
@@ -34,6 +35,7 @@ export function HomeScreen() {
             {failure}
           </Text>
         )}
+        <Text style={[styles.coreVersion, { color: theme.mutedText }]}>{`Core version ${VERSION}`}</Text>
       </View>
     </Screen>
   );
@@ -42,4 +44,5 @@ export function HomeScreen() {
 const styles = StyleSheet.create({
   actions: { marginTop: 24, alignItems: 'center', gap: 12 },
   coordinates: { fontSize: 14 },
+  coreVersion: { fontSize: 13 },
 });

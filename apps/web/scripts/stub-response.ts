@@ -1,5 +1,6 @@
 import type { Session } from '../src/dev/screenshot-plan.ts';
 import { auroraOvalPath, auroraOvalReading } from './screenshot-aurora.ts';
+import { spaceWeatherReading } from './screenshot-space-weather.ts';
 import { weatherReading } from './screenshot-weather.ts';
 
 const memberUser = { name: 'Ada Lovelace', email: 'ada@example.com', emailVerified: true };
@@ -21,5 +22,5 @@ export function stubResponse(pathname: string, method: string, session: Session)
   if (pathname === auroraOvalPath) {
     return auroraOvalReading();
   }
-  return weatherReading(pathname);
+  return spaceWeatherReading(pathname) ?? weatherReading(pathname);
 }

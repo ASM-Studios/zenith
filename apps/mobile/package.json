@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && tsc --noEmit -p scripts",
     "android:emulator": "node scripts/emulator.ts",
     "android:phone": "node scripts/phone.ts",
-    "ios:simulator": "node scripts/ios-simulator.ts"
+    "ios:simulator": "node scripts/ios-simulator.ts",
+    "test:e2e": "node scripts/e2e.ts"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",

@@ -19,8 +19,12 @@ export function parseAdbDevices(output: string): AdbDevice[] {
     }));
 }
 
+export function readyEmulatorSerial(devices: AdbDevice[]): string | undefined {
+  return devices.find((d) => d.serial.startsWith(emulatorPrefix) && d.state === 'device')?.serial;
+}
+
 export function hasReadyEmulator(devices: AdbDevice[]): boolean {
-  return devices.some((d) => d.serial.startsWith(emulatorPrefix) && d.state === 'device');
+  return readyEmulatorSerial(devices) !== undefined;
 }
 
 const stateMessages: Record<string, string> = {
