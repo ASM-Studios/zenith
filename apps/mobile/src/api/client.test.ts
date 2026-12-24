@@ -56,6 +56,19 @@ describe('createApiClient', () => {
     });
   });
 
+  test('put sends the body as JSON and returns the parsed response', async () => {
+    const fetch = respondWith(Response.json({ kp: 2 }));
+    const client = createApiClient({ getBaseUrl: () => '', fetch });
+
+    await expect(client.put('/api/me/preferences', { a: 'b' }, parseKp)).resolves.toBe(2);
+    expect(fetch).toHaveBeenCalledWith('/api/me/preferences', {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { accept: 'application/json', 'content-type': 'application/json' },
+      body: '{"a":"b"}',
+    });
+  });
+
   test('a non-2xx response rejects with an ApiError carrying the status and body', async () => {
     const client = createApiClient({ getBaseUrl: () => '', fetch: respondWith(new Response('nope', { status: 401 })) });
 

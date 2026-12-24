@@ -10,10 +10,10 @@ const turnOff: PushChoice = { label: 'Turn off notifications', kind: 'disable' }
 
 const texts: Record<PushStatus, PushText> = {
   unconfigured: {
-    message: 'Push notifications are not configured on this build.',
+    message: 'Push notifications are not configured on this build. You can still edit your rules.',
   },
   unsupported: {
-    message: 'Expo Go cannot receive push notifications on Android.',
+    message: 'Expo Go cannot receive push notifications on Android. You can still edit your rules.',
   },
   off: {
     message:
