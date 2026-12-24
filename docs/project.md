@@ -32,7 +32,7 @@ Each provider has its own format, coverage and limits. We integrate them behind 
 - Current conditions, **hourly forecasts over 48 h** and **daily forecasts over 7 days**.
 - Temperatures coloured from blue (0 °C and below) to red (30 °C and above); the hourly forecast links them with a curve and gives hours in the local time of the location.
 - **Source choice per data type** (current, forecast, air quality, alerts...) through a menu; only sources that cover the location are offered.
-- **Source comparison** side by side on a single chart.
+- **Source comparison** side by side on a single chart: the hourly temperature of every source covering the location, opened on demand, with a marker per source, a colour-blind safe palette (Okabe-Ito) and a table of the values. An hour a source does not give stays a gap.
 - **Air quality**, **pollen** and official **weather warnings**.
 - Handling of real-world cases: slow or unavailable source, quota reached. The user is notified and keeps access to the latest cached data, with its update time.
 

@@ -288,6 +288,16 @@
     "hourly": {
       "title": "Next 48 hours"
     },
+    "comparison": {
+      "title": "Compare sources",
+      "show": "Show the comparison",
+      "hide": "Hide the comparison",
+      "chart": "Hourly temperature over 48 hours from {{sources}}",
+      "scroll": "Temperature chart, scrolls sideways",
+      "unavailable": "Unavailable right now",
+      "singleSource": "Only {{name}} covers this place, so there is nothing to compare.",
+      "singleAnswer": "Only {{name}} is available right now, so there is nothing to compare."
+    },
     "daily": {
       "title": "Next 7 days",
       "range": "<min></min> to <max></max>",

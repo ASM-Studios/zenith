@@ -288,6 +288,16 @@
     "hourly": {
       "title": "Prochaines 48 heures"
     },
+    "comparison": {
+      "title": "Comparer les sources",
+      "show": "Afficher la comparaison",
+      "hide": "Masquer la comparaison",
+      "chart": "Température heure par heure sur 48 heures selon {{sources}}",
+      "scroll": "Graphique des températures, défile horizontalement",
+      "unavailable": "Indisponible pour le moment",
+      "singleSource": "Seule la source {{name}} couvre ce lieu : il n'y a rien à comparer.",
+      "singleAnswer": "Seule la source {{name}} est disponible pour le moment : il n'y a rien à comparer."
+    },
     "daily": {
       "title": "7 prochains jours",
       "range": "<min></min> à <max></max>",

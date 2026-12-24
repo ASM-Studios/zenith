@@ -6,6 +6,7 @@ import { FavoritePicker } from '../locations/FavoritePicker.tsx';
 import { useFavorites } from '../locations/useFavorites.ts';
 import { CurrentWeather } from './CurrentWeather.tsx';
 import { DailyWeather, HourlyWeather } from './ForecastWeather.tsx';
+import { SourceComparison } from './SourceComparison.tsx';
 import { weatherLocation } from './weather-location.ts';
 
 export function WeatherPage() {
@@ -33,6 +34,7 @@ export function WeatherPage() {
       <FavoritePicker favorites={favorites} location={location} />
       <CurrentWeather location={location} />
       <HourlyWeather location={location} />
+      <SourceComparison key={`${latitude},${longitude}`} location={location} now={now} />
       <DailyWeather location={location} />
       <EphemerisPanel location={location} now={now} />
     </div>
