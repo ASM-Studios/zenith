@@ -1,0 +1,30 @@
+import type { BrowserContext, Route } from 'playwright/test';
+import { stubResponse } from '../scripts/stub-response.ts';
+import { requestKind } from '../src/dev/request-kind.ts';
+
+async function answer(route: Route, appOrigin: string, unmocked: string[]): Promise<void> {
+  const request = route.request();
+  const url = new URL(request.url());
+  const kind = requestKind(url, appOrigin);
+  if (kind === 'app') {
+    await route.continue();
+    return;
+  }
+  const body = kind === 'api' ? stubResponse(url.pathname, request.method(), 'guest') : undefined;
+  if (body === undefined) {
+    unmocked.push(`${request.method()} ${url.href}`);
+    await route.abort();
+    return;
+  }
+  await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+}
+
+export async function mockNetwork(context: BrowserContext, appOrigin: string): Promise<string[]> {
+  const unmocked: string[] = [];
+  await context.route('**/*', (route) => answer(route, appOrigin, unmocked));
+  await context.routeWebSocket(/.*/, async (socket) => {
+    unmocked.push(`WEBSOCKET ${socket.url()}`);
+    await socket.close();
+  });
+  return unmocked;
+}

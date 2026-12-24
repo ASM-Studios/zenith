@@ -6,7 +6,8 @@
   "license": "GPL-3.0-or-later",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && tsc --noEmit -p scripts && vite build",
+    "build": "tsc --noEmit && tsc --noEmit -p scripts && tsc --noEmit -p e2e && vite build",
+    "test:e2e": "vite build && playwright test -c e2e/playwright.config.ts",
     "screenshots": "node scripts/screenshot.ts",
     "preview": "vite preview"
   },

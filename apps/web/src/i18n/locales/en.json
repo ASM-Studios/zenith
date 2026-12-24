@@ -4,7 +4,8 @@
   },
   "home": {
     "title": "When and where the sky is worth watching",
-    "tagline": "Aurora and night-sky forecasts from weather, space weather and light pollution."
+    "tagline": "Aurora and night-sky forecasts from weather, space weather and light pollution.",
+    "coreVersion": "Core version {{version}}"
   },
   "notFound": {
     "title": "Page not found",

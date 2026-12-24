@@ -7,6 +7,8 @@ docs/.obsidian/
 .direnv/
 *.md
 coverage/
+playwright-report/
+test-results/
 packages/weather/src/adapters/providers/meteo-france-vigilance/department-outlines.json
 packages/weather/src/adapters/providers/shared/country-boxes.json
 packages/weather/src/adapters/providers/meteoalarm/emma-zones.json

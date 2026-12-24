@@ -47,6 +47,39 @@ Docker must be running to execute the `db` project. To run only the Docker-free 
 npx vitest run --project unit
 ```
 
+## Web end-to-end tests
+
+Playwright drives Chromium against the built web app. One command builds the app, serves it with `vite preview` on a free port and runs `apps/web/e2e/*.spec.ts`:
+
+```
+npm run test:e2e --workspace=@zenith/web
+```
+
+It needs no API, database or `.env`. `npm run check` does not run this suite. Arguments after `--` go to `playwright test`, for example `-- language.spec`.
+
+### Browser
+
+Install it once with `npx playwright install --with-deps chromium`. Where the downloaded browser cannot start (NixOS), point `E2E_CHROMIUM_PATH` at an installed Chromium:
+
+```
+E2E_CHROMIUM_PATH="$(which chromium)" npm run test:e2e --workspace=@zenith/web
+```
+
+### Network
+
+Specs import `test` and `expect` from `apps/web/e2e/fixtures.ts`, never from `playwright/test`: the fixture is what mocks the network. API calls get the responses of `apps/web/scripts/stub-response.ts`, shared with the screenshots, as a signed-out visitor. A test fails and lists the request when the page calls an API path without a stub, another host or a WebSocket. Add the missing response to the stub. `stubResponse` takes a path, a method and a session and needs no browser, so another client can serve it.
+
+### Reading a failure
+
+The terminal lists each failed test with its error and the paths of its files, relative to `apps/web`:
+
+- `test-results/<test>/test-failed-1.png`: the screenshot.
+- `test-results/<test>/error-context.md`: the accessibility tree of the page, the quickest thing for an agent to read.
+- `test-results/<test>/trace.zip`: the trace.
+- `playwright-report/index.html`: the HTML report. `npx playwright show-report` from `apps/web` serves it to your own browser, traces included. `npx playwright show-trace <path>` opens one trace directly, but needs the browser downloaded by Playwright.
+
+In CI, the `Web end-to-end tests` workflow runs on pull requests that touch `apps/web/**` or `packages/**`. It uploads both folders as the `web-e2e-report` artifact: download it with `gh run download <run-id> -n web-e2e-report`.
+
 ## CI report on pull requests
 
 Each run of `CI`, `Web screenshots` and `Dev environment` ends with a `PR report` job. It posts a new comment on the pull request with the status of every job and a link to each screenshot, grouped by platform, then deletes the earlier report comments. Pull requests from forks get no comment, because their token cannot write.
