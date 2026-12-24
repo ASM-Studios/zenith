@@ -1,0 +1,95 @@
+name: Mobile screenshots
+
+on:
+  pull_request:
+    paths:
+      - apps/mobile/**
+      - packages/**
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture every screen on ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          - platform: ios
+            runner: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Allow the runner to use KVM
+        if: matrix.platform == 'android'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Take the screenshots on the Android emulator
+        if: matrix.platform == 'android'
+        run: bash apps/mobile/scripts/dev-env/run-in-docker.sh ubuntu:24.04 "$RUNNER_TEMP/mobile-screenshots"
+
+      - name: Install dependencies
+        if: matrix.platform == 'ios'
+        run: npm ci
+
+      - name: Take the screenshots on the iOS simulator
+        if: matrix.platform == 'ios'
+        run: npm run screenshots -w @zenith/mobile -- ios "$RUNNER_TEMP/mobile-screenshots"
+
+      - name: Install the artifact client
+        if: ${{ !cancelled() }}
+        run: npm ci --prefix .github/scripts/upload-screenshots
+
+      - name: Keep each screenshot
+        if: ${{ !cancelled() }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          SCREENSHOTS_DIR: ${{ runner.temp }}/mobile-screenshots
+        with:
+          script: |
+            const { uploadAll } = await import(`${process.env.GITHUB_WORKSPACE}/.github/scripts/upload-screenshots/main.mjs`);
+            const run = { repo: `${context.repo.owner}/${context.repo.repo}`, runId: context.runId };
+            const lines = await uploadAll(process.env.SCREENSHOTS_DIR, run);
+            await core.summary.addRaw(lines.join('\n')).write();
+
+  report:
+    name: PR report
+    needs: [capture]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Post the report and delete the previous one
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node .github/scripts/pr-report/main.mjs

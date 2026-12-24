@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-screenshot="${1:?usage: android-check.sh <screenshot.png>}"
+output="${1:?usage: android-check.sh <screenshot.png or directory>}"
 source_dir="$(cd "$(dirname "$0")/../../../.." && pwd)"
 repo="$(mktemp -d)"
 
 tar -C "$source_dir" --exclude=node_modules --exclude=.git -cf - . | tar -C "$repo" -xf -
 cd "$repo"
 npm ci
+
+if [[ "$output" != *.png ]]; then
+  exec npm run screenshots -w @zenith/mobile -- android "$output"
+fi
 
 log="$(mktemp)"
 set -m
@@ -29,4 +33,4 @@ until grep -q 'Android Bundled' "$log"; do
 done
 
 sleep 10
-adb exec-out screencap -p > "$screenshot"
+adb exec-out screencap -p > "$output"

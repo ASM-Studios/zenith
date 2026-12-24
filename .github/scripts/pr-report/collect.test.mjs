@@ -21,6 +21,11 @@ describe('collectWorkflows', () => {
     expect(workflows.map((workflow) => workflow.name)).toEqual(['CI']);
   });
 
+  it.each(['Dev environment', 'Mobile screenshots', 'Web screenshots'])('covers the %s workflow', async (name) => {
+    const workflows = await collect(fakeClient([run(1, name, '1')]));
+    expect(workflows.map((workflow) => workflow.name)).toEqual([name]);
+  });
+
   it('keeps the newest run of a workflow', async () => {
     const workflows = await collect(fakeClient([run(1, 'CI', '2026-01-01'), run(2, 'CI', '2026-01-02')]));
     expect(workflows.map((workflow) => workflow.runId)).toEqual([2]);

@@ -42,7 +42,9 @@ zenith/
 │       │   ├── components/               # React Native components
 │       │   ├── navigation/               # React Navigation stack
 │       │   ├── api/                      # HTTP client for apps/api
-│       │   └── dev/                      # adb parsing for the android:* commands
+│       │   ├── screenshots/              # app wrapper and sample state of the screenshots
+│       │   └── dev/                      # adb parsing for the android:* commands, screenshot plan
+│       ├── test/                         # check that every screen has a screenshot target
 │       ├── scripts/                      # dev:all, android:emulator and android:phone runners (docs/mobile-setup.md)
 │       ├── App.tsx
 │       ├── app.json

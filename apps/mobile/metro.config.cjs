@@ -14,4 +14,13 @@ config.resolver.disableHierarchicalLookup = true;
 config.resolver.unstable_enablePackageExports = true;
 config.resolver.unstable_conditionNames = ['@zenith/source', 'react-native', 'require', 'default'];
 
+if (process.env.ZENITH_SCREENSHOTS === '1') {
+  config.resolver.resolveRequest = (context, moduleName, platform) =>
+    context.resolveRequest(
+      context,
+      moduleName === './App.tsx' ? './src/screenshots/ScreenshotApp.tsx' : moduleName,
+      platform,
+    );
+}
+
 module.exports = config;

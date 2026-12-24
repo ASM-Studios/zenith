@@ -77,7 +77,7 @@ Then run `npm run ios:simulator`. The command works on macOS only and refuses Li
 
 No Apple developer account, no Expo account and no tunnel service are needed. A real iPhone is out of scope.
 
-The `Dev environment` workflow runs `apps/mobile/scripts/dev-env/ios-check.sh` on a macOS runner for every pull request that touches the mobile scripts. It opens the app in the simulator through `npm run ios:simulator` and keeps a screenshot as the `ios-simulator` artifact.
+The `Mobile screenshots` workflow opens the app in the simulator of a macOS runner, through the script behind `npm run ios:simulator`, for every pull request that touches `apps/mobile/**` or `packages/**`. It captures every screen, see [Mobile screenshots](testing.md#mobile-screenshots).
 
 ### Android emulator on a Mac
 

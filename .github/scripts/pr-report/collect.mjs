@@ -1,4 +1,4 @@
-export const reportedWorkflows = ['CI', 'Dev environment', 'Web screenshots'];
+export const reportedWorkflows = ['CI', 'Dev environment', 'Mobile screenshots', 'Web screenshots'];
 export const reportJobName = 'PR report';
 
 function latestRuns(runs) {

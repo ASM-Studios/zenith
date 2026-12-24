@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && tsc --noEmit -p scripts",
     "android:emulator": "node scripts/emulator.ts",
     "android:phone": "node scripts/phone.ts",
-    "ios:simulator": "node scripts/ios-simulator.ts"
+    "ios:simulator": "node scripts/ios-simulator.ts",
+    "screenshots": "node --conditions=@zenith/source scripts/screenshot.ts"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
@@ -33,6 +34,7 @@
     "react-native-svg": "15.16.2"
   },
   "devDependencies": {
+    "@react-navigation/core": "^7.25.2",
     "@types/react": "^19.3.4"
   }
 }
