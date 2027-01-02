@@ -62,6 +62,17 @@ zenith/
 │       ├── package.json
 │       └── tsconfig.json
 │   │
+│   ├── design/                           # SHARED · @zenith/design (Penpot token snapshot, generates the web and mobile themes, docs/design-tokens.md)
+│       ├── src/
+│       │   ├── tokens.ts                 # snapshot schema
+│       │   ├── render-css.ts             # web tokens.css
+│       │   ├── render-mobile.ts          # mobile tokens.ts
+│       │   └── outputs.ts                # formatted files and stale check
+│       ├── scripts/sync.ts               # npm run design:sync
+│       ├── tokens.json
+│       ├── package.json
+│       └── tsconfig.json
+│   │
 │   ├── cache/                            # SHARED · @zenith/cache (JSON cache over a key-value store, warn logger port; used by api, web and weather)
 │       ├── src/
 │       │   ├── ports/                    # interfaces (cache, store, logger)
