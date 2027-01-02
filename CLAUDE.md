@@ -16,7 +16,6 @@ These guidelines replace the `lucy-guidelines` plugin, which is disabled for thi
 - **Stacks.** A PR whose work depends on an unmerged branch targets that branch, and every branch of a stack is rebased onto `dev` before it is pushed. `pr_open.py` picks the base and `guard_git.py` refuses a PR into `dev` that contains an unmerged branch, and a push behind `origin/dev`.
 - **Draft first.** `pr_open.py` opens every PR as a draft. At the hand-over, ask the user whether they reviewed it by hand and want it ready; only a yes runs `pr_open.py --ready`.
 - **Repo and PR links** are full URLs (`https://github.com/ASM-Studios/zenith/pull/<n>`). Only `Closes #<issue>` stays bare.
-- **Advisor.** The main model consults the advisor (`/advisor`, set to Opus) when blocked, before a sensitive or hard-to-reverse choice, and when a delegated part failed twice. Its advice is an input: verify it against the code, then decide. Mechanical work never needs it.
 
 ## Naming
 
