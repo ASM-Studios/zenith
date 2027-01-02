@@ -19,6 +19,7 @@
     "packages/core",
     "packages/cache",
     "packages/weather",
+    "packages/design",
     "apps/api",
     "apps/web",
     "apps/mobile"
@@ -44,7 +45,8 @@
     "dev:mobile": "npm run start --workspace=@zenith/mobile",
     "android:emulator": "npm run android:emulator --workspace=@zenith/mobile",
     "android:phone": "npm run android:phone --workspace=@zenith/mobile",
-    "ios:simulator": "npm run ios:simulator --workspace=@zenith/mobile"
+    "ios:simulator": "npm run ios:simulator --workspace=@zenith/mobile",
+    "design:sync": "npm run sync --workspace=@zenith/design --"
   },
   "devDependencies": {
     "@testcontainers/postgresql": "^12.2.3",

@@ -1,3 +1,5 @@
+import { darkColors, lightColors } from './tokens.ts';
+
 export type Palette = {
   background: string;
   surface: string;
@@ -7,20 +9,17 @@ export type Palette = {
   accent: string;
 };
 
-export const darkPalette: Palette = {
-  background: '#0b1020',
-  surface: '#161d33',
-  text: '#ffffff',
-  mutedText: '#9aa4bf',
-  border: '#2a3450',
-  accent: '#4da3ff',
-};
+function paletteOf(colors: typeof darkColors | typeof lightColors): Palette {
+  return {
+    background: colors.page,
+    surface: colors.card,
+    text: colors.textPrimary,
+    mutedText: colors.textSecondary,
+    border: colors.border,
+    accent: colors.source1,
+  };
+}
 
-export const lightPalette: Palette = {
-  background: '#f7f8fb',
-  surface: '#ffffff',
-  text: '#0b1020',
-  mutedText: '#4a5470',
-  border: '#d5dbe8',
-  accent: '#1565d8',
-};
+export const darkPalette: Palette = paletteOf(darkColors);
+
+export const lightPalette: Palette = paletteOf(lightColors);
